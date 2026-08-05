@@ -8,6 +8,7 @@ const LINKS = {
     { label: 'Stock Radar',         href: '/'                          },
     { label: 'Sales Intelligence',  href: '/products'                  },
     { label: 'DeepSearch AI',       href: '/products/deepsearch'       },
+    { label: 'Form Filling Agent',  href: '/products/form-filling-agent' },
     { label: 'Pricing',             href: '/pricing'                   },
   ],
   Company: [
