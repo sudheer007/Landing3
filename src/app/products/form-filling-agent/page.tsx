@@ -18,7 +18,13 @@ import {
   WifiOff,
   ClipboardCheck,
   Fingerprint,
+  Download,
 } from 'lucide-react'
+
+// GitHub Releases "latest" redirect — always resolves to the newest build without
+// needing this page to know the current version number. The binary itself lives in a
+// separate public releases-only repo so the app's private source repo stays private.
+const WINDOWS_DOWNLOAD_URL = 'https://github.com/sudheer007/formfiller-agent-releases/releases/latest/download/FormFillerAgent.exe'
 
 export default function FormFillingAgentPage() {
   const privacyPillars = [
@@ -136,11 +142,11 @@ export default function FormFillingAgentPage() {
               processed 100% on your machine. No uploads. No cloud. You review every value.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="https://tidycal.com/sudheer.sandu/problemoverview" target="_blank" rel="noopener noreferrer">
+              <Link href={WINDOWS_DOWNLOAD_URL}>
                 <Button className="group bg-[#0f81fb] text-white hover:bg-[#0f81fb]/90 transition-all duration-300">
                   <span className="relative z-10 flex items-center">
-                    Get the App
-                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    <Download className="mr-2 w-5 h-5" />
+                    Download for Windows
                   </span>
                 </Button>
               </Link>
@@ -150,6 +156,9 @@ export default function FormFillingAgentPage() {
                 </Button>
               </Link>
             </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Windows 10/11, 64-bit &middot; Mac support coming soon
+            </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-green-500" />
