@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { EmailCapture } from "@/components/email-capture"
 import { ArrowRight, Users, Target, Lightbulb, Shield, Zap, Globe, Award } from 'lucide-react'
 
 export default function AboutPage() {
@@ -270,13 +269,11 @@ export default function AboutPage() {
             who are already closing more deals with Graycommit.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <EmailCapture
-              variant="trigger"
-              source="about_join_mission"
-              plan="Stock Radar"
-              triggerLabel="Get Started Free"
-              className="[&>button]:bg-[#0f81fb] [&>button]:hover:bg-[#0f81fb]/90 [&>button]:text-white [&>button]:rounded-md [&>button]:h-10 [&>button]:px-5 [&>button]:text-sm [&>button]:font-medium [&>button]:shadow-none"
-            />
+            <Button asChild className="bg-[#0f81fb] hover:bg-[#0f81fb]/90 text-white rounded-md h-10 px-5 text-sm font-medium shadow-none">
+              <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
+                Get Started Free
+              </Link>
+            </Button>
             <Link href="https://tidycal.com/sudheer.sandu/problemoverview">
               <Button variant="outline" className="border-[#0f81fb] text-[#0f81fb] hover:bg-[#0f81fb] hover:text-white">
                 Book a Demo

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { EmailCapture } from '@/components/email-capture'
+import { Button } from '@/components/ui/button'
 import { telgraf } from '@/app/fonts/fonts'
 import { cn } from '@/lib/utils'
 import {
@@ -411,8 +411,13 @@ export default function HomePage() {
 
               {/* CTAs */}
               <div id="waitlist" className="scroll-mt-24 flex flex-col sm:flex-row gap-3 mb-10">
-                <EmailCapture variant="trigger" source="hero_primary" triggerLabel="Join Waitlist" className="[&>button]:rounded-full [&>button]:px-6 [&>button]:h-12 [&>button]:text-sm [&>button]:font-medium" />
-                <Link href="#showcase"
+                <Button asChild size="lg" className="rounded-full px-6 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300">
+                  <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
+                    Get Started Free
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-6 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.08] hover:text-white">
                   View Demo
                   <ArrowUpRight className="h-4 w-4" />
@@ -542,7 +547,7 @@ export default function HomePage() {
               style={{background:'radial-gradient(ellipse 40% 40% at 50% 0%,rgba(6,182,212,0.06),transparent)'}} />
 
             <div className="relative">
-              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-6">Early Access</p>
+              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-6">Now Live</p>
               <h2 className={cn(telgraf.className, 'text-[clamp(36px,5vw,72px)] font-black tracking-[-0.04em] text-white leading-[0.95] mb-5')}>
                 Invest with intelligence.
               </h2>
@@ -550,12 +555,12 @@ export default function HomePage() {
                 Join the next generation of investors using AI to discover opportunities faster.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <EmailCapture
-                  variant="trigger"
-                  source="final_cta"
-                  triggerLabel="Get Early Access"
-                  className="[&>button]:rounded-full [&>button]:px-8 [&>button]:h-12 [&>button]:text-sm [&>button]:font-medium"
-                />
+                <Button asChild size="lg" className="rounded-full px-8 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300">
+                  <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
+                    Get Started
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </Button>
                 <Link href="/pricing" className="text-sm text-zinc-500 hover:text-zinc-300 transition underline-offset-4 hover:underline">
                   View pricing
                 </Link>

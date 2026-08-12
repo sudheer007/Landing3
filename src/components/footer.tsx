@@ -49,7 +49,7 @@ export function Footer() {
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.02] px-3 py-1.5">
               <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span className="font-mono text-[10px] text-zinc-500">Stock Radar — Early Access</span>
+              <span className="font-mono text-[10px] text-zinc-500">Stock Radar — Now Live</span>
             </div>
           </div>
 

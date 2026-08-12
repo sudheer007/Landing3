@@ -1,7 +1,7 @@
 'use client'
 
 import Link from "next/link"
-import { EmailCapture } from "@/components/email-capture"
+import { Button } from "@/components/ui/button"
 import {
   ArrowRight,
   BellRing,
@@ -158,13 +158,11 @@ export default function PricingPage() {
                   ))}
                 </ul>
 
-                <EmailCapture
-                  variant="trigger"
-                  source={`pricing_${tier.name.toLowerCase().replace('+', 'plus')}`}
-                  plan={tier.name}
-                  triggerLabel={tier.cta}
-                  className="mt-8 [&>button]:w-full [&>button]:justify-center"
-                />
+                <Button asChild size="lg" className="mt-8 w-full justify-center">
+                  <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
+                    {tier.cta}
+                  </Link>
+                </Button>
               </div>
             ))}
           </div>
@@ -253,12 +251,16 @@ export default function PricingPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.18),transparent_34%)]" />
         <div className="container relative mx-auto max-w-2xl px-4">
           <LineChart className="mx-auto mb-5 h-10 w-10 text-emerald-300" />
-          <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Pick a plan, get your invite.</h2>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Pick a plan, get started.</h2>
           <p className="mx-auto mt-4 max-w-xl text-slate-300">
-            Early access is rolling out in waves &mdash; grab a spot now and we&apos;ll notify you the moment yours opens up.
+            GSR 1 is live today &mdash; pick a plan and start scanning the market in minutes.
           </p>
           <div className="mt-7 flex flex-col items-center gap-3">
-            <EmailCapture variant="trigger" source="pricing_footer_cta" />
+            <Button asChild size="lg">
+              <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
+                Get Started
+              </Link>
+            </Button>
             <Link href="/" className="text-sm text-slate-400 underline-offset-4 hover:text-white hover:underline">
               <ArrowRight className="mr-1 inline h-3.5 w-3.5 rotate-180" />
               Back to GSR 1 overview

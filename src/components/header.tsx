@@ -107,10 +107,12 @@ export function Header() {
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
           <Link
-            href="/#waitlist"
+            href="https://markets.graycommit.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-zinc-100"
           >
-            Get Early Access
+            Get Started
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -160,11 +162,13 @@ export function Header() {
             </div>
             <div className="border-t border-white/[0.06] pt-3 pb-1">
               <Link
-                href="/#waitlist"
+                href="https://markets.graycommit.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black"
                 onClick={() => setOpen(false)}
               >
-                Get Early Access
+                Get Started
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
