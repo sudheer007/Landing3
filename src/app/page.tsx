@@ -1,8 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { Reveal } from '@/components/reveal'
+import { CountUp } from '@/components/count-up'
+import { TickerTape } from '@/components/ticker-tape'
 import { telgraf } from '@/app/fonts/fonts'
 import { cn } from '@/lib/utils'
 import {
@@ -50,13 +53,13 @@ const portfolioAlloc = [
 
 function AppMockup() {
   return (
-    <div className="relative w-full">
+    <div className="group relative w-full [perspective:1800px] animate-float-slow">
       {/* Glow */}
-      <div className="absolute -inset-12 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute -inset-12 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none transition-colors duration-700 group-hover:bg-emerald-500/20" />
       <div className="absolute -inset-8 rounded-full bg-cyan-500/5 blur-2xl pointer-events-none" />
 
       {/* Window */}
-      <div className="relative rounded-2xl border border-white/[0.1] bg-[#090b0f] shadow-[0_40px_120px_rgba(0,0,0,0.9)] overflow-hidden">
+      <div className="relative rounded-2xl border border-white/[0.1] bg-[#090b0f] shadow-[0_40px_120px_rgba(0,0,0,0.9)] overflow-hidden transition-transform duration-700 ease-out group-hover:[transform:rotateX(2deg)_rotateY(-5deg)_scale(1.015)]">
         {/* Window chrome */}
         <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#0c0e13] px-4 h-9">
           <div className="flex gap-1.5">
@@ -373,18 +376,32 @@ const showcaseComponents = [ShowcaseDashboard, ShowcaseAnalysis, ShowcaseFeed, S
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState(0)
   const ActiveScreen = showcaseComponents[activeTab]
+  const spotlightRef = useRef<HTMLDivElement>(null)
 
   return (
     <main className="min-h-screen bg-[#030507] text-white selection:bg-emerald-400/20">
 
       {/* ── HERO ───────────────────────────────── */}
-      <section className="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
+      <section
+        className="group/hero relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32"
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect()
+          spotlightRef.current?.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+          spotlightRef.current?.style.setProperty('--my', `${e.clientY - rect.top}px`)
+        }}
+      >
         {/* Background grid */}
         <div className="pointer-events-none absolute inset-0"
           style={{backgroundImage:'linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px)',backgroundSize:'64px 64px'}} />
         {/* Radial glow */}
         <div className="pointer-events-none absolute inset-0"
           style={{background:'radial-gradient(ellipse 80% 50% at 50% -10%,rgba(16,185,129,0.12),transparent)'}} />
+        {/* Cursor-follow spotlight */}
+        <div
+          ref={spotlightRef}
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/hero:opacity-100"
+          style={{background:'radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(16,185,129,0.10),transparent 40%)'}}
+        />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12 items-center">
@@ -392,47 +409,57 @@ export default function HomePage() {
             {/* Left */}
             <div>
               {/* Badge */}
-              <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 backdrop-blur-sm">
-                <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" style={{animation:'pulse-dot 2s ease-in-out infinite'}} />
-                <span className="font-mono text-xs tracking-widest text-zinc-300 uppercase">Introducing Graycommit Stock Radar</span>
-              </div>
+              <Reveal>
+                <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 backdrop-blur-sm">
+                  <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" style={{animation:'pulse-dot 2s ease-in-out infinite'}} />
+                  <span className="font-mono text-xs tracking-widest text-zinc-300 uppercase">Introducing Graycommit Stock Radar</span>
+                </div>
+              </Reveal>
 
               {/* Headline */}
-              <h1 className={cn(telgraf.className, 'text-[clamp(42px,6vw,78px)] font-black leading-[0.93] tracking-[-0.04em] text-white mb-6')}>
-                Institutional-grade<br />
-                market intelligence.<br />
-                <span className="text-transparent" style={{WebkitTextStroke:'1px rgba(255,255,255,0.3)'}}>Powered by AI.</span>
-              </h1>
+              <Reveal delay={80}>
+                <h1 className={cn(telgraf.className, 'text-[clamp(42px,6vw,78px)] font-black leading-[0.93] tracking-[-0.04em] text-white mb-6')}>
+                  Institutional-grade<br />
+                  market intelligence.<br />
+                  <span className="text-transparent" style={{WebkitTextStroke:'1px rgba(255,255,255,0.3)'}}>Powered by AI.</span>
+                </h1>
+              </Reveal>
 
               {/* Subheadline */}
-              <p className="max-w-lg text-lg leading-8 text-zinc-400 mb-10">
-                Graycommit Stock Radar continuously scans market data, earnings, news, technical indicators and institutional activity to surface high-conviction investment opportunities before they become obvious.
-              </p>
+              <Reveal delay={160}>
+                <p className="max-w-lg text-lg leading-8 text-zinc-400 mb-10">
+                  Graycommit Stock Radar continuously scans market data, earnings, news, technical indicators and institutional activity to surface high-conviction investment opportunities before they become obvious.
+                </p>
+              </Reveal>
 
               {/* CTAs */}
-              <div id="waitlist" className="scroll-mt-24 flex flex-col sm:flex-row gap-3 mb-10">
-                <Button asChild size="lg" className="rounded-full px-6 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300">
-                  <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
-                    Get Started Free
-                    <ArrowUpRight className="h-4 w-4" />
+              <Reveal delay={240}>
+                <div id="waitlist" className="scroll-mt-24 flex flex-col sm:flex-row gap-3 mb-10">
+                  <Button asChild size="lg" className="group/btn rounded-full px-6 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300 hover:shadow-[0_0_40px_rgba(52,211,153,0.35)]">
+                    <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
+                      Get Started Free
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                    </Link>
+                  </Button>
+                  <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer"
+                    className="group/btn inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-6 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.08] hover:text-white">
+                    View Demo
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </Link>
-                </Button>
-                <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-6 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.08] hover:text-white">
-                  View Demo
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
+                </div>
+              </Reveal>
 
               {/* Stats */}
-              <div className="flex gap-8 border-t border-white/[0.06] pt-8">
-                {[['18K+','Stocks scanned daily'],['42ms','Signal latency'],['24/7','Market watch']].map(([v,l]) => (
-                  <div key={String(l)}>
-                    <div className="font-mono text-xl font-bold text-white">{v}</div>
-                    <div className="text-xs text-zinc-600 mt-0.5">{l}</div>
-                  </div>
-                ))}
-              </div>
+              <Reveal delay={320}>
+                <div className="flex gap-8 border-t border-white/[0.06] pt-8">
+                  {[['18K+','Stocks scanned daily'],['42ms','Signal latency'],['24/7','Market watch']].map(([v,l]) => (
+                    <div key={String(l)}>
+                      <div className="font-mono text-xl font-bold text-white"><CountUp value={v} /></div>
+                      <div className="text-xs text-zinc-600 mt-0.5">{l}</div>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
             </div>
 
             {/* Right — App UI */}
@@ -443,25 +470,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── TICKER TAPE ────────────────────────── */}
+      <TickerTape />
+
       {/* ── FEATURES ───────────────────────────── */}
       <section className="border-t border-white/[0.06] py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-16">
+          <Reveal className="mb-16">
             <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-4">Capabilities</p>
             <h2 className={cn(telgraf.className, 'text-[clamp(32px,4vw,52px)] font-black tracking-[-0.03em] text-white max-w-xl leading-tight')}>
               Every tool a serious investor needs.
             </h2>
-          </div>
+          </Reveal>
           <div className="grid gap-px grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-white/[0.06] rounded-2xl overflow-hidden">
             {features.map((f, i) => (
-              <div key={f.title}
-                className={cn('group p-8 bg-[#030507] transition hover:bg-white/[0.025]', i < 3 ? 'border-b border-white/[0.06] lg:border-b' : '')}>
-                <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] transition group-hover:border-emerald-300/30 group-hover:bg-emerald-300/[0.05]">
-                  <f.icon className="h-4 w-4 text-zinc-500 transition group-hover:text-emerald-300" />
+              <Reveal key={f.title} delay={i * 70}>
+                <div
+                  className={cn('group h-full p-8 bg-[#030507] transition hover:-translate-y-0.5 hover:bg-white/[0.025]', i < 3 ? 'border-b border-white/[0.06] lg:border-b' : '')}>
+                  <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] transition group-hover:border-emerald-300/30 group-hover:bg-emerald-300/[0.05]">
+                    <f.icon className="h-4 w-4 text-zinc-500 transition group-hover:text-emerald-300" />
+                  </div>
+                  <h3 className="text-base font-semibold text-white mb-2">{f.title}</h3>
+                  <p className="text-sm leading-6 text-zinc-500">{f.desc}</p>
                 </div>
-                <h3 className="text-base font-semibold text-white mb-2">{f.title}</h3>
-                <p className="text-sm leading-6 text-zinc-500">{f.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -470,7 +502,7 @@ export default function HomePage() {
       {/* ── PRODUCT SHOWCASE ───────────────────── */}
       <section id="showcase" className="border-t border-white/[0.06] py-28 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-12">
+          <Reveal className="mb-12">
             <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-4">The Product</p>
             <h2 className={cn(telgraf.className, 'text-[clamp(32px,4vw,52px)] font-black tracking-[-0.03em] text-white max-w-2xl leading-tight')}>
               Built for the way professionals actually work.
@@ -478,10 +510,10 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl text-zinc-400 leading-7">
               Every screen is designed for speed and signal clarity. No dashboards buried in settings. No learning curve.
             </p>
-          </div>
+          </Reveal>
 
           {/* Tab selector */}
-          <div className="mb-6 flex gap-1 rounded-xl border border-white/[0.06] bg-white/[0.02] p-1 w-fit">
+          <Reveal delay={100} className="mb-6 flex gap-1 rounded-xl border border-white/[0.06] bg-white/[0.02] p-1 w-fit">
             {showcaseTabs.map((tab, i) => (
               <button
                 key={tab}
@@ -491,12 +523,12 @@ export default function HomePage() {
                 {tab}
               </button>
             ))}
-          </div>
+          </Reveal>
 
           {/* Active screen */}
           <div className="relative">
             <div className="absolute -inset-8 rounded-3xl bg-emerald-500/[0.04] blur-2xl pointer-events-none" />
-            <div className="relative">
+            <div key={activeTab} className="relative animate-scale-in">
               <ActiveScreen />
             </div>
           </div>
@@ -507,7 +539,7 @@ export default function HomePage() {
       <section className="border-t border-white/[0.06] py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
+            <Reveal>
               <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-6">About Graycommit</p>
               <h2 className={cn(telgraf.className, 'text-[clamp(32px,4vw,52px)] font-black tracking-[-0.03em] text-white leading-tight mb-6')}>
                 Built by Graycommit.
@@ -518,18 +550,20 @@ export default function HomePage() {
               <p className="text-lg leading-8 text-zinc-400">
                 Our first flagship product is Graycommit Stock Radar, an AI-first platform designed to bring institutional-quality market research to every investor.
               </p>
-            </div>
+            </Reveal>
             <div className="grid grid-cols-2 gap-4">
               {[
                 { v: 'AI-First',    l: 'Not a screener with AI bolted on. Built from the ground up for machine intelligence.' },
                 { v: 'Institutional', l: 'The same signals hedge funds use. Now accessible to every investor.' },
                 { v: 'Real-time',   l: '42ms median signal latency. You see the opportunity when it forms.' },
                 { v: 'Transparent', l: 'Every score explained. Understand why, not just what.' },
-              ].map(({ v, l }) => (
-                <div key={v} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5">
-                  <div className="font-mono text-xs text-emerald-400 mb-2">{v}</div>
-                  <p className="text-sm text-zinc-500 leading-6">{l}</p>
-                </div>
+              ].map(({ v, l }, i) => (
+                <Reveal key={v} delay={i * 80}>
+                  <div className="h-full rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 transition hover:-translate-y-0.5 hover:border-emerald-300/20 hover:bg-white/[0.03]">
+                    <div className="font-mono text-xs text-emerald-400 mb-2">{v}</div>
+                    <p className="text-sm text-zinc-500 leading-6">{l}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -540,13 +574,15 @@ export default function HomePage() {
       <section className="border-t border-white/[0.06] py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="relative rounded-3xl border border-white/[0.08] bg-white/[0.02] overflow-hidden px-8 py-20 text-center">
+            {/* Shimmering top accent */}
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-emerald-400/0 via-emerald-400/70 to-cyan-400/0 bg-[length:200%_100%] animate-gradient-shift" />
             {/* Background glow */}
             <div className="pointer-events-none absolute inset-0"
               style={{background:'radial-gradient(ellipse 60% 60% at 50% 100%,rgba(16,185,129,0.1),transparent)'}} />
             <div className="pointer-events-none absolute inset-0"
               style={{background:'radial-gradient(ellipse 40% 40% at 50% 0%,rgba(6,182,212,0.06),transparent)'}} />
 
-            <div className="relative">
+            <Reveal className="relative">
               <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-6">Now Live</p>
               <h2 className={cn(telgraf.className, 'text-[clamp(36px,5vw,72px)] font-black tracking-[-0.04em] text-white leading-[0.95] mb-5')}>
                 Invest with intelligence.
@@ -555,10 +591,10 @@ export default function HomePage() {
                 Join the next generation of investors using AI to discover opportunities faster.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button asChild size="lg" className="rounded-full px-8 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300">
+                <Button asChild size="lg" className="group/btn rounded-full px-8 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300 hover:shadow-[0_0_40px_rgba(52,211,153,0.35)]">
                   <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
                     Get Started
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </Link>
                 </Button>
                 <Link href="/pricing" className="text-sm text-zinc-500 hover:text-zinc-300 transition underline-offset-4 hover:underline">
@@ -566,7 +602,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="mt-6 text-xs text-zinc-700">No credit card required · Free tier available</p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
