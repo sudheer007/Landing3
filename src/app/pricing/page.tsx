@@ -9,9 +9,9 @@ import {
   ArrowRight,
   CalendarClock,
   Check,
+  Eye,
   Filter,
   MessageSquare,
-  Smartphone,
   Upload,
   Users,
   Zap,
@@ -33,13 +33,13 @@ const FREE_FEATURES = [
 ]
 
 /*
- * The app's API enforces exactly these Pro features. Keep the six lines after
- * "Everything in Free, plus:" identical to the in-app paywall list:
- * ScanG-Prod backend-v2/plan_features.py, served at /api/plans/features.
+ * The app's API enforces exactly these Pro features. Keep these six lines
+ * identical, and in the same order, to the in-app paywall list:
+ * ScanG-Prod backend-v2/plan_features.py, served at /api/plans/features and
+ * /api/payments/plans. Portfolio Watch stays first: it is what Pro sells.
  * Never add a feature here that the app does not deliver.
  */
 const PRO_FEATURES = [
-  "Everything in Free, plus:",
   "Portfolio Watch: daily in-app alerts on the stocks in your portfolio and watchlist",
   "Unlimited stock reports (Free: 3 a day)",
   "Custom screener filters (Free: pre-built screens)",
@@ -63,7 +63,7 @@ const tiers = [
     name: "Pro Monthly",
     price: PRICES.monthly,
     period: "/ month",
-    description: "Everything in Free, plus the Pro tools.",
+    description: "Everything in Free, plus Portfolio Watch and the other Pro tools.",
     icon: Zap,
     accent: "text-emerald-300",
     cta: "Get Pro",
@@ -82,10 +82,10 @@ const tiers = [
 ]
 
 const highlights = [
-  { icon: Filter,     title: "Screens you control",  text: "Every filter visible. With Pro, set your own value on any of them." },
-  { icon: Users,      title: "Who owns it",          text: "With Pro: institutional and insider holdings, and the largest institutional holder." },
-  { icon: Upload,     title: "Portfolio from a PDF", text: "With Pro, import holdings from a statement or a screenshot." },
-  { icon: Smartphone, title: "Web and Android",      text: "One account, one subscription." },
+  { icon: Eye,    title: "What changed today",   text: "With Pro, Portfolio Watch lists what changed on your stocks once a day after the market closes, each with its source and date." },
+  { icon: Filter, title: "Screens you control",  text: "Every filter visible. With Pro, set your own value on any of them." },
+  { icon: Users,  title: "Who owns it",          text: "With Pro: institutional and insider holdings, and the largest institutional holder." },
+  { icon: Upload, title: "Portfolio from a PDF", text: "With Pro, import holdings from a statement or a screenshot." },
 ]
 
 export default function PricingPage() {
@@ -98,7 +98,7 @@ export default function PricingPage() {
             <Filter className="h-4 w-4" />
             Graycommit Go pricing
           </div>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">One price. All the research tools.</h1>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Free to research. Pro to watch.</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
             Start free. Pro is {PRICES.monthly} a month or {PRICES.yearly} a year, paid through Razorpay. Cancel any time in the app.
           </p>
@@ -123,12 +123,16 @@ export default function PricingPage() {
                 </div>
 
                 <ul className="mt-7 flex-1 space-y-3">
-                  {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-300">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
+                  {tier.features.map((feature, i) => {
+                    // Lead each Pro card with Portfolio Watch, the reason to pay.
+                    const lead = tier.features === PRO_FEATURES && i === 0
+                    return (
+                      <li key={feature} className={`flex items-start gap-2.5 text-sm ${lead ? "font-medium text-white" : "text-slate-300"}`}>
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                        <span>{feature}</span>
+                      </li>
+                    )
+                  })}
                 </ul>
 
                 <Button asChild size="lg" className="mt-8 w-full justify-center">

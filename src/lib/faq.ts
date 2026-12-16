@@ -15,6 +15,10 @@ export const FAQS: { q: string; a: string }[] = [
     a: "No. We don't tell anyone what to trade. If someone claiming to be Graycommit sends you a tip, it isn't us.",
   },
   {
+    q: 'What is Portfolio Watch?',
+    a: "A Pro feature. Add the stocks you own or track, up to 200. Once a day, after the market closes, the app lists what changed on them: price moves of 5% or more, results, dividends, splits and bonuses, shareholding changes and insider filings, each with its source and date. Alerts appear in the app; there are no push notifications or emails yet.",
+  },
+  {
     q: 'Which stocks does it cover?',
     a: 'About 543 Indian stocks (the Nifty 500 and more) and the S&P 500.',
   },

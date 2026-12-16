@@ -19,7 +19,7 @@ const geistMono = localFont({
 
 const BASE_URL = SITE_URL;
 const TITLE    = "Graycommit Go: stock screener for NSE and US stocks";
-const DESC     = "Screen 1,000+ Indian and US stocks with your own rules. Check fundamentals against the sector, technicals, and institutional and insider holdings. No tips. ₹499 a month.";
+const DESC     = "Know what changed on your stocks today. Portfolio Watch lists results, dividends, holding changes, insider filings and 5% price moves, with sources. Plus a stock screener. No tips.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
