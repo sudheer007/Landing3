@@ -12,7 +12,7 @@ Allow: /
 
 # ─── AI / LLM crawlers ─────────────────────────────────
 # Explicitly allow all major AI training and retrieval bots
-# so Graycommit Stock Radar surfaces in AI-generated answers.
+# so Graycommit Go surfaces in AI-generated answers.
 
 User-agent: GPTBot
 Allow: /

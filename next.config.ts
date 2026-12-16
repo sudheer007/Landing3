@@ -1,7 +1,26 @@
 import type { NextConfig } from "next";
 
+/*
+ * graycommit.com sells one product, Graycommit Go. Pages about earlier
+ * products or the old sales business (and their unverified claims) are
+ * redirected home. They are temporary redirects, so they are easy to undo;
+ * the page source is kept until the Chairman decides to delete it.
+ */
+const RETIRED_PAGES = [
+  "/about",
+  "/products",
+  "/products/:path*",
+  "/careers",
+  "/changelog",
+  "/blog",
+  "/blog/:path*",
+  "/security",
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return RETIRED_PAGES.map((source) => ({ source, destination: "/", permanent: false }));
+  },
 };
 
 export default nextConfig;
