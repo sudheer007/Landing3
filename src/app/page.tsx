@@ -32,11 +32,11 @@ const stats = [
 ]
 
 const features = [
-  { icon: Filter,       title: 'Screener',                  desc: '10 ready-made screens named by what they filter, plus your own. Save them and run them any day.' },
-  { icon: Users,        title: 'Ownership data',            desc: 'Institutional and insider holdings and the largest institutional holder, on the stock analyzer.' },
+  { icon: Filter,       title: 'Screener',                  desc: '10 ready-made screens named by what they filter. With Pro, set your own value on any filter.' },
+  { icon: Users,        title: 'Ownership data',            desc: 'With Pro: institutional and insider holdings and the largest institutional holder, on the stock analyzer.' },
   { icon: Scale,        title: 'Fundamentals vs sector',    desc: 'P/E, P/B, PEG, ROE, margins and debt, with the sector average P/E and P/B and a table of sector peers.' },
   { icon: BarChart3,    title: 'Technical indicators',      desc: 'RSI, MACD, 50- and 200-day moving averages and volume surge, on every stock and as screener filters.' },
-  { icon: Upload,       title: 'Portfolio import',          desc: 'Bring in your holdings from a CSV, a PDF statement or a screenshot. Track profit and loss.' },
+  { icon: Upload,       title: 'Portfolio import',          desc: 'With Pro, bring in your holdings from a CSV, a PDF statement or a screenshot, and track profit and loss.' },
   { icon: CalendarDays, title: 'Calendars and calculators', desc: 'Earnings and dividend dates, plus SIP, ETF, bond and FD calculators.' },
 ]
 
@@ -142,7 +142,7 @@ function ShowcaseScreener() {
             <span key={s} className={cn('rounded-full border px-3 py-1 text-xs', i === 0 ? 'border-emerald-300/40 text-emerald-200' : 'border-white/[0.08] text-zinc-400')}>{s}</span>
           ))}
         </div>
-        <p className="text-xs text-zinc-500">Every ready-made screen is named by its filters. Open one, change any value, save it as your own.</p>
+        <p className="text-xs text-zinc-500">Every ready-made screen is named by its filters. With Pro, change any value and run your own.</p>
       </div>
       <ResultRows cols={['Symbol', 'Price', 'ROE', 'Debt/Eq', 'P/E', 'Sector']} />
     </WindowFrame>

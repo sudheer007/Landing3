@@ -25,21 +25,27 @@ import {
 
 const FREE_FEATURES = [
   "Screener with the 10 ready-made screens",
+  "3 stock reports a day",
   "Fundamentals, technicals and factor scores",
+  "Watchlist with live prices",
   "Earnings and dividend calendars",
   "SIP, ETF, bond and FD calculators",
 ]
 
 /*
- * BLOCKED ON GRA-17: the app must gate exactly these features for Pro
- * (enforced on the server) before this page goes live. Keep this list and
- * the in-app paywall list (backend-v2/payment_service.py) identical.
+ * The app's API enforces exactly these Pro features. Keep the six lines after
+ * "Everything in Free, plus:" identical to the in-app paywall list:
+ * ScanG-Prod backend-v2/plan_features.py, served at /api/plans/features.
+ * Never add a feature here that the app does not deliver.
  */
 const PRO_FEATURES = [
   "Everything in Free, plus:",
-  "Ownership data: institutional and insider holdings",
-  "Unlimited saved screens (Free: 1)",
-  "Portfolio import from CSV, PDF or screenshot",
+  "Portfolio Watch: daily in-app alerts on the stocks in your portfolio and watchlist",
+  "Unlimited stock reports (Free: 3 a day)",
+  "Custom screener filters (Free: pre-built screens)",
+  "Institutional and insider holding data",
+  "Third-party analyst consensus, rating changes and price targets, labelled with their source",
+  "Portfolio tracking with P&L, including file import",
 ]
 
 const tiers = [
@@ -76,9 +82,9 @@ const tiers = [
 ]
 
 const highlights = [
-  { icon: Filter,     title: "Screens you control",  text: "Every filter visible, every value editable." },
-  { icon: Users,      title: "Who owns it",          text: "Institutional and insider holdings, and the largest institutional holder." },
-  { icon: Upload,     title: "Portfolio from a PDF", text: "Import holdings from a statement or a screenshot." },
+  { icon: Filter,     title: "Screens you control",  text: "Every filter visible. With Pro, set your own value on any of them." },
+  { icon: Users,      title: "Who owns it",          text: "With Pro: institutional and insider holdings, and the largest institutional holder." },
+  { icon: Upload,     title: "Portfolio from a PDF", text: "With Pro, import holdings from a statement or a screenshot." },
   { icon: Smartphone, title: "Web and Android",      text: "One account, one subscription." },
 ]
 

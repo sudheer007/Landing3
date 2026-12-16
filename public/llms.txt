@@ -4,13 +4,14 @@
 
 ## Graycommit Go
 
-- Screener: 10 ready-made screens named by their filters, plus custom screens users build and save. About 543 Indian stocks (Nifty 500 and more) and the S&P 500.
+- Screener: 10 ready-made screens named by their filters; Pro users set their own filter values. About 543 Indian stocks (Nifty 500 and more) and the S&P 500.
 - Ownership data: institutional and insider holdings, and the largest institutional holder.
 - Fundamentals with sector average P/E and P/B and sector peers; RSI, MACD and 50- and 200-day moving averages; momentum, value, quality, growth and technical factor scores as sortable data.
 - Earnings and dividend calendars, sector heatmap, market breadth.
 - Portfolio import from CSV, PDF or image; watchlists; SIP, ETF, bond and FD calculators.
 - Web app and Android app (com.graycommit.markets), one account.
-- Pricing: Free; Pro ₹499 a month or ₹2,499 a year, through Razorpay.
+- Portfolio Watch (Pro): daily in-app alerts with published facts (price moves of 5% or more, results dates, dividends, splits, bonuses, holding changes, insider filings) on the stocks in a user's portfolio and watchlist.
+- Pricing: Free (ready-made screens, 3 stock reports a day); Pro ₹499 a month or ₹2,499 a year, through Razorpay. Pro adds Portfolio Watch, unlimited stock reports, custom screener filters, ownership data, labelled third-party analyst data and portfolio tracking.
 
 Graycommit is not registered with SEBI as an investment adviser or research analyst. We provide data and tools for your own research, not investment advice.
 
