@@ -2,11 +2,11 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Graycommit Stock Radar pricing: Free forever, Pro at $9/month with real-time signals and AI analysis, Pro+ at $19/month with alerts, multiple portfolios, and onboarding. No credit card required to start.",
+  description: "Graycommit Go pricing: Free to start. Pro is ₹499 a month or ₹2,499 a year through Razorpay. Stock research tools for Indian and US stocks, not investment advice.",
   alternates: { canonical: "https://graycommit.com/pricing" },
   openGraph: {
-    title:       "Pricing — Graycommit Stock Radar",
-    description: "Free, Pro ($9/mo), and Pro+ ($19/mo). Real-time AI stock signals, conviction scores, and portfolio intelligence.",
+    title:       "Pricing — Graycommit Go",
+    description: "Free to start. Pro ₹499 a month or ₹2,499 a year. Screener, fundamentals, technicals and ownership data for your own research.",
     url:         "https://graycommit.com/pricing",
   },
 }

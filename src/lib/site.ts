@@ -1,0 +1,27 @@
+/**
+ * Site-wide facts for graycommit.com. Change them here, not in pages.
+ *
+ * Graycommit is not registered with SEBI, so this site sells data and
+ * research tools only: no tips, recommendations, target prices, signals or
+ * return promises anywhere.
+ */
+
+export const SITE_URL = 'https://graycommit.com'
+
+/** Live web app sign-up (the app's /login screen opens in "Create account" mode). */
+export const APP_SIGNUP_URL = 'https://markets.graycommit.com/login'
+
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.graycommit.markets'
+
+/** The app's account-deletion page (also linked from the Play listing). */
+export const DELETE_ACCOUNT_URL = 'https://markets.graycommit.com/delete-account'
+
+export const CONTACT_EMAIL = 'info@graycommit.com'
+
+export const SEBI_DISCLAIMER =
+  'Graycommit is not registered with SEBI as an investment adviser or research analyst. We provide data and tools for your own research, not investment advice.'
+
+export const PRICES = {
+  monthly: '₹499',
+  yearly: '₹2,499',
+} as const

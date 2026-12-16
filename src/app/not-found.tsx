@@ -22,10 +22,10 @@ export default function NotFound() {
                 Go Home
               </Button>
             </Link>
-            <Link href="/blog">
+            <Link href="/pricing">
               <Button variant="outline" className="border-[#333] text-[#888] hover:text-white">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Browse Blog
+                See pricing
               </Button>
             </Link>
           </div>

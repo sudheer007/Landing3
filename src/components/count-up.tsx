@@ -7,19 +7,26 @@ interface CountUpProps {
   duration?: number
 }
 
+/**
+ * Renders the final value on the server, so crawlers and no-JS readers see
+ * "1000+" rather than "0+". On the client it counts up from zero once the
+ * number scrolls into view, unless the user prefers reduced motion.
+ * Only the leading digits animate, so pass values without commas.
+ */
 export function CountUp({ value, duration = 1400 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
-  const numeric = value.match(/^(\d+(?:\.\d+)?)/)
-  const [display, setDisplay] = useState(numeric ? '0' + value.slice(numeric[1].length) : value)
+  const [display, setDisplay] = useState(value)
 
   useEffect(() => {
     const match = value.match(/^(\d+(?:\.\d+)?)/)
-    if (!match) return
+    const el = ref.current
+    if (!match || !el) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+
     const target = parseFloat(match[1])
     const suffix = value.slice(match[1].length)
     const isInt = Number.isInteger(target)
-    const el = ref.current
-    if (!el) return
+    let frame = 0
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -31,14 +38,17 @@ export function CountUp({ value, duration = 1400 }: CountUpProps) {
           const eased = 1 - Math.pow(1 - p, 3)
           const current = target * eased
           setDisplay((isInt ? Math.round(current).toString() : current.toFixed(1)) + suffix)
-          if (p < 1) requestAnimationFrame(tick)
+          if (p < 1) frame = requestAnimationFrame(tick)
         }
-        requestAnimationFrame(tick)
+        frame = requestAnimationFrame(tick)
       },
       { threshold: 0.5 }
     )
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [value, duration])
 
   return <span ref={ref}>{display}</span>
