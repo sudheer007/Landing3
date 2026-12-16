@@ -5,60 +5,96 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/reveal'
 import { CountUp } from '@/components/count-up'
-import { TickerTape } from '@/components/ticker-tape'
+import { SebiDisclaimer } from '@/components/sebi-disclaimer'
 import { telgraf } from '@/app/fonts/fonts'
+import { APP_SIGNUP_URL, PRICES } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import {
-  ArrowUpRight, BarChart3, BellRing, BookOpen,
-  Brain, FileText, Gauge, LineChart,
-  Radar, Shield, TrendingDown, TrendingUp,
+  ArrowUpRight, BarChart3, CalendarDays, Filter,
+  Scale, Upload, Users,
 } from 'lucide-react'
+
+/*
+ * Compliance: Graycommit is not registered with SEBI. This page describes
+ * data and research tools only. No signals, scores shown as rankings,
+ * target prices, stop-losses, arrows, "live" prices or return claims.
+ * The app illustrations below are schematic (grey bars, not numbers) until
+ * real screenshots of the research-tool build replace them.
+ */
 
 /* ─── DATA ─────────────────────────────────────── */
 
-const opportunities = [
-  { ticker: 'NVDA', name: 'Nvidia Corporation',    price: '$142.80', change: '+4.8%', up: true,  signal: 'Breakout',     score: 94 },
-  { ticker: 'AVGO', name: 'Broadcom Inc.',         price: '$218.40', change: '+3.2%', up: true,  signal: 'Momentum',     score: 87 },
-  { ticker: 'MSFT', name: 'Microsoft Corporation', price: '$498.12', change: '+1.6%', up: true,  signal: 'Accumulation', score: 78 },
-  { ticker: 'META', name: 'Meta Platforms',        price: '$612.05', change: '-1.2%', up: false, signal: 'Watch',        score: 52 },
+// Values without commas: CountUp animates only the leading digits.
+const stats = [
+  ['1000+', 'Indian and US stocks'],
+  ['10',    'Ready-made screens'],
+  ['60+',   'Screener metrics'],
 ]
 
 const features = [
-  { icon: Radar,    title: 'AI Stock Radar',         desc: 'Continuously scans market data to surface high-conviction setups.' },
-  { icon: Gauge,    title: 'Conviction Score',        desc: 'Proprietary 0–100 ranking weighing momentum, fundamentals, and risk.' },
-  { icon: Brain,    title: 'AI Market Analyst',       desc: 'Ask anything about a stock. Get institutional-grade research instantly.' },
-  { icon: BarChart3,title: 'Portfolio Intelligence',  desc: 'Real-time health scoring, concentration risk, and rebalancing signals.' },
-  { icon: Shield,   title: 'Risk Radar',              desc: 'Identifies tail risks, earnings exposure, and sentiment shifts early.' },
-  { icon: FileText, title: 'Daily AI Brief',          desc: 'A concise morning brief covering the signals that matter for your portfolio.' },
+  { icon: Filter,       title: 'Screener',                  desc: '10 ready-made screens named by what they filter, plus your own. Save them and run them any day.' },
+  { icon: Users,        title: 'Ownership data',            desc: 'Institutional and insider holdings and the largest institutional holder, on the stock analyzer.' },
+  { icon: Scale,        title: 'Fundamentals vs sector',    desc: 'P/E, P/B, PEG, ROE, margins and debt, with the sector average P/E and P/B and a table of sector peers.' },
+  { icon: BarChart3,    title: 'Technical indicators',      desc: 'RSI, MACD, 50- and 200-day moving averages and volume surge, on every stock and as screener filters.' },
+  { icon: Upload,       title: 'Portfolio import',          desc: 'Bring in your holdings from a CSV, a PDF statement or a screenshot. Track profit and loss.' },
+  { icon: CalendarDays, title: 'Calendars and calculators', desc: 'Earnings and dividend dates, plus SIP, ETF, bond and FD calculators.' },
 ]
 
-const showcaseTabs = ['Dashboard', 'AI Analysis', 'Opportunity Feed', 'Portfolio']
+const showcaseTabs = ['Screener', 'Stock page', 'Ownership', 'Portfolio']
 
-const heatCells = [
-  { label: 'Tech',    v: 91, up: true  }, { label: 'Energy', v: 76, up: true  },
-  { label: 'Health',  v: 68, up: true  }, { label: 'Fin',    v: 62, up: true  },
-  { label: 'Indust',  v: 54, up: false }, { label: 'Cons',   v: 41, up: false },
-  { label: 'Util',    v: 38, up: false }, { label: 'RE',      v: 29, up: false },
-]
+/* ─── SCHEMATIC UI PIECES ──────────────────────── */
 
-const portfolioAlloc = [
-  { label: 'Technology',  pct: 42, color: 'bg-emerald-400' },
-  { label: 'Financials',  pct: 18, color: 'bg-cyan-400'    },
-  { label: 'Healthcare',  pct: 14, color: 'bg-blue-400'    },
-  { label: 'Energy',      pct: 9,  color: 'bg-amber-400'   },
-  { label: 'Other',       pct: 17, color: 'bg-zinc-600'    },
-]
+/** A grey placeholder bar standing in for a value in the illustrations. */
+function Bar({ w = 'w-10', className }: { w?: string; className?: string }) {
+  return <span aria-hidden className={cn('inline-block h-2 rounded-full bg-white/[0.08] align-middle', w, className)} />
+}
 
-/* ─── HERO APP MOCKUP ───────────────────────────── */
+function Chip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-1 font-mono text-[10px] text-zinc-300">
+      {children}
+    </span>
+  )
+}
+
+function WindowFrame({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-xl border border-white/[0.08] bg-[#090b0f] overflow-hidden">
+      <div className="border-b border-white/[0.06] bg-[#0c0e13] px-5 py-3 flex items-center justify-between">
+        <span className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">{title}</span>
+        <span className="font-mono text-[10px] text-zinc-600">Illustration</span>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function ResultRows({ cols, rows = 5 }: { cols: string[]; rows?: number }) {
+  return (
+    <div className="divide-y divide-white/[0.04]">
+      <div className="grid gap-3 px-5 py-2.5" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}>
+        {cols.map((c) => (
+          <span key={c} className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{c}</span>
+        ))}
+      </div>
+      {Array.from({ length: rows }).map((_, r) => (
+        <div key={r} className="grid gap-3 px-5 py-3" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}>
+          {cols.map((c, i) => (
+            <Bar key={c} w={i === 0 ? 'w-14' : r % 2 ? 'w-8' : 'w-10'} className={i === 0 ? 'bg-white/[0.14]' : undefined} />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ─── HERO ILLUSTRATION ────────────────────────── */
 
 function AppMockup() {
   return (
     <div className="group relative w-full [perspective:1800px] animate-float-slow">
-      {/* Glow */}
-      <div className="absolute -inset-12 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none transition-colors duration-700 group-hover:bg-emerald-500/20" />
-      <div className="absolute -inset-8 rounded-full bg-cyan-500/5 blur-2xl pointer-events-none" />
+      <div className="absolute -inset-12 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
 
-      {/* Window */}
       <div className="relative rounded-2xl border border-white/[0.1] bg-[#090b0f] shadow-[0_40px_120px_rgba(0,0,0,0.9)] overflow-hidden transition-transform duration-700 ease-out group-hover:[transform:rotateX(2deg)_rotateY(-5deg)_scale(1.015)]">
         {/* Window chrome */}
         <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#0c0e13] px-4 h-9">
@@ -67,309 +103,115 @@ function AppMockup() {
             <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
             <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           </div>
-          <span className="font-mono text-[10px] text-zinc-600 tracking-widest">GRAYCOMMIT STOCK RADAR</span>
-          <div className="flex items-center gap-1.5">
-            <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" style={{ animation: 'pulse-dot 2s ease-in-out infinite' }} />
-            <span className="font-mono text-[10px] text-emerald-400">LIVE</span>
-          </div>
+          <span className="font-mono text-[10px] text-zinc-500 tracking-widest">GRAYCOMMIT GO · SCREENER</span>
+          <span className="font-mono text-[10px] text-zinc-600">Illustration</span>
         </div>
 
-        {/* App layout */}
-        <div className="flex" style={{ height: 420 }}>
-
-          {/* Sidebar */}
-          <div className="flex w-10 flex-col items-center gap-3 border-r border-white/[0.06] py-3">
-            {[Radar, BarChart3, Shield, BellRing, BookOpen].map((Icon, i) => (
-              <button key={i} className={cn('flex h-7 w-7 items-center justify-center rounded-md transition', i === 0 ? 'bg-white/[0.08] text-white' : 'text-zinc-600 hover:text-zinc-400')}>
-                <Icon className="h-3.5 w-3.5" />
-              </button>
-            ))}
+        <div className="p-4 space-y-4">
+          {/* The user's own rules */}
+          <div>
+            <div className="mb-2 font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-500">Your filters</div>
+            <div className="flex flex-wrap gap-1.5">
+              <Chip>Market: India</Chip>
+              <Chip>ROE ≥ 18%</Chip>
+              <Chip>Debt / equity ≤ 80</Chip>
+              <Chip>+ Add filter</Chip>
+            </div>
           </div>
 
-          {/* AI Opportunity Feed */}
-          <div className="flex flex-1 flex-col border-r border-white/[0.06]">
-            <div className="border-b border-white/[0.06] px-3 py-2">
-              <span className="font-mono text-[9px] tracking-[0.15em] text-zinc-600 uppercase">AI Opportunity Feed</span>
-            </div>
-            <div className="flex-1 overflow-hidden space-y-1 p-2">
-              {opportunities.map((o) => (
-                <div key={o.ticker} className="rounded-lg border border-white/[0.06] bg-white/[0.025] p-2.5 transition hover:bg-white/[0.04]">
-                  <div className="flex items-start justify-between mb-1.5">
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[11px] font-semibold text-white">{o.ticker}</span>
-                        <span className={cn('rounded px-1 py-0.5 text-[8px] font-medium', o.signal === 'Breakout' ? 'bg-emerald-400/15 text-emerald-300' : o.signal === 'Momentum' ? 'bg-amber-400/15 text-amber-300' : o.signal === 'Accumulation' ? 'bg-cyan-400/15 text-cyan-300' : 'bg-zinc-700 text-zinc-400')}>
-                          {o.signal}
-                        </span>
-                      </div>
-                      <div className="text-[9px] text-zinc-600 mt-0.5">{o.name}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-mono text-[10px] text-white">{o.price}</div>
-                      <div className={cn('font-mono text-[9px]', o.up ? 'text-emerald-400' : 'text-red-400')}>
-                        {o.up ? <TrendingUp className="inline h-2.5 w-2.5 mr-0.5" /> : <TrendingDown className="inline h-2.5 w-2.5 mr-0.5" />}
-                        {o.change}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <div className="h-1 flex-1 rounded-full bg-white/[0.06]">
-                      <div className={cn('h-full rounded-full', o.score >= 80 ? 'bg-emerald-400' : o.score >= 60 ? 'bg-amber-400' : 'bg-zinc-500')} style={{ width: `${o.score}%` }} />
-                    </div>
-                    <span className="font-mono text-[9px] text-zinc-400 w-5 text-right">{o.score}</span>
-                  </div>
+          {/* Matching stocks, as data columns, not a ranking */}
+          <div className="rounded-lg border border-white/[0.06]">
+            <ResultRows cols={['Symbol', 'Price', 'ROE', 'Debt/Eq', 'P/E']} rows={6} />
+          </div>
+
+          <SebiDisclaimer className="text-[10px] leading-4 text-zinc-500" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ─── SHOWCASE SCREENS (schematic) ─────────────── */
+
+function ShowcaseScreener() {
+  return (
+    <WindowFrame title="Screener">
+      <div className="p-5 space-y-4">
+        <div className="flex flex-wrap gap-2">
+          {['ROE ≥ 18%, debt/equity ≤ 80', 'P/E ≤ 15, P/B ≤ 2.5', 'RSI ≤ 35', 'Dividend yield ≥ 3%', 'Within 3% of 52-week high'].map((s, i) => (
+            <span key={s} className={cn('rounded-full border px-3 py-1 text-xs', i === 0 ? 'border-emerald-300/40 text-emerald-200' : 'border-white/[0.08] text-zinc-400')}>{s}</span>
+          ))}
+        </div>
+        <p className="text-xs text-zinc-500">Every ready-made screen is named by its filters. Open one, change any value, save it as your own.</p>
+      </div>
+      <ResultRows cols={['Symbol', 'Price', 'ROE', 'Debt/Eq', 'P/E', 'Sector']} />
+    </WindowFrame>
+  )
+}
+
+function ShowcaseStock() {
+  const sections: [string, string[]][] = [
+    ['Fundamentals', ['P/E', 'P/B', 'PEG', 'ROE', 'Net margin', 'Debt/Eq']],
+    ['Sector', ['Sector avg P/E', 'Sector avg P/B', 'Peers']],
+    ['Technicals', ['RSI (14)', 'MACD', 'SMA 50', 'SMA 200']],
+    ['Factor scores', ['Momentum', 'Value', 'Quality', 'Growth', 'Technical']],
+  ]
+  return (
+    <WindowFrame title="Stock page">
+      <div className="p-5 grid gap-4 sm:grid-cols-2">
+        {sections.map(([title, items]) => (
+          <div key={title} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4">
+            <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500">{title}</div>
+            <div className="space-y-2">
+              {items.map((it) => (
+                <div key={it} className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-zinc-400">{it}</span>
+                  <Bar />
                 </div>
               ))}
             </div>
           </div>
-
-          {/* Right panels */}
-          <div className="flex w-44 flex-col">
-            {/* Conviction Score */}
-            <div className="border-b border-white/[0.06] p-3">
-              <div className="font-mono text-[8px] tracking-widest text-zinc-600 uppercase mb-2">Conviction Score</div>
-              <svg viewBox="0 0 100 62" className="w-full">
-                <path d="M12,58 A38,38 0 0,1 88,58" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="5" strokeLinecap="round"/>
-                <path d="M12,58 A38,38 0 0,1 88,58" fill="none" stroke="#22c55e" strokeWidth="5" strokeLinecap="round" strokeDasharray="120" strokeDashoffset="7.2" />
-                <text x="50" y="54" textAnchor="middle" fill="white" fontSize="18" fontWeight="700" fontFamily="monospace">94</text>
-                <text x="50" y="64" textAnchor="middle" fill="#52525b" fontSize="6" fontFamily="monospace">/ 100</text>
-              </svg>
-              <div className="mt-1.5 text-center font-mono text-[8px] text-emerald-400">Strong Buy</div>
-            </div>
-
-            {/* Portfolio Health */}
-            <div className="border-b border-white/[0.06] p-3">
-              <div className="font-mono text-[8px] tracking-widest text-zinc-600 uppercase mb-2">Portfolio Health</div>
-              <div className="flex items-end justify-between mb-1.5">
-                <span className="font-mono text-[17px] font-bold text-white leading-none">87</span>
-                <span className="font-mono text-[8px] text-zinc-500">/ 100</span>
-              </div>
-              <div className="space-y-1">
-                {[['Momentum','bg-emerald-400',88],['Diversif.','bg-cyan-400',82],['Risk Adj.','bg-blue-400',91]].map(([l,c,v]) => (
-                  <div key={String(l)} className="flex items-center gap-1.5">
-                    <div className="h-1 w-full rounded-full bg-white/[0.05]">
-                      <div className={cn('h-full rounded-full', String(c))} style={{ width: `${v}%` }} />
-                    </div>
-                    <span className="font-mono text-[8px] text-zinc-600 w-10 shrink-0">{l}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* AI Chat */}
-            <div className="flex-1 p-3 flex flex-col">
-              <div className="font-mono text-[8px] tracking-widest text-zinc-600 uppercase mb-2">AI Analyst</div>
-              <div className="flex-1 space-y-1.5 overflow-hidden">
-                <div className="rounded-lg bg-white/[0.04] p-2">
-                  <p className="text-[8px] text-zinc-300 leading-relaxed">NVDA is in a textbook breakout from a 6-week base. Volume confirmation is strong at 2.4× the 50-day average.</p>
-                </div>
-                <div className="rounded-lg bg-white/[0.04] p-2">
-                  <p className="text-[8px] text-zinc-300 leading-relaxed">Price target: $168. Invalidation below $134. Risk/reward: 3.2×.</p>
-                </div>
-              </div>
-              <div className="mt-2 flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1.5">
-                <span className="text-[8px] text-zinc-600 flex-1">Ask about any stock…</span>
-                <ArrowUpRight className="h-2.5 w-2.5 text-zinc-700" />
-              </div>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
-    </div>
+      <div className="px-5 pb-5 space-y-2">
+        <p className="text-xs text-zinc-500">Factor scores describe a stock on a 0-100 scale. They are data to sort and filter, not a rating or a call.</p>
+        <SebiDisclaimer />
+      </div>
+    </WindowFrame>
   )
 }
 
-/* ─── SHOWCASE SCREENS ─────────────────────────── */
-
-function ShowcaseDashboard() {
+function ShowcaseOwnership() {
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#090b0f] overflow-hidden">
-      <div className="border-b border-white/[0.06] bg-[#0c0e13] px-5 py-3 flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">Dashboard</span>
-        <div className="flex items-center gap-1.5"><div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"/><span className="font-mono text-[10px] text-emerald-400">LIVE</span></div>
-      </div>
-      <div className="p-5 space-y-5">
-        <div className="grid grid-cols-3 gap-3">
-          {[['Portfolio Value','$284,750','+2.4%', true],["Today's P&L",'$4,130','+1.47%',true],['Active Signals','23','↑ 7 new', true]].map(([l,v,s,up]) => (
-            <div key={String(l)} className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-3">
-              <div className="text-[10px] text-zinc-600 mb-1">{l}</div>
-              <div className="font-mono text-lg font-semibold text-white">{v}</div>
-              <div className={cn('font-mono text-[10px]', up ? 'text-emerald-400' : 'text-red-400')}>{s}</div>
-            </div>
-          ))}
-        </div>
-        <div>
-          <div className="text-[10px] text-zinc-600 mb-2">Conviction Trend — 30d</div>
-          <svg viewBox="0 0 400 60" className="w-full h-12" preserveAspectRatio="none">
-            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#22c55e" stopOpacity="0.25"/><stop offset="100%" stopColor="#22c55e" stopOpacity="0"/></linearGradient></defs>
-            <path d="M0,50 L40,42 L80,38 L120,40 L160,30 L200,22 L240,18 L280,12 L320,8 L360,5 L400,4 L400,60 L0,60 Z" fill="url(#g1)"/>
-            <path d="M0,50 L40,42 L80,38 L120,40 L160,30 L200,22 L240,18 L280,12 L320,8 L360,5 L400,4" fill="none" stroke="#22c55e" strokeWidth="1.5"/>
-          </svg>
-        </div>
-        <div className="space-y-2">
-          <div className="text-[10px] text-zinc-600 mb-1">Top Signals Today</div>
-          {opportunities.slice(0,3).map(o => (
-            <div key={o.ticker} className="flex items-center gap-3">
-              <span className="font-mono text-xs font-semibold text-white w-12">{o.ticker}</span>
-              <span className="text-[10px] text-zinc-500 w-20">{o.signal}</span>
-              <div className="flex-1 h-1 rounded-full bg-white/[0.05]">
-                <div className="h-full rounded-full bg-emerald-400" style={{width:`${o.score}%`}} />
-              </div>
-              <span className="font-mono text-[10px] text-zinc-400 w-6">{o.score}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ShowcaseAnalysis() {
-  return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#090b0f] overflow-hidden">
-      <div className="border-b border-white/[0.06] bg-[#0c0e13] px-5 py-3">
-        <span className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">AI Stock Analysis</span>
-      </div>
-      <div className="p-5 space-y-5">
-        <div className="flex items-start justify-between">
-          <div>
-            <div className="flex items-center gap-2"><span className="text-2xl font-bold text-white font-mono">NVDA</span><span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] text-emerald-300 font-medium">Breakout</span></div>
-            <div className="text-sm text-zinc-500 mt-0.5">Nvidia Corporation</div>
-          </div>
-          <div className="text-right">
-            <div className="font-mono text-xl font-semibold text-white">$142.80</div>
-            <div className="font-mono text-sm text-emerald-400">+4.8% today</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-6">
-          <svg viewBox="0 0 100 64" className="w-28 shrink-0">
-            <path d="M10,58 A40,40 0 0,1 90,58" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="6" strokeLinecap="round"/>
-            <path d="M10,58 A40,40 0 0,1 90,58" fill="none" stroke="#22c55e" strokeWidth="6" strokeLinecap="round" strokeDasharray="126" strokeDashoffset="7.5"/>
-            <text x="50" y="55" textAnchor="middle" fill="white" fontSize="20" fontWeight="700" fontFamily="monospace">94</text>
-          </svg>
-          <div className="flex-1 space-y-2">
-            {[['Momentum','bg-emerald-400',96],['Technical','bg-cyan-400',91],['Fundamental','bg-blue-400',88],['Risk-Adj.','bg-amber-400',92]].map(([l,c,v]) => (
-              <div key={String(l)} className="flex items-center gap-2">
-                <span className="text-[10px] text-zinc-500 w-20">{l}</span>
-                <div className="flex-1 h-1 rounded-full bg-white/[0.05]"><div className={cn('h-full rounded-full',String(c))} style={{width:`${v}%`}}/></div>
-                <span className="font-mono text-[10px] text-zinc-400">{v}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4">
-          <div className="text-[10px] text-zinc-600 mb-2 uppercase tracking-widest font-mono">AI Analysis</div>
-          <p className="text-sm text-zinc-300 leading-relaxed">"NVDA is in a textbook breakout from a 6-week consolidation base with above-average volume at 2.4× the 50-day average. Institutional activity is accelerating. Price target: $168. Invalidation below $134."</p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ShowcaseFeed() {
-  return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#090b0f] overflow-hidden">
-      <div className="border-b border-white/[0.06] bg-[#0c0e13] px-5 py-3 flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">Opportunity Feed</span>
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] text-zinc-600">Sort: Conviction</span>
-          <span className="text-[10px] text-emerald-400 font-mono">24 signals</span>
-        </div>
-      </div>
-      <div className="divide-y divide-white/[0.04]">
-        {[
-          {ticker:'NVDA',name:'Nvidia',change:'+4.8%',up:true,signal:'Breakout',score:94,action:'Buy Zone'},
-          {ticker:'AVGO',name:'Broadcom',change:'+3.2%',up:true,signal:'Momentum',score:87,action:'Entry'},
-          {ticker:'MSFT',name:'Microsoft',change:'+1.6%',up:true,signal:'Accumulation',score:78,action:'Watch'},
-          {ticker:'CRWD',name:'CrowdStrike',change:'+2.1%',up:true,signal:'Volume',score:71,action:'Alert'},
-          {ticker:'META',name:'Meta',change:'-1.2%',up:false,signal:'Hold',score:52,action:'Monitor'},
-          {ticker:'TSLA',name:'Tesla',change:'-2.1%',up:false,signal:'Risk',score:38,action:'Caution'},
-        ].map(o => (
-          <div key={o.ticker} className="flex items-center gap-4 px-5 py-3 hover:bg-white/[0.02] transition">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.03]">
-              <div className={cn('h-1.5 w-1.5 rounded-full', o.score >= 70 ? 'bg-emerald-400' : 'bg-zinc-500')} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-semibold text-white">{o.ticker}</span>
-                <span className="text-[10px] text-zinc-600">{o.name}</span>
-              </div>
-            </div>
-            <span className={cn('rounded px-1.5 py-0.5 text-[9px] font-medium',
-              o.signal==='Breakout'?'bg-emerald-400/10 text-emerald-300':
-              o.signal==='Momentum'||o.signal==='Volume'?'bg-amber-400/10 text-amber-300':
-              o.signal==='Accumulation'?'bg-cyan-400/10 text-cyan-300':'bg-zinc-800 text-zinc-500'
-            )}>{o.signal}</span>
-            <div className="w-16 text-right">
-              <div className={cn('font-mono text-xs', o.up ? 'text-emerald-400' : 'text-red-400')}>{o.change}</div>
-              <div className="font-mono text-[9px] text-zinc-600">{o.action}</div>
-            </div>
-            <div className="font-mono text-sm font-semibold text-white w-8 text-right">{o.score}</div>
+    <WindowFrame title="Ownership">
+      <div className="p-5 grid gap-4 sm:grid-cols-3">
+        {['Held by institutions', 'Held by insiders', 'Largest institutional holder'].map((l) => (
+          <div key={l} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4">
+            <div className="text-xs text-zinc-500 mb-2">{l}</div>
+            <Bar w="w-20" className="h-3 bg-white/[0.12]" />
           </div>
         ))}
       </div>
-    </div>
+      <p className="px-5 pb-5 text-xs text-zinc-500">Shareholding data for the stock you are researching, alongside its fundamentals and technicals.</p>
+    </WindowFrame>
   )
 }
 
 function ShowcasePortfolio() {
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#090b0f] overflow-hidden">
-      <div className="border-b border-white/[0.06] bg-[#0c0e13] px-5 py-3 flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">Portfolio Insights</span>
-        <div className="flex items-center gap-1.5"><span className="font-mono text-[10px] text-zinc-500">Health</span><span className="font-mono text-[10px] text-emerald-400 font-semibold">87/100</span></div>
+    <WindowFrame title="Portfolio">
+      <div className="p-5 flex flex-wrap gap-2">
+        <Chip>Import CSV</Chip>
+        <Chip>Import PDF statement</Chip>
+        <Chip>Import screenshot</Chip>
       </div>
-      <div className="p-5 space-y-5">
-        <div className="grid grid-cols-3 gap-3">
-          {[['Total Value','$284,750'],['Annualized','+18.4%'],['Sharpe Ratio','1.87']].map(([l,v]) => (
-            <div key={String(l)} className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-3">
-              <div className="text-[10px] text-zinc-600">{l}</div>
-              <div className="font-mono text-base font-semibold text-white mt-0.5">{v}</div>
-            </div>
-          ))}
-        </div>
-        <div>
-          <div className="text-[10px] text-zinc-600 mb-3 font-mono uppercase tracking-widest">Allocation</div>
-          <div className="space-y-2">
-            {portfolioAlloc.map(a => (
-              <div key={a.label} className="flex items-center gap-3">
-                <span className="text-xs text-zinc-400 w-20">{a.label}</span>
-                <div className="flex-1 h-1.5 rounded-full bg-white/[0.05]">
-                  <div className={cn('h-full rounded-full', a.color)} style={{width:`${a.pct}%`}}/>
-                </div>
-                <span className="font-mono text-[10px] text-zinc-500 w-8 text-right">{a.pct}%</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4">
-          <div className="text-[10px] text-zinc-600 mb-3 font-mono uppercase tracking-widest">Risk Metrics</div>
-          <div className="grid grid-cols-3 gap-3">
-            {[['Beta','1.24'],['Max DD','-12.3%'],['VaR (95%)','$3,420']].map(([l,v]) => (
-              <div key={String(l)}>
-                <div className="text-[9px] text-zinc-600">{l}</div>
-                <div className="font-mono text-sm text-white font-medium">{v}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div className="text-[10px] text-zinc-600 mb-2 font-mono uppercase tracking-widest">Sector Heatmap</div>
-          <div className="grid grid-cols-4 gap-1">
-            {heatCells.map(c => (
-              <div key={c.label} className={cn('rounded p-2 text-center', c.up ? 'bg-emerald-500/20' : 'bg-red-500/10')}>
-                <div className={cn('font-mono text-[9px] font-semibold', c.up ? 'text-emerald-300' : 'text-red-400')}>{c.v}</div>
-                <div className="font-mono text-[8px] text-zinc-600 mt-0.5">{c.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+      <ResultRows cols={['Holding', 'Qty', 'Avg price', 'Price', 'P&L']} rows={4} />
+      <p className="px-5 py-4 text-xs text-zinc-500">Your holdings, priced and totalled. Shown here with placeholder values.</p>
+    </WindowFrame>
   )
 }
 
-const showcaseComponents = [ShowcaseDashboard, ShowcaseAnalysis, ShowcaseFeed, ShowcasePortfolio]
+const showcaseComponents = [ShowcaseScreener, ShowcaseStock, ShowcaseOwnership, ShowcasePortfolio]
 
 /* ─── PAGE ─────────────────────────────────────── */
 
@@ -411,58 +253,58 @@ export default function HomePage() {
               {/* Badge */}
               <Reveal>
                 <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 backdrop-blur-sm">
-                  <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" style={{animation:'pulse-dot 2s ease-in-out infinite'}} />
-                  <span className="font-mono text-xs tracking-widest text-zinc-300 uppercase">Introducing Graycommit Stock Radar</span>
+                  <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="font-mono text-xs tracking-widest text-zinc-300 uppercase">Graycommit Go · stock research for Indian investors</span>
                 </div>
               </Reveal>
 
               {/* Headline */}
               <Reveal delay={80}>
                 <h1 className={cn(telgraf.className, 'text-[clamp(42px,6vw,78px)] font-black leading-[0.93] tracking-[-0.04em] text-white mb-6')}>
-                  Institutional-grade<br />
-                  market intelligence.<br />
-                  <span className="text-transparent" style={{WebkitTextStroke:'1px rgba(255,255,255,0.3)'}}>Powered by AI.</span>
+                  Research stocks<br />
+                  yourself.<br />
+                  <span className="text-transparent" style={{WebkitTextStroke:'1px rgba(255,255,255,0.3)'}}>Skip the tips.</span>
                 </h1>
               </Reveal>
 
               {/* Subheadline */}
               <Reveal delay={160}>
                 <p className="max-w-lg text-lg leading-8 text-zinc-400 mb-10">
-                  Graycommit Stock Radar continuously scans market data, earnings, news, technical indicators and institutional activity to surface high-conviction investment opportunities before they become obvious.
+                  Screen 500+ Indian stocks and the S&amp;P 500 with your own rules, see who owns each company, and check its valuation against its sector. On the web and Android, with one account.
                 </p>
               </Reveal>
 
               {/* CTAs */}
               <Reveal delay={240}>
-                <div id="waitlist" className="scroll-mt-24 flex flex-col sm:flex-row gap-3 mb-10">
+                <div className="flex flex-col sm:flex-row gap-3 mb-4">
                   <Button asChild size="lg" className="group/btn rounded-full px-6 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300 hover:shadow-[0_0_40px_rgba(52,211,153,0.35)]">
-                    <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
-                      Get Started Free
+                    <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+                      Start free
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                     </Link>
                   </Button>
-                  <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer"
+                  <Link href="/pricing"
                     className="group/btn inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-6 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.08] hover:text-white">
-                    View Demo
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                    See pricing
                   </Link>
                 </div>
+                <SebiDisclaimer className="max-w-lg mb-10" />
               </Reveal>
 
               {/* Stats */}
               <Reveal delay={320}>
                 <div className="flex gap-8 border-t border-white/[0.06] pt-8">
-                  {[['18K+','Stocks scanned daily'],['42ms','Signal latency'],['24/7','Market watch']].map(([v,l]) => (
-                    <div key={String(l)}>
+                  {stats.map(([v,l]) => (
+                    <div key={l}>
                       <div className="font-mono text-xl font-bold text-white"><CountUp value={v} /></div>
-                      <div className="text-xs text-zinc-600 mt-0.5">{l}</div>
+                      <div className="text-xs text-zinc-500 mt-0.5">{l}</div>
                     </div>
                   ))}
                 </div>
               </Reveal>
             </div>
 
-            {/* Right — App UI */}
+            {/* Right — schematic app illustration */}
             <div className="hidden lg:block">
               <AppMockup />
             </div>
@@ -470,16 +312,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── TICKER TAPE ────────────────────────── */}
-      <TickerTape />
-
       {/* ── FEATURES ───────────────────────────── */}
-      <section className="border-t border-white/[0.06] py-28">
+      <section id="features" className="border-t border-white/[0.06] py-28 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="mb-16">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-4">Capabilities</p>
-            <h2 className={cn(telgraf.className, 'text-[clamp(32px,4vw,52px)] font-black tracking-[-0.03em] text-white max-w-xl leading-tight')}>
-              Every tool a serious investor needs.
+            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-4">What&apos;s inside</p>
+            <h2 className={cn(telgraf.className, 'text-[clamp(32px,4vw,52px)] font-black tracking-[-0.03em] text-white max-w-2xl leading-tight')}>
+              Everything you need to research a stock. No tips attached.
             </h2>
           </Reveal>
           <div className="grid gap-px grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-white/[0.06] rounded-2xl overflow-hidden">
@@ -491,7 +330,7 @@ export default function HomePage() {
                     <f.icon className="h-4 w-4 text-zinc-500 transition group-hover:text-emerald-300" />
                   </div>
                   <h3 className="text-base font-semibold text-white mb-2">{f.title}</h3>
-                  <p className="text-sm leading-6 text-zinc-500">{f.desc}</p>
+                  <p className="text-sm leading-6 text-zinc-400">{f.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -500,68 +339,72 @@ export default function HomePage() {
       </section>
 
       {/* ── PRODUCT SHOWCASE ───────────────────── */}
-      <section id="showcase" className="border-t border-white/[0.06] py-28 scroll-mt-16">
+      <section id="showcase" className="overflow-hidden border-t border-white/[0.06] py-28 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal className="mb-12">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-4">The Product</p>
+            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-4">The app</p>
             <h2 className={cn(telgraf.className, 'text-[clamp(32px,4vw,52px)] font-black tracking-[-0.03em] text-white max-w-2xl leading-tight')}>
-              Built for the way professionals actually work.
+              One screen per question you ask about a stock.
             </h2>
             <p className="mt-4 max-w-xl text-zinc-400 leading-7">
-              Every screen is designed for speed and signal clarity. No dashboards buried in settings. No learning curve.
+              What matches my rules? Who owns it? Is it cheap for its sector? What do I already own? Each has its own screen. Nothing is buried in settings.
             </p>
           </Reveal>
 
           {/* Tab selector */}
-          <Reveal delay={100} className="mb-6 flex gap-1 rounded-xl border border-white/[0.06] bg-white/[0.02] p-1 w-fit">
-            {showcaseTabs.map((tab, i) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(i)}
-                className={cn('rounded-lg px-4 py-2 text-sm font-medium transition', activeTab === i ? 'bg-white/[0.08] text-white' : 'text-zinc-500 hover:text-zinc-300')}
-              >
-                {tab}
-              </button>
-            ))}
+          <Reveal delay={100} className="mb-6 flex flex-wrap gap-1 rounded-xl border border-white/[0.06] bg-white/[0.02] p-1 w-fit">
+            <div role="tablist" aria-label="App screens" className="flex flex-wrap gap-1">
+              {showcaseTabs.map((tab, i) => (
+                <button
+                  key={tab}
+                  role="tab"
+                  aria-selected={activeTab === i}
+                  onClick={() => setActiveTab(i)}
+                  className={cn('rounded-lg px-4 py-2 text-sm font-medium transition', activeTab === i ? 'bg-white/[0.08] text-white' : 'text-zinc-500 hover:text-zinc-300')}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
           </Reveal>
 
           {/* Active screen */}
           <div className="relative">
             <div className="absolute -inset-8 rounded-3xl bg-emerald-500/[0.04] blur-2xl pointer-events-none" />
-            <div key={activeTab} className="relative animate-scale-in">
+            <div key={activeTab} role="tabpanel" className="relative animate-scale-in">
               <ActiveScreen />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── ABOUT ──────────────────────────────── */}
+      {/* ── HOW WE WORK ────────────────────────── */}
       <section className="border-t border-white/[0.06] py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <Reveal>
-              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-6">About Graycommit</p>
+              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-6">How we work</p>
               <h2 className={cn(telgraf.className, 'text-[clamp(32px,4vw,52px)] font-black tracking-[-0.03em] text-white leading-tight mb-6')}>
-                Built by Graycommit.
+                Data, not tips.
               </h2>
               <p className="text-lg leading-8 text-zinc-400 mb-4">
-                Graycommit builds AI-powered intelligence products that help professionals make better decisions.
+                Graycommit Go is built for investors who make their own decisions. We give you the numbers and the tools. We don&apos;t tell you what to trade.
               </p>
               <p className="text-lg leading-8 text-zinc-400">
-                Our first flagship product is Graycommit Stock Radar, an AI-first platform designed to bring institutional-quality market research to every investor.
+                Graycommit is a company registered in India. We are not registered with SEBI as an investment adviser or research analyst, so we never give recommendations, and we say so on every page.
               </p>
             </Reveal>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { v: 'AI-First',    l: 'Not a screener with AI bolted on. Built from the ground up for machine intelligence.' },
-                { v: 'Institutional', l: 'The same signals hedge funds use. Now accessible to every investor.' },
-                { v: 'Real-time',   l: '42ms median signal latency. You see the opportunity when it forms.' },
-                { v: 'Transparent', l: 'Every score explained. Understand why, not just what.' },
+                { v: 'Your filters',    l: 'Every screen is a set of rules you can see and change. Nothing is hidden behind a score.' },
+                { v: 'India and US',    l: 'About 543 Indian stocks and the S&P 500, in one app.' },
+                { v: 'Web and Android', l: 'One account in the web app and on Google Play.' },
+                { v: 'Cancel any time', l: 'Cancel in the app. Pro stays on until the end of the period you paid for.' },
               ].map(({ v, l }, i) => (
                 <Reveal key={v} delay={i * 80}>
                   <div className="h-full rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 transition hover:-translate-y-0.5 hover:border-emerald-300/20 hover:bg-white/[0.03]">
                     <div className="font-mono text-xs text-emerald-400 mb-2">{v}</div>
-                    <p className="text-sm text-zinc-500 leading-6">{l}</p>
+                    <p className="text-sm text-zinc-400 leading-6">{l}</p>
                   </div>
                 </Reveal>
               ))}
@@ -583,25 +426,26 @@ export default function HomePage() {
               style={{background:'radial-gradient(ellipse 40% 40% at 50% 0%,rgba(6,182,212,0.06),transparent)'}} />
 
             <Reveal className="relative">
-              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-600 uppercase mb-6">Now Live</p>
+              <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase mb-6">Free to start</p>
               <h2 className={cn(telgraf.className, 'text-[clamp(36px,5vw,72px)] font-black tracking-[-0.04em] text-white leading-[0.95] mb-5')}>
-                Invest with intelligence.
+                Your rules. Your research. Your decision.
               </h2>
               <p className="mx-auto max-w-lg text-lg leading-8 text-zinc-400 mb-10">
-                Join the next generation of investors using AI to discover opportunities faster.
+                Start free on the web or Android. Upgrade to Pro for {PRICES.monthly} a month when it&apos;s worth it to you.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button asChild size="lg" className="group/btn rounded-full px-8 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300 hover:shadow-[0_0_40px_rgba(52,211,153,0.35)]">
-                  <Link href="https://markets.graycommit.com" target="_blank" rel="noopener noreferrer">
-                    Get Started
+                  <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+                    Start free
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </Link>
                 </Button>
-                <Link href="/pricing" className="text-sm text-zinc-500 hover:text-zinc-300 transition underline-offset-4 hover:underline">
-                  View pricing
+                <Link href="/pricing" className="text-sm text-zinc-400 hover:text-zinc-200 transition underline-offset-4 hover:underline">
+                  See pricing
                 </Link>
               </div>
-              <p className="mt-6 text-xs text-zinc-700">No credit card required · Free tier available</p>
+              <p className="mt-6 text-xs text-zinc-500">No card needed for the free plan.</p>
+              <SebiDisclaimer className="mx-auto mt-3 max-w-xl" />
             </Reveal>
           </div>
         </div>
