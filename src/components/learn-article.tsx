@@ -37,7 +37,7 @@ export function LearnArticlePage({
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Start free. Upgrade when it&apos;s worth it.</h2>
           <div className="mt-6 flex flex-col items-center gap-3">
             <Button asChild size="lg">
-              <Link href={learnSignupUrl(slug)} target="_blank" rel="noopener noreferrer">
+              <Link href={learnSignupUrl()} target="_blank" rel="noopener noreferrer">
                 Start free
               </Link>
             </Button>

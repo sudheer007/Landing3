@@ -58,7 +58,11 @@ export function learnMetadata(slug: string): Metadata {
   }
 }
 
-/** Sign-up link tagged with the article, so the app records which page brought the sign-up. */
-export function learnSignupUrl(slug: string): string {
-  return `${APP_SIGNUP_URL}?utm_source=site&utm_medium=article&utm_campaign=${slug}`
+/**
+ * Sign-up link for the Learn pages. Deliberately untagged: CarryUtm (src/lib/utm.ts) adds the
+ * visitor's first-touch utm tags on click, and it skips links that already carry utm_source,
+ * so a hard-coded tag here would re-credit an Instagram or YouTube visitor to "site".
+ */
+export function learnSignupUrl(): string {
+  return APP_SIGNUP_URL
 }
