@@ -11,6 +11,12 @@ export const SITE_URL = 'https://graycommit.com'
 /** Live web app sign-up (the app's /login screen opens in "Create account" mode). */
 export const APP_SIGNUP_URL = 'https://markets.graycommit.com/login'
 
+/** Sign-up that goes straight on to the chosen Pro plan's checkout (the app's /login?next=subscribe handoff). */
+export const appProUrl = (plan: 'premium_monthly' | 'premium_yearly') =>
+  `${APP_SIGNUP_URL}?next=subscribe&plan=${plan}`
+
+export const COMPANY_NAME = 'Ritlo Technologies Private Limited'
+
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.graycommit.markets'
 
 /** The app's account-deletion page (also linked from the Play listing). */
