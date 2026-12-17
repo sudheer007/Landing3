@@ -10,7 +10,7 @@ import { telgraf } from '@/app/fonts/fonts'
 import { APP_SIGNUP_URL, PRICES } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import {
-  ArrowUpRight, BarChart3, CalendarDays, Filter,
+  ArrowUpRight, BarChart3, CalendarDays, Eye, Filter,
   Scale, Upload, Users,
 } from 'lucide-react'
 
@@ -32,15 +32,40 @@ const stats = [
 ]
 
 const features = [
-  { icon: Filter,       title: 'Screener',                  desc: '10 ready-made screens named by what they filter, plus your own. Save them and run them any day.' },
-  { icon: Users,        title: 'Ownership data',            desc: 'Institutional and insider holdings and the largest institutional holder, on the stock analyzer.' },
+  { icon: Filter,       title: 'Screener',                  desc: '10 ready-made screens named by what they filter. With Pro, set your own value on any filter.' },
+  { icon: Users,        title: 'Ownership data',            desc: 'With Pro: institutional and insider holdings and the largest institutional holder, on the stock analyzer.' },
   { icon: Scale,        title: 'Fundamentals vs sector',    desc: 'P/E, P/B, PEG, ROE, margins and debt, with the sector average P/E and P/B and a table of sector peers.' },
   { icon: BarChart3,    title: 'Technical indicators',      desc: 'RSI, MACD, 50- and 200-day moving averages and volume surge, on every stock and as screener filters.' },
-  { icon: Upload,       title: 'Portfolio import',          desc: 'Bring in your holdings from a CSV, a PDF statement or a screenshot. Track profit and loss.' },
+  { icon: Upload,       title: 'Portfolio import',          desc: 'With Pro, bring in your holdings from a CSV, a PDF statement or a screenshot, and track profit and loss.' },
   { icon: CalendarDays, title: 'Calendars and calculators', desc: 'Earnings and dividend dates, plus SIP, ETF, bond and FD calculators.' },
 ]
 
-const showcaseTabs = ['Screener', 'Stock page', 'Ownership', 'Portfolio']
+/*
+ * Portfolio Watch is what Pro sells. Every claim below matches the shipped app
+ * (ScanG-Prod backend-v2/portfolio_watch.py and watch_service.py): one run a
+ * day after each market closes (India 4:45 pm IST), up to 200 stocks, alerts
+ * shown in the app only (no push, no email), each with its source and date.
+ * Never call it "real-time" and never suggest what to do about an alert.
+ */
+const portfolioWatch = {
+  title: 'Portfolio Watch',
+  desc: 'Add the stocks you own or track, up to 200. Once a day, after the market closes, the app lists what changed on them: price moves of 5% or more, results, dividends, splits and bonuses, shareholding changes and insider filings. Each alert shows its source and date, and none tells you what to do.',
+}
+
+/*
+ * Rows for the schematic Portfolio Watch screen. The source labels are the
+ * app's own (portfolio_watch.py). Symbols and dates stay grey bars, so the
+ * illustration never shows a real stock or a made-up event.
+ */
+const watchRows = [
+  { what: 'Price moved 5% or more',        source: 'Exchange closing price' },
+  { what: 'Results due within a week',     source: 'Results calendar' },
+  { what: 'Dividend announced',            source: 'Corporate action announcement' },
+  { what: 'Institutional holding changed', source: 'Shareholding data' },
+  { what: 'Insider trading filing',        source: 'Insider trading filing' },
+]
+
+const showcaseTabs = ['Portfolio Watch', 'Screener', 'Stock page', 'Ownership', 'Portfolio']
 
 /* ─── SCHEMATIC UI PIECES ──────────────────────── */
 
@@ -88,6 +113,27 @@ function ResultRows({ cols, rows = 5 }: { cols: string[]; rows?: number }) {
   )
 }
 
+/** Schematic Portfolio Watch alert list: what changed, and where it came from. */
+function WatchAlerts() {
+  return (
+    <ul className="divide-y divide-white/[0.04]">
+      {watchRows.map(({ what, source }, i) => (
+        <li key={what} className="flex items-start gap-3 px-4 py-3">
+          <span className="w-12 shrink-0 pt-1.5"><Bar w={i % 2 ? 'w-10' : 'w-12'} className="block bg-white/[0.14]" /></span>
+          <div className="min-w-0">
+            <div className="text-[13px] font-medium leading-5 text-zinc-200">{what}</div>
+            <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[10px] leading-4 text-zinc-500">
+              <span>Source: {source}</span>
+              <span aria-hidden>·</span>
+              <Bar w="w-8" />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /* ─── HERO ILLUSTRATION ────────────────────────── */
 
 function AppMockup() {
@@ -103,25 +149,19 @@ function AppMockup() {
             <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
             <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           </div>
-          <span className="font-mono text-[10px] text-zinc-500 tracking-widest">GRAYCOMMIT GO · SCREENER</span>
+          <span className="font-mono text-[10px] text-zinc-500 tracking-widest">GRAYCOMMIT GO · PORTFOLIO WATCH</span>
           <span className="font-mono text-[10px] text-zinc-600">Illustration</span>
         </div>
 
         <div className="p-4 space-y-4">
-          {/* The user's own rules */}
-          <div>
-            <div className="mb-2 font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-500">Your filters</div>
-            <div className="flex flex-wrap gap-1.5">
-              <Chip>Market: India</Chip>
-              <Chip>ROE ≥ 18%</Chip>
-              <Chip>Debt / equity ≤ 80</Chip>
-              <Chip>+ Add filter</Chip>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-mono text-[9px] uppercase tracking-[0.15em] text-zinc-500">What changed on your stocks today</div>
+            <Chip>After the market close</Chip>
           </div>
 
-          {/* Matching stocks, as data columns, not a ranking */}
+          {/* Published facts with their source; no direction, no call */}
           <div className="rounded-lg border border-white/[0.06]">
-            <ResultRows cols={['Symbol', 'Price', 'ROE', 'Debt/Eq', 'P/E']} rows={6} />
+            <WatchAlerts />
           </div>
 
           <SebiDisclaimer className="text-[10px] leading-4 text-zinc-500" />
@@ -133,6 +173,18 @@ function AppMockup() {
 
 /* ─── SHOWCASE SCREENS (schematic) ─────────────── */
 
+function ShowcaseWatch() {
+  return (
+    <WindowFrame title="Portfolio Watch · Pro">
+      <WatchAlerts />
+      <div className="border-t border-white/[0.06] px-5 py-4 space-y-2">
+        <p className="text-xs text-zinc-500">Once a day, after the market closes, on the stocks in your portfolio and watchlist. Alerts appear in the app.</p>
+        <SebiDisclaimer />
+      </div>
+    </WindowFrame>
+  )
+}
+
 function ShowcaseScreener() {
   return (
     <WindowFrame title="Screener">
@@ -142,7 +194,7 @@ function ShowcaseScreener() {
             <span key={s} className={cn('rounded-full border px-3 py-1 text-xs', i === 0 ? 'border-emerald-300/40 text-emerald-200' : 'border-white/[0.08] text-zinc-400')}>{s}</span>
           ))}
         </div>
-        <p className="text-xs text-zinc-500">Every ready-made screen is named by its filters. Open one, change any value, save it as your own.</p>
+        <p className="text-xs text-zinc-500">Every ready-made screen is named by its filters. With Pro, change any value and run your own.</p>
       </div>
       <ResultRows cols={['Symbol', 'Price', 'ROE', 'Debt/Eq', 'P/E', 'Sector']} />
     </WindowFrame>
@@ -211,7 +263,7 @@ function ShowcasePortfolio() {
   )
 }
 
-const showcaseComponents = [ShowcaseScreener, ShowcaseStock, ShowcaseOwnership, ShowcasePortfolio]
+const showcaseComponents = [ShowcaseWatch, ShowcaseScreener, ShowcaseStock, ShowcaseOwnership, ShowcasePortfolio]
 
 /* ─── PAGE ─────────────────────────────────────── */
 
@@ -260,17 +312,16 @@ export default function HomePage() {
 
               {/* Headline */}
               <Reveal delay={80}>
-                <h1 className={cn(telgraf.className, 'text-[clamp(42px,6vw,78px)] font-black leading-[0.93] tracking-[-0.04em] text-white mb-6')}>
-                  Research stocks<br />
-                  yourself.<br />
+                <h1 className={cn(telgraf.className, 'text-[clamp(38px,5.4vw,72px)] font-black leading-[0.95] tracking-[-0.04em] text-white mb-6')}>
+                  Know what changed on your stocks today.<br />
                   <span className="text-transparent" style={{WebkitTextStroke:'1px rgba(255,255,255,0.3)'}}>Skip the tips.</span>
                 </h1>
               </Reveal>
 
-              {/* Subheadline */}
+              {/* Subheadline (CMO copy, GRA-21) */}
               <Reveal delay={160}>
                 <p className="max-w-lg text-lg leading-8 text-zinc-400 mb-10">
-                  Screen 500+ Indian stocks and the S&amp;P 500 with your own rules, see who owns each company, and check its valuation against its sector. On the web and Android, with one account.
+                  Add the stocks you own or track. Once a day, after the market closes, Portfolio Watch shows what changed on them: price moves of 5% or more, results, dividends, splits and bonuses, shareholding changes and insider filings, each with its source and date. The screener and stock reports come with it. No tips, no calls.
                 </p>
               </Reveal>
 
@@ -285,7 +336,7 @@ export default function HomePage() {
                   </Button>
                   <Link href="/pricing"
                     className="group/btn inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-6 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.08] hover:text-white">
-                    See pricing
+                    See Pro: {PRICES.monthly} a month
                   </Link>
                 </div>
                 <SebiDisclaimer className="max-w-lg mb-10" />
@@ -322,6 +373,19 @@ export default function HomePage() {
             </h2>
           </Reveal>
           <div className="grid gap-px grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-white/[0.06] rounded-2xl overflow-hidden">
+            {/* Portfolio Watch leads: it is the reason to pay for Pro. */}
+            <Reveal className="sm:col-span-2 lg:col-span-3">
+              <div className="group h-full p-8 sm:p-10 border-b border-white/[0.06] bg-gradient-to-br from-emerald-400/[0.06] via-[#030507] to-[#030507] transition hover:bg-white/[0.025]">
+                <div className="mb-5 flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-300/30 bg-emerald-300/[0.06]">
+                    <Eye className="h-4 w-4 text-emerald-300" />
+                  </div>
+                  <span className="rounded-full border border-emerald-300/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-emerald-200">Pro</span>
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">{portfolioWatch.title}</h3>
+                <p className="max-w-3xl text-sm leading-6 text-zinc-400 sm:text-base sm:leading-7">{portfolioWatch.desc}</p>
+              </div>
+            </Reveal>
             {features.map((f, i) => (
               <Reveal key={f.title} delay={i * 70}>
                 <div
@@ -347,7 +411,7 @@ export default function HomePage() {
               One screen per question you ask about a stock.
             </h2>
             <p className="mt-4 max-w-xl text-zinc-400 leading-7">
-              What matches my rules? Who owns it? Is it cheap for its sector? What do I already own? Each has its own screen. Nothing is buried in settings.
+              What changed on my stocks today? What matches my rules? Who owns it? Is it cheap for its sector? What do I already own? Each has its own screen. Nothing is buried in settings.
             </p>
           </Reveal>
 
@@ -431,7 +495,7 @@ export default function HomePage() {
                 Your rules. Your research. Your decision.
               </h2>
               <p className="mx-auto max-w-lg text-lg leading-8 text-zinc-400 mb-10">
-                Start free on the web or Android. Upgrade to Pro for {PRICES.monthly} a month when it&apos;s worth it to you.
+                Start free. When you want Portfolio Watch on your stocks, Pro is {PRICES.monthly} a month or {PRICES.yearly} a year.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button asChild size="lg" className="group/btn rounded-full px-8 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300 hover:shadow-[0_0_40px_rgba(52,211,153,0.35)]">
