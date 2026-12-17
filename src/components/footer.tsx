@@ -10,6 +10,7 @@ const LINKS = {
     { label: 'Features',             href: '/#features'     },
     { label: 'Pricing',              href: '/pricing'       },
     { label: 'FAQ',                  href: '/pricing#faq'   },
+    { label: 'Learn',                href: '/learn'         },
   ],
   Legal: [
     { label: 'Privacy Policy',       href: '/privacy'        },

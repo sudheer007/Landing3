@@ -30,6 +30,18 @@
   html { font-family: var(--font-geist-sans, system-ui, -apple-system, sans-serif); }
 }
 
+@layer components {
+  /* Body text of the /learn articles (no typography plugin on this site). */
+  .learn-prose { @apply text-base leading-7 text-slate-300; }
+  .learn-prose h2 { @apply mt-12 mb-4 text-2xl font-bold tracking-tight text-white; }
+  .learn-prose h2:first-child { @apply mt-0; }
+  .learn-prose p { @apply my-4; }
+  .learn-prose ul { @apply my-4 list-disc space-y-2 pl-6 marker:text-slate-500; }
+  .learn-prose ol { @apply my-4 list-decimal space-y-2 pl-6 marker:text-slate-500; }
+  .learn-prose strong { @apply font-semibold text-white; }
+  .learn-prose a { @apply text-emerald-300 underline underline-offset-4 hover:text-emerald-200; }
+}
+
 @layer utilities {
   .font-mono-data { font-family: var(--font-geist-mono, 'SF Mono', 'Fira Code', monospace); }
 }
