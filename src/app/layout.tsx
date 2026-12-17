@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { CarryUtm } from "@/components/carry-utm";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { FAQS, FAQ_SCHEMA_COUNT } from "@/lib/faq";
 
@@ -193,6 +194,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         {children}
         <Footer />
+        <CarryUtm />
       </body>
     </html>
   );
