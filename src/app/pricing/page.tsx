@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { SebiDisclaimer } from "@/components/sebi-disclaimer"
-import { APP_SIGNUP_URL, PRICES } from "@/lib/site"
+import { APP_SIGNUP_URL, PRICES, appProUrl } from "@/lib/site"
 import { FAQS } from "@/lib/faq"
 import {
   ArrowRight,
@@ -57,6 +57,7 @@ const tiers = [
     icon: Filter,
     accent: "text-slate-300",
     cta: "Start free",
+    href: APP_SIGNUP_URL,
     features: FREE_FEATURES,
   },
   {
@@ -67,6 +68,7 @@ const tiers = [
     icon: Zap,
     accent: "text-emerald-300",
     cta: "Get Pro",
+    href: appProUrl("premium_monthly"),
     features: PRO_FEATURES,
   },
   {
@@ -77,6 +79,7 @@ const tiers = [
     icon: CalendarClock,
     accent: "text-cyan-300",
     cta: "Get Pro yearly",
+    href: appProUrl("premium_yearly"),
     features: PRO_FEATURES,
   },
 ]
@@ -136,7 +139,7 @@ export default function PricingPage() {
                 </ul>
 
                 <Button asChild size="lg" className="mt-8 w-full justify-center">
-                  <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
+                  <Link href={tier.href} target="_blank" rel="noopener noreferrer">
                     {tier.cta}
                   </Link>
                 </Button>

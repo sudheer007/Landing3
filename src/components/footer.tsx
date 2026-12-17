@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { telgraf } from '@/app/fonts/fonts'
-import { CONTACT_EMAIL, DELETE_ACCOUNT_URL, PLAY_STORE_URL } from '@/lib/site'
+import { COMPANY_NAME, CONTACT_EMAIL, DELETE_ACCOUNT_URL } from '@/lib/site'
 import { SebiDisclaimer } from '@/components/sebi-disclaimer'
 import { cn } from '@/lib/utils'
 
@@ -10,7 +10,6 @@ const LINKS = {
     { label: 'Features',             href: '/#features'     },
     { label: 'Pricing',              href: '/pricing'       },
     { label: 'FAQ',                  href: '/pricing#faq'   },
-    { label: 'Get the Android app',  href: PLAY_STORE_URL   },
   ],
   Legal: [
     { label: 'Privacy Policy',       href: '/privacy'        },
@@ -68,7 +67,7 @@ export function Footer() {
         <div className="mt-14 border-t border-white/[0.06] pt-8 space-y-4">
           <SebiDisclaimer className="max-w-3xl text-zinc-400" />
           <p className="font-mono text-[11px] text-zinc-500">
-            © {new Date().getFullYear()} Graycommit. All rights reserved.
+            © {new Date().getFullYear()} Graycommit. Operated by {COMPANY_NAME}. All rights reserved.
           </p>
         </div>
       </div>
