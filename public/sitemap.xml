@@ -16,6 +16,27 @@
   </url>
 
   <url>
+    <loc>https://graycommit.com/learn</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://graycommit.com/learn/track-corporate-actions</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://graycommit.com/learn/insider-and-shareholding-changes</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://graycommit.com/privacy</loc>
     <lastmod>2026-07-01</lastmod>
     <changefreq>yearly</changefreq>
