@@ -22,6 +22,9 @@ export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com
 /** The app's account-deletion page (also linked from the Play listing). */
 export const DELETE_ACCOUNT_URL = 'https://markets.graycommit.com/delete-account'
 
+export const INSTAGRAM_URL = 'https://www.instagram.com/graycommit_scanner/'
+export const YOUTUBE_URL = 'https://www.youtube.com/@Graycommit'
+
 export const CONTACT_EMAIL = 'info@graycommit.com'
 
 export const SEBI_DISCLAIMER =

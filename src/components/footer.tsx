@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { telgraf } from '@/app/fonts/fonts'
-import { COMPANY_NAME, CONTACT_EMAIL, DELETE_ACCOUNT_URL } from '@/lib/site'
+import { COMPANY_NAME, CONTACT_EMAIL, DELETE_ACCOUNT_URL, INSTAGRAM_URL, YOUTUBE_URL } from '@/lib/site'
 import { SebiDisclaimer } from '@/components/sebi-disclaimer'
 import { cn } from '@/lib/utils'
 
@@ -20,6 +20,8 @@ const LINKS = {
   ],
   Contact: [
     { label: CONTACT_EMAIL,          href: `mailto:${CONTACT_EMAIL}` },
+    { label: 'Instagram',            href: INSTAGRAM_URL },
+    { label: 'YouTube',              href: YOUTUBE_URL },
   ],
 }
 

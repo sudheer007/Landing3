@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CarryUtm } from "@/components/carry-utm";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, YOUTUBE_URL } from "@/lib/site";
 import { FAQS, FAQ_SCHEMA_COUNT } from "@/lib/faq";
 
 const geistSans = localFont({
@@ -117,6 +117,7 @@ const jsonLd = [
       contactType:   "customer support",
       email:         CONTACT_EMAIL,
     },
+    sameAs: [INSTAGRAM_URL, YOUTUBE_URL],
   },
 
   // ── WebSite ──────────────────────────────────────────────
