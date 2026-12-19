@@ -277,7 +277,7 @@ export default function HomePage() {
 
       {/* ── HERO ───────────────────────────────── */}
       <section
-        className="group/hero relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32"
+        className="group/hero relative overflow-hidden pt-24 pb-24 sm:pt-40 sm:pb-32"
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect()
           spotlightRef.current?.style.setProperty('--mx', `${e.clientX - rect.left}px`)
@@ -304,7 +304,7 @@ export default function HomePage() {
             <div>
               {/* Badge */}
               <Reveal>
-                <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 backdrop-blur-sm">
+                <div className="mb-8 hidden items-center gap-2 rounded-full sm:inline-flex border border-white/[0.1] bg-white/[0.04] px-4 py-2 backdrop-blur-sm">
                   <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   <span className="font-mono text-xs tracking-widest text-zinc-300 uppercase">Graycommit Go · stock research for Indian investors</span>
                 </div>
@@ -313,21 +313,21 @@ export default function HomePage() {
               {/* Headline */}
               <Reveal delay={80}>
                 <h1 className={cn(telgraf.className, 'text-[clamp(38px,5.4vw,72px)] font-black leading-[0.95] tracking-[-0.04em] text-white mb-6')}>
-                  Know what changed on your stocks today.<br />
-                  <span className="text-transparent" style={{WebkitTextStroke:'1px rgba(255,255,255,0.3)'}}>Skip the tips.</span>
+                  Data, not tips.<br />
+                  <span className="text-emerald-400">For the stocks you own.</span>
                 </h1>
               </Reveal>
 
-              {/* Subheadline (CMO copy, GRA-21) */}
+              {/* Subheadline: echoes the reels' "data, not tips" (GRA-85). Free/Pro split matches plan_features.py. */}
               <Reveal delay={160}>
-                <p className="max-w-lg text-lg leading-8 text-zinc-400 mb-10">
-                  Add the stocks you own or track. Once a day, after the market closes, Portfolio Watch shows what changed on them: price moves of 5% or more, results, dividends, splits and bonuses, shareholding changes and insider filings, each with its source and date. The screener and stock reports come with it. No tips, no calls.
+                <p className="max-w-lg text-base leading-7 text-zinc-400 mb-8 sm:text-lg sm:leading-8 sm:mb-10">
+                  Screens, stock reports and a watchlist, free. Pro adds Portfolio Watch: what changed on your stocks after each market close, with its source and date.
                 </p>
               </Reveal>
 
               {/* CTAs */}
               <Reveal delay={240}>
-                <div className="flex flex-col sm:flex-row gap-3 mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
                   <Button asChild size="lg" className="group/btn rounded-full px-6 h-12 text-sm font-medium bg-emerald-400 text-black shadow-[0_0_25px_rgba(52,211,153,0.2)] transition hover:scale-[1.03] hover:bg-emerald-300 hover:shadow-[0_0_40px_rgba(52,211,153,0.35)]">
                     <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
                       Start free
@@ -335,10 +335,12 @@ export default function HomePage() {
                     </Link>
                   </Button>
                   <Link href="/pricing"
-                    className="group/btn inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-6 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.08] hover:text-white">
-                    See Pro: {PRICES.monthly} a month
+                    className="inline-flex h-10 items-center justify-center text-sm font-medium text-zinc-400 underline-offset-4 transition hover:text-white hover:underline sm:h-12 sm:px-4">
+                    Pro is {PRICES.monthly} a month
                   </Link>
                 </div>
+                {/* Proof: 10 = PRESETS in frontend-v2/src/screener/presets.ts; 60+ = 63 metrics with available: true in catalog.ts */}
+                <p className="mb-3 text-sm text-zinc-300">Free plan, no card needed<span className="lg:hidden"> · 10 ready-made screens · 60+ screener metrics</span></p>
                 <SebiDisclaimer className="max-w-lg mb-10" />
               </Reveal>
 
