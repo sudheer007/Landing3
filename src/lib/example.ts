@@ -4,6 +4,9 @@
  * result, or a number that sounds like one.
  */
 
+/** What the first job says. It comes with the conversation below. */
+export const ASK = 'Turn this conversation into a month of posts.'
+
 /** The sentence behind the first ad. Each phrase adds one thing to the picture (story/conduct.ts). */
 export const PROMPT = ['A glass bottle', ' on black water.', ' The moon behind it.', ' Slowly, closer.'] as const
 

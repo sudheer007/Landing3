@@ -4,8 +4,17 @@
  * page it has none.
  */
 export const FRAME = { w: 1120, h: 700 }
-const REELS = { rise: 30, closer: 48, talk: 40 } as const
-type Reel = keyof typeof REELS
+/** In the order they're needed. `idle` goes round: one month, from full moon to full moon. */
+export const REELS = { idle: 24, wake: 48, talk: 40, rise: 30, closer: 48, lift: 44 } as const
+export type Reel = keyof typeof REELS
+/** What a reel starts from: that picture holds its place until its own frames arrive. */
+const HOLD: Partial<Record<Reel, [Reel, number]>> = { wake: ['idle', 0], talk: ['wake', 1], closer: ['rise', 1], lift: ['idle', 0] }
+const NAMES = Object.keys(REELS) as Reel[]
+/** Every frame in one row, and where each reel starts in it, so the end of one reel knows the beginning of the next. */
+const ROW = NAMES.flatMap((name) => Array.from({ length: REELS[name] }, (_, i) => `/film/${name}/${String(i).padStart(2, '0')}.webp`))
+const START = Object.fromEntries(NAMES.map((name, k) => [name, NAMES.slice(0, k).reduce((sum, n) => sum + REELS[n], 0)])) as Record<Reel, number>
+/** A frame takes 3 MB once it's unpacked, so only this many stay that way. */
+const KEEP = 30
 
 const picture = (name: string) => {
   const img = new Image()
@@ -13,9 +22,9 @@ const picture = (name: string) => {
   img.src = `/film/${name}.webp`
   return img
 }
-const there = (img?: HTMLImageElement) => !!img && img.complete && img.naturalWidth > 0
+const there = (img: HTMLImageElement) => img.complete && img.naturalWidth > 0
 
-/** `changed` is called whenever another frame has arrived. Null when nothing can be drawn here. */
+/** `changed` is called whenever another frame is ready. Null when nothing can be drawn here. */
 export function threadFilm(changed: () => void) {
   const canvas = document.createElement('canvas')
   canvas.width = FRAME.w
@@ -25,38 +34,90 @@ export function threadFilm(changed: () => void) {
   spare.width = FRAME.w
   spare.height = FRAME.h
   const mask = spare.getContext('2d')
-  if (!ctx || !mask) return null
+  if (!ctx || !mask || !('createImageBitmap' in window)) return null
 
-  const reels: Partial<Record<Reel, HTMLImageElement[]>> = {}
   const edges = picture('edges')
   const water = picture('water')
+  const stopped = new AbortController()
+  const asked = new Set<Reel>()
+  /** Frames as they arrived, by their place in the row. */
+  const packed: (Blob | undefined)[] = []
+  /** Frames ready to paint, the longest unused first. Null while one is being unpacked. */
+  const ready = new Map<number, ImageBitmap | null>()
+  let wanted: number[] = []
+  let busy = 0
+  let at = 0
   let gone = false
   let shown = ''
 
   /** Every eighth frame first, then the ones between, so an early scroll already has something to show. */
   function load(name: Reel) {
-    const frames: HTMLImageElement[] = (reels[name] = [])
-    const wait: Promise<unknown>[] = []
-    for (const step of [8, 4, 2, 1]) {
-      for (let i = REELS[name] - 1; i >= 0; i -= step) {
-        if (frames[i]) continue
-        frames[i] = picture(`${name}/${String(i).padStart(2, '0')}`)
-        wait.push(frames[i].decode().catch(() => {}).then(() => { if (!gone) changed() }))
+    asked.add(name)
+    const order = new Set<number>()
+    for (const step of [8, 4, 2, 1]) for (let i = REELS[name] - 1; i >= 0; i -= step) order.add(START[name] + i)
+    return Promise.all([...order].map(async (n) => {
+      try {
+        const answer = await fetch(ROW[n], { signal: stopped.signal, priority: 'low' })
+        if (answer.ok) packed[n] = await answer.blob()
+      } catch {
+        // A frame that never arrives is skipped: the nearest one is shown.
       }
-    }
-    return Promise.all(wait)
+      if (!gone) changed()
+    }))
   }
 
-  /** The frame at t, or the nearest one that has arrived. */
-  function frame(name: Reel, t: number): [HTMLImageElement, string] | null {
-    const frames = reels[name]
-    if (!frames) return null
-    const last = REELS[name] - 1
-    const at = Math.round(t * last)
-    for (let off = 0; off <= last; off++) {
-      for (const i of [at - off, at + off]) if (i >= 0 && i <= last && there(frames[i])) return [frames[i], `${name}${i}`]
+  /** Unpacks what's wanted, nearest first, away from the thread that scrolls, so a fast scroll doesn't stutter. */
+  function unpack() {
+    while (busy < 3) {
+      const n = wanted.find((k) => packed[k] && !ready.has(k))
+      if (n === undefined) return
+      busy++
+      ready.set(n, null)
+      createImageBitmap(packed[n]!).then(
+        (bitmap) => {
+          if (gone) return bitmap.close()
+          ready.set(n, bitmap)
+          changed()
+        },
+        () => { ready.delete(n); packed[n] = undefined },
+      ).finally(() => { busy--; if (!gone) tidy() })
+    }
+  }
+
+  /** The frame at t, or the nearest one that's ready. Asks for the ones around it, most of them ahead. */
+  function frame(name: Reel, t: number): [ImageBitmap, number] | null {
+    // Somebody who jumps ahead shouldn't wait for the reels before this one.
+    if (!asked.has(name)) load(name)
+    const end = REELS[name] - 1
+    const i = Math.round(t * end)
+    const n = START[name] + i
+    const way = n < at ? -1 : 1
+    at = n
+    wanted.push(n, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => n + way * k), ...[1, 2, 3].map((k) => n - way * k))
+    for (let off = 0; off <= end; off++) {
+      for (const k of [i - off, i + off]) {
+        const bitmap = k >= 0 && k <= end && ready.get(START[name] + k)
+        if (bitmap) return [bitmap, k]
+      }
     }
     return null
+  }
+
+  /** Lets go of the frames that haven't been wanted for the longest time. */
+  function tidy() {
+    for (const n of wanted) {
+      const bitmap = ready.get(n)
+      if (bitmap === undefined) continue
+      ready.delete(n)
+      ready.set(n, bitmap)
+    }
+    for (const [n, bitmap] of ready) {
+      if (ready.size <= KEEP) break
+      if (!bitmap) continue
+      bitmap.close()
+      ready.delete(n)
+    }
+    unpack()
   }
 
   /** Paints once for each new picture, however often it's asked. */
@@ -69,29 +130,41 @@ export function threadFilm(changed: () => void) {
   }
 
   for (const img of [edges, water]) img.decode().catch(() => {}).then(() => { if (!gone) changed() })
-  const loaded = {
-    rise: load('rise'),
-    // The rest can wait until the opening is in.
-    all: Promise.resolve(),
-  }
-  loaded.all = loaded.rise.then(() => { if (!gone) return load('closer').then(() => { if (!gone) return load('talk') }) }).then(() => {})
+  const opening = load('idle')
+  // The rest can wait until the opening is in.
+  opening.then(async () => {
+    for (const name of NAMES) if (!gone && !asked.has(name)) await load(name)
+  })
 
   return {
     canvas,
-    opening: loaded.rise,
+    opening,
 
-    /** One frame of a reel. `into` fades the first frames in over the end of the reel before it. */
-    play(name: Reel, t: number, into?: { from: Reel; t: number }) {
-      const now = frame(name, t)
-      // Nothing of this reel has arrived yet, so the screen stays dark.
-      if (!now) return paint('dark', () => ctx.clearRect(0, 0, FRAME.w, FRAME.h))
-      const before = into && into.t < 1 ? frame(into.from, 1) : null
-      paint(now[1] + (before ? into!.t.toFixed(2) : ''), () => {
-        ctx.drawImage(before ? before[0] : now[0], 0, 0)
+    /** One frame of a reel, and which one it was. `into` fades the first frames in over the end of the reel before it. */
+    play(name: Reel, t: number, into?: { from: Reel; t: number }): [Reel, number] | null {
+      wanted = []
+      let now = frame(name, t)
+      let reel = name
+      const hold = HOLD[name]
+      if (!now && hold) {
+        reel = hold[0]
+        now = frame(...hold)
+      }
+      // Nothing has arrived yet, so the screen stays dark.
+      if (!now) {
+        paint('dark', () => ctx.clearRect(0, 0, FRAME.w, FRAME.h))
+        tidy()
+        return null
+      }
+      const before = reel === name && into && into.t < 1 ? frame(into.from, 1) : null
+      paint(`${reel}${now[1]}${before ? into!.t.toFixed(2) : ''}`, () => {
+        ctx.drawImage((before ?? now)[0], 0, 0)
         if (!before) return
         ctx.globalAlpha = into!.t
         ctx.drawImage(now[0], 0, 0)
       })
+      tidy()
+      return [reel, now[1]]
     },
 
     /** A light passes over the bottle and draws its edges, then the water around it catches some. */
@@ -134,6 +207,8 @@ export function threadFilm(changed: () => void) {
 
     stop() {
       gone = true
+      stopped.abort()
+      for (const bitmap of ready.values()) bitmap?.close()
       canvas.remove()
     },
   }

@@ -19,8 +19,8 @@ const geistMono = localFont({
 });
 
 const BASE_URL = SITE_URL;
-const TITLE    = "Graycommit: get paid for ads and content made with AI";
-const DESC     = "Make ads and content for businesses with the AI subscription you already pay for. Two free playbooks and a first message to send, with no income promises.";
+const TITLE    = "Graycommit: put the AI you pay for to work";
+const DESC     = "You already pay for ChatGPT or Claude. Give it a job: content first, then ads, for businesses that pay you for the work. Free, with no income promises.";
 
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
@@ -35,11 +35,11 @@ export const metadata: Metadata = {
   description: DESC,
 
   keywords: [
-    "make ads with AI",
+    "put your AI subscription to work",
+    "earn with ChatGPT or Claude",
     "make content with AI",
-    "get paid for AI ads",
+    "make ads with AI",
     "AI content for businesses",
-    "earn with an AI subscription",
     "Graycommit",
   ],
 
@@ -119,7 +119,7 @@ const jsonLd = [
       width:        512,
       height:       512,
     },
-    description: "Graycommit teaches people to make ads and content for businesses with AI, and makes Graycommit Go, a research app for Indian and US stocks.",
+    description: "Graycommit gives the AI subscription people already pay for a job, making content and ads for businesses, and makes Graycommit Go, a research app for Indian and US stocks.",
     contactPoint: {
       "@type":       "ContactPoint",
       contactType:   "customer support",

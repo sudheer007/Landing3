@@ -66,6 +66,8 @@
    * through the site, so your part always looks like your part.
    */
   .box { @apply rounded-[28px] bg-sheet; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
+  /* A long prompt scrolls inside its box, and fades out where there's more. */
+  .prompt { padding-bottom: 40px; mask-image: linear-gradient(to top, transparent, #000 56px); }
 
   /* Body text of the /learn articles (no typography plugin on this site). */
   .learn-prose { @apply text-lg leading-8 text-soft; }
@@ -114,6 +116,33 @@
   transition-delay: calc(var(--i, 0) * 110ms);
 }
 .live .reveal:not([data-seen]) .rule::before { transform: scaleX(0); }
+
+/* ── The two jobs (page.tsx). On a wide screen the second one slides over the first, which holds still by its foot, so all of it has been seen by then ── */
+.panels { display: grid; gap: 24px; }
+@media (min-width: 1024px) {
+  .panels { grid-template-rows: repeat(2, 1fr); gap: 40px; }
+  .panel { grid-column: 1; }
+  .panel:first-child { grid-row: 1 / 3; align-self: end; position: sticky; bottom: max(20px, (100svh - 820px) / 2); }
+  .panel:last-child { grid-row: 2; }
+  /* A link the keyboard has reached is never covered. */
+  .panel:has(:focus-visible) { z-index: 2; }
+}
+/* An answer unfolds, in browsers that can. */
+@supports (interpolate-size: allow-keywords) {
+  .answer { interpolate-size: allow-keywords; }
+  .answer::details-content { height: 0; overflow: clip; transition: height 0.35s cubic-bezier(0.3, 0.6, 0.2, 1), content-visibility 0.35s allow-discrete; }
+  .answer[open]::details-content { height: auto; }
+}
+
+/* ── Moved by the scroll itself, in browsers that can. In the rest everything just stands there. ── */
+@supports (animation-timeline: view()) {
+  .headline > span { display: inline-block; animation: word linear both; animation-timeline: view(); animation-range: cover calc(4% + var(--i) * 2.2%) cover calc(20% + var(--i) * 2.2%); }
+  .drift { animation: drift linear both; animation-timeline: view(); }
+  .loom { animation: loom linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+}
+@keyframes word { from { opacity: 0; transform: translateY(0.55em); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { opacity: 0; transform: translateY(6%) scale(0.9); } 38% { opacity: 1; } to { opacity: 1; transform: translateY(-5%) scale(1.05); } }
+@keyframes loom { from { transform: translateY(90px) scale(0.95); } to { transform: none; } }
 
 /* ── Pictures: every one of them fades to black, so they have no edges on this page ── */
 .picture { display: block; width: 100%; height: auto; }

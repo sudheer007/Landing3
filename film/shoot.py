@@ -1,19 +1,26 @@
 """
 Shoots the pictures on the site as light (EXR files in film/out). develop.py turns them into the black and white prints in public/film.
 
-    python film/shoot.py rise closer talk        the three moves the scroll plays
+    python film/shoot.py idle wake talk          the moves the scroll plays, in order: these, then
+    python film/shoot.py rise closer lift        these
     python film/shoot.py talk 0 20               two frames of one of them
     python film/shoot.py ads 7 12                ads 7 and 12 of the twenty
     python film/shoot.py glow edges keys game clips close alone
     python film/shoot.py ads 7 --draft           small and rough, to try something out
 """
+import json
 import math
 import os
 import sys
 import time
 import bpy
+import numpy as np
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+from scipy.ndimage import gaussian_filter1d
+import figures
 import things
-from stage import aim, camera, disc, only, reset, strip, water
+from stage import aim, camera, disc, only, phase, reset, strip, water
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 DRAFT = '--draft' in sys.argv
@@ -27,7 +34,10 @@ class Set:
         if DRAFT:
             w, h, samples, noise = w // 4, h // 4, 8, 0.08
         reset(w, h, samples, noise)
-        getattr(things, thing)()
+        if thing == 'two':
+            self.ai, self.you = figures.giant(3.7), figures.you(0.5)
+        else:
+            getattr(things, thing)()
         self.things = [o for o in bpy.data.objects if o.type in SOLID]
         ground, self.water = water(rings, chop)
         ground.hide_render = not floor
@@ -100,14 +110,122 @@ class Set:
         print(name, f'{time.time() - t:.1f}s', flush=True)
 
 
-# ── The three moves: the moon comes up, the camera goes in, somebody talks ──
-
 ease = lambda t: t * t * (3 - 2 * t)
 
 
 def flow(s, turns, drift):
     s.water['phase'].default_value, s.water['drift'].default_value = turns, (drift * 0.01, drift * 0.03, 0)
 
+
+# ── You and your AI: it sits idle while the months go by, wakes up, and lifts you ──
+
+#: Sitting on the ground, head down, hands hanging.
+IDLE = dict(
+    lean=(-14, 0, 0), sink=0.012, spine04=(14, 0, 0), spine03=(12, 0, 0), spine02=(12, 0, 0), spine01=(10, 0, 0), neck01=(8, 0, 0), neck02=(4, 0, 0), head=(0, 0, 12),
+    upperleg01=(-119, -6, 0), lowerleg01=(133, 0, 0), foot=(-10, 0, 0), shoulder01=(-50, 0, 0), upperarm01=(0, 34, 0), lowerarm01=(-8, 0, 0), wrist=(30, 0, 0))
+#: The same seat, but listening.
+AWAKE = {**IDLE, **dict(lean=(-10, 0, 0), spine04=(8, 0, 0), spine03=(5, 0, 0), spine02=(4, 0, 0), spine01=(3, 0, 0), neck01=(0, 0, 8), neck02=(-2, 0, 8), head=(-6, 0, 18))}
+STAND = dict(upperarm01=(0, 36, 0), upperleg01=(0, -4, 0), sink=0.01)
+CHEER = {**STAND, 'upperarm01': (0, -98, 0), 'lowerarm01': (0, -14, 0), 'head': (-14, 0, 0)}
+WIDE = ((0, -11, 0.36), (0, 0, 1.0), 62)
+MOON = (0.1, 1.5, 2.45)
+
+mix = lambda a, b, t: np.asarray(a, float) * (1 - t) + np.asarray(b, float) * t
+blend = lambda a, b, t: {k: a[k] * (1 - t) + b[k] * t if k == 'sink' else tuple(mix(a.get(k, (0, 0, 0)), b.get(k, (0, 0, 0)), t)) for k in {**a, **b}}
+
+
+def seat(s, pose, you=(-1.0, -1.1)):
+    s.ai.at[:], s.ai.facing = (0.25, 0, 0), -34
+    s.ai.pose(**pose)
+    s.ai.lit.default_value = 0
+    s.you.at[:], s.you.facing = (*you, 0), 125
+    s.you.pose(**STAND)
+
+
+def sky(s, x, z, r):
+    s.moon_at(x=x, z=z, r=r)
+
+
+def idle(s, i, n=24):
+    """One month: the moon wanes and waxes. The robot doesn't move."""
+    if not getattr(s, 'seated', False):
+        seat(s, IDLE)
+        s.seated = True
+    sky(s, *MOON)
+    phase(s.moon, i / n)
+    s.look(*WIDE)
+    flow(s, 4 * math.pi * i / n, 0)
+
+
+def wake(s, i, n=48):
+    t = i / (n - 1)
+    seat(s, AWAKE)
+    face = s.ai.where('head', (0, -0.026, 0.052))
+    seat(s, blend(IDLE, AWAKE, ease(min(1, max(0, (t - 0.06) / 0.72)))))
+    go = ease(t)
+    sky(s, *mix(MOON, (face[0], face[2] + 0.2, 1.42), go))
+    at, to, lens = WIDE
+    s.look(tuple(mix(at, face + [0, -4.6, -0.12], go)), tuple(mix(to, face + [0, 0, -0.30], go)), lens)
+    flow(s, i * 0.3, i)
+
+
+#: Leaning down with its hand out.
+STOOP = {**AWAKE, **dict(lean=(-6, 0, 0), spine04=(16, 0, 0), spine03=(14, 0, 0), spine02=(12, 0, 0), spine01=(6, 0, 0), neck02=(-6, 0, 8), head=(-10, 0, 14))}
+PROUD = {**AWAKE, 'neck01': (-6, 0, 2), 'neck02': (-10, 0, 0), 'head': (-22, 0, -6)}
+
+
+def raised(s, t):
+    """How the robot sits, and where its palm should be, at a moment of the lift."""
+    up = ease(t)
+    return blend(STOOP, PROUD, up), mix((-0.94, -0.92, 0.40), (-0.62, -0.45, 2.34), up) + np.array([-0.26, -0.06, 0]) * math.sin(math.pi * up)
+
+
+def lift(s, i, n=44):
+    """It lowers a hand, you step on, and up you go."""
+    if not hasattr(s, 'arm'):
+        # Work out the arm for the whole move first, then even it out, so nothing twitches.
+        q, path = np.array([-0.7, 0.6, 0.2, 0.2, -0.4, 0, 0, -0.8, -1.5]), []
+        for k in range(n):
+            body, palm = raised(s, k / (n - 1))
+            seat(s, body)
+            q, _ = s.ai.reach(palm, q, **body)
+            path.append(q)
+        s.arm = gaussian_filter1d(np.array(path), 2, axis=0, mode='nearest')
+    t = i / (n - 1)
+    up = ease(t)
+    body, _ = raised(s, t)
+    seat(s, {**body, **s.ai.arm(s.arm[i])})
+    at, _, _ = s.ai.palm(s.ai.turn, s.ai.place)
+    s.you.at[:], s.you.facing = s.ai.world @ at + s.ai.at, 20
+    s.you.pose(**{**blend(STAND, CHEER, ease(min(1, max(0, (t - 0.62) / 0.34)))), 'sink': 0})
+    sky(s, *mix(MOON, (-0.85, 2.85, 2.08), up))
+    at, to, lens = WIDE
+    s.look(tuple(mix(at, (0, -9.4, 1.5), up)), tuple(mix(to, (0, 0, 1.78), up)), lens)
+    flow(s, i * 0.3, i)
+
+
+def face(s, name):
+    """Notes where the cursor is in this frame, so the page can draw it: middle, height, width and tilt."""
+    scene, cam = bpy.context.scene, s.camera
+    bpy.context.view_layer.update()
+    o = s.ai.cursor
+    p = np.array([v.co[:] for v in o.data.vertices])
+    mid, (w, _, h) = p.mean(0), np.ptp(p, 0)
+    seen = lambda x, z: world_to_camera_view(scene, cam, o.matrix_world @ Vector((mid[0] + x, mid[1], mid[2] + z)))
+    flat = lambda v: np.array([v.x * 1120, (1 - v.y) * 700])
+    top, foot, left, right = (flat(seen(*a)) for a in ((0, h / 2), (0, -h / 2), (-w / 2, 0), (w / 2, 0)))
+    up = top - foot
+    tall = float(np.hypot(*up))
+    across = right - left
+    wide = abs(float(up[0] * across[1] - up[1] * across[0])) / tall
+    path = os.path.join(OUT, 'cursor.json')
+    notes = json.load(open(path)) if os.path.exists(path) else {}
+    x, y = (top + foot) / 2
+    notes[name] = [round(float(x) / 1120, 4), round(float(y) / 700, 4), round(tall / 700, 4), round(wide / 700, 4), round(math.degrees(math.atan2(up[0], -up[1])), 1)]
+    json.dump(notes, open(path, 'w'), sort_keys=True)
+
+
+# ── The other moves: the moon comes up, the camera goes in, somebody talks ──
 
 def rise(s, i, n=30):
     s.moon_at(z=-1.62 + 3.48 * (1 - (1 - i / (n - 1)) ** 1.7))
@@ -129,7 +247,10 @@ def talk(s, i, n=40):
     flow(s, i * 0.62, i)
 
 
-MOVES = {'rise': ('bottle', rise, 30, (1.25, 0, 0)), 'closer': ('bottle', closer, 48, (1.25, 24, 7)), 'talk': ('mic', talk, 40, (1.25, 24, 7))}
+MOVES = {
+    'idle': ('two', idle, 24, (1.05, 26, 0)), 'wake': ('two', wake, 48, (1.05, 26, 0)), 'lift': ('two', lift, 44, (1.05, 26, 0)),
+    'rise': ('bottle', rise, 30, (1.25, 0, 0)), 'closer': ('bottle', closer, 48, (1.25, 24, 7)), 'talk': ('mic', talk, 40, (1.25, 24, 7)),
+}
 
 
 def move(name, frames):
@@ -138,6 +259,8 @@ def move(name, frames):
     s.lights(*lights)
     for i in frames or range(count):
         step(s, i)
+        if thing == 'two':
+            face(s, f'{name}-{i:02d}')
         s.shoot(f'{name}-{i:02d}')
 
 
@@ -187,13 +310,15 @@ def edges():
         s.shoot(name)
 
 
-def keys():
-    """The last frame of each move, twice as sharp, for when the film stands still."""
-    for name, of in (('hero', 'rise'), ('final', 'closer'), ('voice', 'talk')):
-        thing, step, count, _ = MOVES[of]
+def keys(only_this=None):
+    """One frame of each move, twice as sharp, for when the film stands still."""
+    for name, of, i in (('idle', 'idle', 0), ('awake', 'wake', 47), ('lifted', 'lift', 43), ('final', 'closer', 47), ('voice', 'talk', 39)):
+        if only_this and name not in only_this:
+            continue
+        thing, step, count, lights = MOVES[of]
         s = Set(thing, 2240, 1400, 18, 0.04)
-        step(s, count - 1)
-        s.lights(1.25, 24, 7)
+        step(s, i)
+        s.lights(*lights if thing == 'two' else (1.25, 24, 7))
         s.shoot('key-' + name)
 
 

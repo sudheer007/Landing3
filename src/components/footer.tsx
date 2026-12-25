@@ -7,8 +7,9 @@ import { cn } from '@/lib/utils'
 
 const LINKS = {
   Explore: [
-    { label: 'Make ads with AI',     href: '/playbooks/brand-campaigns' },
+    { label: 'Put your AI to work',  href: '/#start'        },
     { label: 'Make content with AI', href: '/playbooks/recordings-to-content' },
+    { label: 'Make ads with AI',     href: '/playbooks/brand-campaigns' },
     { label: 'Write a message',      href: '/#offer'        },
     { label: 'Graycommit Go',        href: GO_PATH          },
     { label: 'Go pricing',           href: '/pricing'       },
@@ -42,7 +43,7 @@ export function Footer() {
               <span className={cn(telgraf.className, 'text-[16px] tracking-tight text-fg')}>Graycommit</span>
             </Link>
             <p className="text-sm leading-6 text-soft">
-              Get paid to make ads and content with the AI you already have. Makers of Graycommit Go.
+              Jobs for the AI you already pay for: content first, then ads. Makers of Graycommit Go.
             </p>
           </div>
 

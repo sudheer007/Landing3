@@ -10,14 +10,14 @@ import { APP_SIGNUP_URL, GO_PATH } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const NAV = [
-  { label: 'Ads',           href: '/#ads' },
   { label: 'Content',       href: '/#content' },
+  { label: 'Ads',           href: '/#ads' },
   { label: 'Graycommit Go', href: GO_PATH },
   { label: 'Go pricing',    href: '/pricing' },
   { label: 'Learn',         href: '/learn' },
 ]
 
-/** Pages about Graycommit Go lead to the app; the rest lead to the offer builder. */
+/** Pages about Graycommit Go lead to the app; the rest lead to the first job. */
 const GO_PAGES = [GO_PATH, '/pricing', '/learn']
 
 function Cta({ className, onClick }: { className: string; onClick?: () => void }) {
@@ -30,9 +30,8 @@ function Cta({ className, onClick }: { className: string; onClick?: () => void }
       </Link>
     )
   }
-  // Each playbook page has its own offer builder.
-  const offer = path.startsWith('/playbooks/') ? '#offer' : '/#offer'
-  return <Link href={offer} className={className} onClick={onClick}>Write your first message</Link>
+  // Each playbook page has its own prompt.
+  return <Link href={path.startsWith('/playbooks/') ? '#prompt' : '/#start'} className={className} onClick={onClick}>Put your AI to work</Link>
 }
 
 const cta = 'btn btn-ink'

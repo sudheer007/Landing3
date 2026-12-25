@@ -1,48 +1,14 @@
 'use client'
 
 import { useEffect, useId, useState } from 'react'
-import { Check, ChevronDown, Copy } from 'lucide-react'
+import { Check, Copy } from 'lucide-react'
+import { Pick, Type } from '@/components/blanks'
 import { order } from '@/components/order'
 import { CURRENCIES, EXAMPLE, firstMessage, money, sums, type Currency, type Figures } from '@/lib/offers'
-import { PLAYBOOKS } from '@/lib/playbooks'
+import { ADS, PLAYBOOKS, playbook } from '@/lib/playbooks'
 import { CHOOSE_BUYER } from '@/lib/scenes'
 
 const asText = (f: Figures) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, String(v)])) as Record<keyof Figures, string>
-
-/** A blank in the sentence with a few answers: the real select lies over the chosen words. */
-function Pick({ label, value, options, onChange }: {
-  label: string
-  value: string
-  options: { value: string; label: string; short?: string }[]
-  onChange: (value: string) => void
-}) {
-  const chosen = options.find((o) => o.value === value) ?? options[0]
-  return (
-    <span className="blank">
-      <span aria-hidden>{chosen.short ?? chosen.label}<ChevronDown className="ml-[0.12em] inline h-[0.62em] w-[0.62em] align-[0.02em]" strokeWidth={3.2} /></span>
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
-    </span>
-  )
-}
-
-/** A blank for a number, as wide as what's in it. */
-function Type({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
-  return (
-    <span className="blank">
-      <input
-        aria-label={label}
-        type="number"
-        inputMode="decimal"
-        min={0}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        style={{ width: `${Math.min(12, Math.max(1, value.length)) + 0.35}ch` }}
-      />
-    </span>
-  )
-}
 
 /** Text with its [blanks] marked, so nobody sends one by mistake. */
 function WithBlanks({ text }: { text: string }) {
@@ -73,9 +39,10 @@ export function OfferBuilder({ job: fixed }: { job?: string }) {
   useEffect(() => {
     if (fixed) return
     const choose = (e: Event) => {
-      const at = PLAYBOOKS[0].offer.buyers.findIndex((b) => b.label === (e as CustomEvent<string>).detail)
+      const ads = playbook(ADS)!
+      const at = ads.offer.buyers.findIndex((b) => b.label === (e as CustomEvent<string>).detail)
       if (at < 0) return
-      setSlug(PLAYBOOKS[0].slug)
+      setSlug(ADS)
       setBuyerAt(at)
     }
     window.addEventListener(CHOOSE_BUYER, choose)

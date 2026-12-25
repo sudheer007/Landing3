@@ -6,6 +6,7 @@ a film curve, a breath of grain so the dark doesn't band, and edges that fade to
     python film/develop.py ads game     only these
 """
 import glob
+import json
 import os
 import sys
 import numpy as np
@@ -64,14 +65,14 @@ if wants('rise'):
         t = 1 - i / 29
         x = light(f'rise-{i:02d}') + (0.42 + 0.83 * t ** 1.5) * light('edges-water') + 1.7 * t ** 1.2 * light('glow')
         save(x, f'rise/{i:02d}.webp', 76, fade(x))
-for kind in filter(wants, ('closer', 'talk')):
+for kind in filter(wants, ('idle', 'wake', 'lift', 'closer', 'talk')):
     for f in sorted(glob.glob(f'{IN}/{kind}-*.exr')):
         name = os.path.basename(f)[:-4]
         if new(name, name.replace('-', '/') + '.webp'):
             x = light(name)
             save(x, name.replace('-', '/') + '.webp', 76, fade(x))
 if wants('keys'):
-    for name, tile in (('hero', None), ('final', 'ads/01.webp'), ('voice', 'clips/0.webp')):
+    for name, tile in (('idle', None), ('awake', None), ('lifted', None), ('final', 'ads/01.webp'), ('voice', 'clips/0.webp')):
         if new('key-' + name, name + '.webp'):
             x = light('key-' + name)
             save(x, name + '.webp', 84, fade(x))
@@ -93,3 +94,11 @@ if wants('wide'):
         if new(name, name + '.webp'):
             x = light(name)
             save(x, name + '.webp', 82, fade(x, 0.07, 0.03, 0.16))
+if wants('cursor') and os.path.exists(f'{IN}/cursor.json'):
+    # Where the robot's cursor is in every frame. The page draws it itself, so it can blink (src/components/story/film.ts).
+    notes = json.load(open(f'{IN}/cursor.json'))
+    where = {'idle': notes['idle-00'], **{move: [notes[k] for k in sorted(notes) if k.startswith(move)] for move in ('wake', 'lift')}}
+    lines = [f'"idle": {json.dumps(where["idle"])}', *(f'"{move}": [\n    ' + ',\n    '.join(map(json.dumps, where[move])) + '\n  ]' for move in ('wake', 'lift'))]
+    with open(os.path.join(HERE, '..', 'src', 'components', 'story', 'cursor.json'), 'w') as f:
+        f.write('{\n  ' + ',\n  '.join(lines) + '\n}\n')
+    print('cursor.json')

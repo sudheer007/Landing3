@@ -5,22 +5,48 @@
 .mark { position: absolute; }
 .stage-note { padding: 0 max(20px, (100vw - 1320px) / 2) 48px; font-size: 14px; color: rgb(var(--soft)); }
 
-/* The opening */
-.hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; }
-.hero .still { order: -1; width: 190%; max-width: none; margin: -40px 0 -9% -45%; }
-.hero h1 { font-size: clamp(38px, 11.6vw, 84px); line-height: 0.97; font-weight: 500; letter-spacing: -0.055em; color: #fff; text-wrap: balance; }
-.hero-words { position: relative; isolation: isolate; max-width: 40rem; }
-/* On a phone the words stand in front of the water, so it goes dark behind them. */
-.hero-words::before { content: ''; position: absolute; z-index: -1; inset: -72px calc(var(--side) * -1) 0; background: linear-gradient(to top, #000 58%, rgb(0 0 0 / 0.62) 82%, transparent); }
-.hero-words > p { margin-top: 18px; max-width: 29rem; font-size: 17px; line-height: 1.5; color: rgb(var(--soft)); }
-.hero-ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.hero-ways .btn { padding-inline: 18px; font-size: 15px; }
-.hero-words > .hero-small { margin-top: 14px; font-size: 14px; }
+/* Your AI: a giant with a text cursor for a face (robot.tsx) */
+.robot { position: relative; display: block; }
+.cursor { --glow: 0; position: absolute; background: #fff; box-shadow: 0 0 calc(10px + 70px * var(--glow)) calc(6px * var(--glow)) rgb(255 255 255 / 0.55); }
+.cursor[data-idle], .still .cursor, .robot[data-idle] .cursor { animation: blink 1.1s steps(1) infinite; }
+.face { flex: none; width: 20px; height: 20px; color: #fff; }
+.face-cursor { animation: blink 1.1s steps(1) infinite; }
 
-/* A sentence becomes an ad; a conversation is recorded */
+/* Words beside the robot: the opening, the months that go by, and the last scene */
+.beside { isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero { min-height: 100svh; }
+.beside .still { order: -1; width: 172%; margin: -36px 0 -14% -36%; }
+.beside h1, .beside h2 { font-size: clamp(42px, 12.6vw, 88px); line-height: 0.95; font-weight: 500; letter-spacing: -0.055em; color: #fff; text-wrap: balance; }
+.beside-words { position: relative; isolation: isolate; max-width: 40rem; }
+/* On a phone the words stand in front of the water, so it goes dark behind them. */
+.beside-words::before { content: ''; position: absolute; z-index: -1; inset: -72px calc(var(--side) * -1) 0; background: linear-gradient(to top, #000 58%, rgb(0 0 0 / 0.62) 82%, transparent); }
+.beside-words p { margin-top: 18px; max-width: 29rem; font-size: clamp(15px, 4.3vw, 17px); line-height: 1.5; color: rgb(var(--soft)); }
+.beside-ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.beside-ways .btn { padding-inline: 20px; font-size: 15px; }
+.beside-words .beside-small { margin-top: 14px; font-size: min(14px, 3.6vw); }
+.paid { display: grid; gap: 40px; }
+
+/* What you paid, line by line. A line draws itself, then the payment lands on it. */
+.rows { font-size: clamp(28px, 8.2vw, 46px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; color: rgb(var(--soft)); }
+.rows li { --drawn: 1; position: relative; display: grid; grid-template-columns: 5em auto; padding: 0.36em 0 0.42em; }
+.rows li::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(255 255 255 / 0.34); transform: scaleX(var(--drawn)); transform-origin: left; }
+.rows b { font-weight: 500; }
+.rows span, .rows [data-april] { color: #fff; }
+.rows [data-april]::before { height: 3px; background: #fff; }
+.beside .nothing { margin-top: 0.5em; font-size: clamp(36px, 10.6vw, 64px); }
+
+/* How far the story is: idle, content, ads, paid */
+.steps { display: none; }
+
+/* A job is handed over; a conversation is heard */
 .making { display: grid; justify-items: center; gap: 36px; padding-block: 72px; }
 .say { max-width: 9.6em; text-align: center; text-wrap: balance; font-size: clamp(40px, 8.4vw, 124px); line-height: 0.96; font-weight: 500; letter-spacing: -0.055em; color: #fff; }
-.typing { position: relative; width: min(980px, 100%); padding: 22px 74px 24px 24px; }
+.typing { position: relative; width: min(980px, 100%); padding: 16px 74px 24px 24px; }
+.job { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 0 -50px 14px 0; font-size: 15px; line-height: 22px; color: rgb(var(--soft)); }
+.job b { margin-left: auto; font-weight: 500; color: #fff; }
+.chip { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; padding: 7px 14px 7px 12px; border-radius: 99px; font-size: 14px; line-height: 20px; color: rgb(var(--fg)); background: rgb(255 255 255 / 0.1); }
+.chip-wave { width: 56px; height: 16px; overflow: visible; color: #fff; }
+.chip-wave path { fill: none; stroke: currentColor; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
 .typing p { font-size: clamp(21px, 2.45vw, 34px); line-height: 1.28; letter-spacing: -0.035em; color: #fff; }
 .typing p > .sr-only { left: 24px; }
 .send { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #000; }
@@ -31,8 +57,7 @@
 .said p { text-wrap: balance; }
 .said p[data-keep] { color: #fff; }
 .recording { width: min(980px, 100%); padding: 18px 24px 20px; }
-.recording-label { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgb(var(--soft)); }
-.recording-label i { width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+.recording-label { display: flex; align-items: center; gap: 10px; font-size: min(15px, 4.4vw); color: rgb(var(--soft)); }
 .tape { position: relative; height: 72px; margin-top: 8px; }
 .tape svg, .flying, .post-wave { overflow: visible; }
 .tape svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
@@ -82,17 +107,22 @@
 .post-email .post-art { inset: 0 0 auto; height: 40cqw; background: #b4b4bb; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 
 @media (min-width: 1024px) {
-  .hero { justify-content: center; }
-  .hero h1 { font-size: min(6vw, 11.4svh, 104px); }
-  .hero-words { max-width: 47%; }
-  .hero-words::before { display: none; }
-  .hero-words > p { margin-top: 26px; font-size: 20px; }
-  .hero-ways { gap: 12px; margin-top: 32px; }
-  .hero-ways .btn { padding-inline: 24px; font-size: 16px; }
-  .hero-words > .hero-small { margin-top: 20px; }
-  .hero .still { position: absolute; z-index: -1; right: -22%; top: 50%; width: auto; height: 96svh; margin: 0; transform: translateY(-50%); }
-  .typing { padding: 28px 96px 30px 36px; }
+  .beside { justify-content: center; min-height: 100svh; }
+  .beside h1, .beside h2 { font-size: min(7vw, 13svh, 112px); }
+  .beside-words { max-width: 47%; }
+  .beside-words::before { display: none; }
+  .beside-words p { margin-top: 26px; font-size: 20px; }
+  .beside-ways { gap: 12px; margin-top: 32px; }
+  .beside-ways .btn { padding-inline: 24px; font-size: 16px; }
+  .beside-words .beside-small { margin-top: 20px; font-size: 14px; }
+  /* The edge of the moon stands just past the middle, so it never runs under the words. In the picture that's 29% from the left, and 21% in the last one. */
+  .beside .still { position: absolute; z-index: -1; left: 52%; top: 50%; width: auto; height: min(96svh, 66vw); aspect-ratio: 1.6; margin: 0; transform: translate(-29%, -50%); }
+  .beside[data-act='paid'] .still { transform: translate(-21%, -50%); }
+  .rows { font-size: min(4vw, 7.6svh, 60px); }
+  .beside .nothing { font-size: min(5vw, 9.6svh, 78px); }
+  .typing { padding: 20px 96px 30px 36px; }
   .typing p > .sr-only { left: 36px; }
+  .job { margin: 0 -60px 16px 0; font-size: 16px; }
   .send { right: 22px; bottom: 22px; width: 52px; height: 52px; }
   .recording { padding: 20px 32px 24px; }
   .half { --title: min(5vw, 9svh, 76px); grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 72px; min-height: 100svh; }
@@ -103,10 +133,16 @@
 /* ── Live: pinned, and moved by conduct.ts ── */
 .live .story { height: calc(var(--beats) * 80svh + 100lvh); }
 .live .stage { --low: calc(100lvh - 100svh); position: sticky; top: 0; height: 100lvh; overflow: clip; background: #000; }
-.live .act { position: absolute; inset: 0; z-index: 2; min-height: 0; padding: 92px var(--side) calc(24px + var(--low)); pointer-events: none; }
+.live .act { position: absolute; inset: 0; z-index: 2; min-height: 0; padding: 112px var(--side) calc(24px + var(--low)); pointer-events: none; }
+.live .beside { padding-bottom: calc(46px + var(--low)); }
 .live .act:not([data-off]) :is(a, button) { pointer-events: auto; }
 .live .still { display: none; }
-.live .stage-note { position: absolute; z-index: 4; left: 0; right: 0; bottom: var(--low); padding-bottom: 14px; font-size: 12px; pointer-events: none; }
+.live .stage-note { position: absolute; z-index: 4; left: 0; right: 0; bottom: var(--low); padding-bottom: 14px; font-size: min(12px, 3.3vw); pointer-events: none; }
+.live .steps { position: absolute; z-index: 4; left: 20px; right: 20px; top: 78px; display: flex; gap: 6px; font-size: 12px; line-height: 14px; color: rgb(var(--soft)); pointer-events: none; mix-blend-mode: difference; }
+.live .steps li { --done: 0; position: relative; flex: 1; padding-top: 7px; }
+.live .steps li[data-now] { color: #fff; }
+.live .steps li::before, .live .steps li::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: rgb(255 255 255 / 0.24); }
+.live .steps li::after { background: #fff; transform: scaleX(var(--done)); transform-origin: left; }
 
 .film { position: absolute; left: 0; top: 0; z-index: 1; transform-origin: 0 0; will-change: transform, opacity; pointer-events: none; }
 .film canvas, .film .print { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -114,32 +150,37 @@
 .live .stage:not([data-on]) .film { visibility: hidden; }
 
 /* Before the script has run there's nothing on the stage but the opening's words. */
-.live .making, .live .half, .live .stage > .ad-line { opacity: 1; }
-.live .stage:not([data-on]) :is(.making, .half, .ad-line) { visibility: hidden; }
+.live .stage:not([data-on]) :is(.act:not([data-act='hero']), .ad-line) { visibility: hidden; }
 
 .live .making { display: block; padding: 0; }
 .live .say { position: absolute; left: 50%; top: calc(46% - var(--low) / 2); width: min(100% - 40px, 9.6em); translate: -50% -50%; }
 .live .say [data-word] { display: inline-block; }
+/* Under its face, where the box comes up next. */
+.live .say[data-say='job'] { top: auto; bottom: calc(12svh + var(--low)); translate: -50% 0; }
+/* The months and the good news take turns in the same place. */
+.live .paid { gap: 0; }
+.live .paid > * { grid-area: 1 / 1; align-self: end; }
 .live .stage .box { position: absolute; left: 50%; bottom: calc(30px + var(--low)); width: min(980px, 100% - 32px); translate: -50% 0; background: rgb(17 17 19 / 0.86); }
 .live [data-letter] { opacity: 0; }
+/* One pixel, stretched to whatever the caret is on its way. */
+.spark { position: absolute; left: -0.5px; top: -0.5px; width: 1px; height: 1px; background: #fff; pointer-events: none; }
 .caret { position: absolute; left: 0; top: 0; width: 2px; margin-left: 3px; background: #fff; animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .live .stage > .ad-line { position: absolute; inset: 0 0 var(--low); z-index: 3; padding: 0; margin: 0; pointer-events: none; mix-blend-mode: difference; }
 .live .stage > .ad-line { display: flex; align-items: flex-end; justify-content: center; gap: 0.24em; padding-bottom: 9svh; font-size: min(12.4vw, 9svh); }
 
-.live .said { position: absolute; left: 50%; bottom: calc(168px + var(--low)); display: grid; width: min(100% - 40px, 27em); max-width: none; translate: -50% 0; font-size: clamp(23px, 6.4vw, 30px); text-shadow: 0 0 22px #000, 0 0 8px #000, 0 0 3px #000; }
+.live .said { position: absolute; left: 50%; bottom: calc(186px + var(--low)); display: grid; width: min(100% - 40px, 27em); max-width: none; translate: -50% 0; font-size: clamp(23px, 6.4vw, 30px); text-shadow: 0 0 22px #000, 0 0 8px #000, 0 0 3px #000; }
 .live .said p { grid-area: 1 / 1; align-self: end; color: #fff; }
 .live .said p[data-keep] { --kept: 0; }
 .live .said p[data-keep] [data-word] { background: linear-gradient(#fff, #fff) 0 100% / calc(var(--kept) * 100%) 2px no-repeat; }
-.live .recording-label i { animation: blink 1.6s steps(1) infinite; }
 .live .tape-head { display: block; }
 
 .live .half { grid-template-rows: auto 1fr; gap: 14px; }
 .live .half-words > p { margin-top: 12px; font-size: min(16px, 4.3vw); line-height: 1.45; }
 .live .half-words .btn { display: none; }
 .live .stage .tiles-view { overflow: visible; align-self: center; margin: 0; padding: 0 0 10px; }
-.live .stage .tiles { --size: min((100vw - 40px - 4 * var(--gap)) / 5, (100svh - 262px - 1.96 * var(--title)) / 4 * 0.8); width: calc(var(--size) * 5 + var(--gap) * 4); margin-inline: auto; }
+.live .stage .tiles { --size: min((100vw - 40px - 4 * var(--gap)) / 5, (100svh - 282px - 1.96 * var(--title)) / 4 * 0.8); width: calc(var(--size) * 5 + var(--gap) * 4); margin-inline: auto; }
 .live .stage .tile { will-change: opacity; }
 .pencil { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .pencil path { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -150,9 +191,11 @@
 
 @media (min-width: 1024px) {
   .live .act { padding-top: 88px; padding-bottom: 44px; }
+  .live .paid > * { align-self: center; }
+  .live .steps { left: auto; right: max(20px, (100vw - 1320px) / 2); top: auto; bottom: calc(13px + var(--low)); width: 440px; font-size: 14px; }
   .live .making { padding: 0; }
   .live .stage .box { bottom: calc(44px + var(--low)); }
-  .live .said { bottom: calc(196px + var(--low)); font-size: min(3.1vw, 5.4svh, 46px); }
+  .live .said { bottom: calc(212px + var(--low)); font-size: min(3.1vw, 5.4svh, 46px); }
   /* Either side of the bottle, which stands a little left of the middle to leave room for the long word. */
   .live .stage > .ad-line { --bottle: min(24svh, 18.4vw); padding-bottom: 0; align-items: center; justify-content: flex-start; font-size: min(calc((58vw - var(--bottle) - 64px) / 6), 13svh); }
   .live .stage > .ad-line span { position: absolute; }

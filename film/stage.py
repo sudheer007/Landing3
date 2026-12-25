@@ -125,10 +125,36 @@ def disc(radius, at, power, name='moon', seas=0.55):
         both.operation = 'MULTIPLY'
         link(dark.outputs[0], both.inputs[0])
         link(limb.outputs[0], both.inputs[1])
-        link(both.outputs[0], e.inputs[0])
+        # The lit side of a ball, seen as a disc: waxing from the right, waning to the left.
+        apart = new('ShaderNodeSeparateXYZ')
+        link(scale.outputs[0], apart.inputs[0])
+
+        def calc(kind, a, b=0.0, c=0.0):
+            n = new('ShaderNodeMath')
+            n.operation = kind
+            for socket, v in zip(n.inputs, (a, b, c)):
+                link(v, socket) if hasattr(v, 'links') else setattr(socket, 'default_value', v)
+            return n
+
+        depth = calc('SQRT', calc('MAXIMUM', calc('SUBTRACT', 1.0, calc('MULTIPLY', reach.outputs['Value'], reach.outputs['Value']).outputs[0]).outputs[0], 0.0).outputs[0])
+        across, away = calc('MULTIPLY', apart.outputs[0], 0.0), calc('MULTIPLY', depth.outputs[0], 1.0)
+        across.name, away.name = 'across', 'away'
+        lit = new('ShaderNodeMapRange')
+        lit.interpolation_type = 'SMOOTHSTEP'
+        for key, v in ramp(-0.03, 0.14, 0.002, 1).items():
+            lit.inputs[key].default_value = v
+        link(calc('ADD', across.outputs[0], away.outputs[0]).outputs[0], lit.inputs['Value'])
+        link(calc('MULTIPLY', both.outputs[0], lit.outputs[0]).outputs[0], e.inputs[0])
     o = put(bpy.data.objects.new(name, me), m)
     o.location = at
     return o, e.inputs[1]
+
+
+def phase(moon, turn):
+    """0 is full, 0.5 is new, and 1 is full again a month later."""
+    nodes = moon.data.materials[0].node_tree.nodes
+    a = -2 * math.pi * turn
+    nodes['across'].inputs[1].default_value, nodes['away'].inputs[1].default_value = math.sin(a), math.cos(a)
 
 
 def only(light, objects):

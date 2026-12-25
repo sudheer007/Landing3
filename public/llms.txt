@@ -1,21 +1,25 @@
 # Graycommit
 
-> Graycommit helps people get paid to make ads and content for businesses with an AI subscription they already have. It has a free playbook for each and a free tool that writes the first message to a client. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
+> Graycommit puts the AI subscription people already pay for (ChatGPT, Claude, Gemini or another AI chat) to work. It gives that AI two jobs, content first and then ads, for businesses that pay the person for the finished work. The jobs and playbooks are free, with a free tool that writes the first message to a client. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
+
+## Put your AI to work
+
+https://graycommit.com/#start: choose the AI you pay for and its first job, copy the job and paste it into your own account. Graycommit never asks for a login, and isn't connected to OpenAI, Anthropic or Google.
 
 ## Playbooks
 
 Neither needs code. Each one says who pays and why, what to deliver, what the AI does, what a person must check, the steps, a starter prompt and where the job can go next.
 
-- Give a brand its next twenty ads: https://graycommit.com/playbooks/brand-campaigns
-- Turn one conversation into a month of posts: https://graycommit.com/playbooks/recordings-to-content
+- Content, turn one conversation into a month of posts: https://graycommit.com/playbooks/recordings-to-content
+- Ads, give a brand its next twenty ads: https://graycommit.com/playbooks/brand-campaigns
 
 ## Offer builder
 
 https://graycommit.com/#offer: pick a job, a buyer and a price, and copy a first message to send. It also shows how many jobs pay for the AI plan. That is arithmetic on the visitor's own figures, not a forecast.
 
-## The example on the homepage
+## The story on the homepage
 
-One sentence becomes an ad for a perfume, then twenty ads (five reasons to buy, four versions of each). One conversation with its founder becomes twenty posts, a week from each good line. Then the visitor changes a word in the sentence and gets a different ad. The perfume, its founder and the other clients are made up, and AI made the pictures.
+A giant robot stands for the AI somebody already pays for. It sits idle in front of the moon while three monthly payments go by. Then it gets a job: one conversation with a founder becomes twenty posts, a week from each good line. Then another: one sentence becomes an ad for a perfume, then twenty ads (five reasons to buy, four versions of each). In the fourth month the person is the one who gets paid. Further down, the visitor changes a word in the sentence and gets a different ad. The clients and the fourth month are made up, AI made the pictures, and none of it is a promise of income.
 
 ## Graycommit Go
 

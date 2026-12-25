@@ -1,6 +1,6 @@
 /**
- * The two jobs this site teaches: ads and content, made with an AI
- * subscription a person already has. Rules: never promise or estimate
+ * The two jobs this site gives to the AI subscription a person already pays
+ * for: content first, then ads. Rules: never promise or estimate
  * earnings, never invent customers or results, and never add a playbook that
  * sells stock research or investment advice (that needs SEBI registration).
  * Prompts are plain text that works in any general AI chat product.
@@ -34,6 +34,8 @@ export type Playbook = {
   yours: string[]
   steps: string[]
   prompt: string
+  /** What to paste with the prompt, and what to do with the answer (launcher.tsx). */
+  start: { add: string; check: string }
   /** Where the job can go after the first client. */
   growth: { again: string; monthly: string; kit: string }
   offer: {
@@ -46,6 +48,67 @@ export type Playbook = {
 }
 
 export const PLAYBOOKS: Playbook[] = [
+  {
+    slug: 'recordings-to-content',
+    short: 'Content',
+    makes: 'twenty posts',
+    title: 'Turn one conversation into a month of posts',
+    summary: 'Founders, coaches and consultants talk well and post rarely. Record one conversation and give them the month.',
+    buyer: 'Founders, coaches, consultants and teachers whose clients find them through what they publish.',
+    why: 'Being seen brings them clients, and writing eats hours they could bill.',
+    deliverable: 'Twenty posts in their own words, five a week: a video clip, a carousel, a post, a story and an email.',
+    leverage: 'One hour of their time feeds a month. Your notes on their voice make each batch faster than the last.',
+    ai: [
+      'Finds the lines worth keeping in the transcript',
+      'Learns how they speak, then drafts all twenty posts',
+      'Turns each idea into a clip, a carousel, a post, a story and an email',
+    ],
+    yours: [
+      'Asking the questions that get good answers',
+      'Choosing what’s worth saying',
+      'Getting approval before anything is published',
+      'Removing confidential details',
+    ],
+    steps: [
+      'Record one conversation of about an hour, or ask for a talk they already have. Get permission to use it.',
+      'Have the AI find the four best things they said, with the exact words and the timestamp of each.',
+      'Turn each one into a week: a video clip cut from the recording, a carousel, a post, a story and an email. Keep their phrases.',
+      'Cut anything they didn’t say, and send the first week to approve.',
+      'Charge for the month. Then offer the next one.',
+    ],
+    prompt: `Below is a transcript of [name] talking about [topic].
+
+1. Pull out the four strongest things they said. For each, give the exact words and the timestamp.
+2. Describe how this person speaks: sentence length, favourite words, what they avoid.
+3. Turn each of the four into one week of posts: the best 30 seconds to cut as a video, a carousel of six slides, a short post, a story and an email under 150 words.
+
+Use their own phrases. Don't add facts, numbers or stories that aren't in the transcript. Mark any claim that needs a source as [CHECK].
+
+[paste transcript]`,
+    start: {
+      add: 'Add the transcript of one good conversation, with permission to use it.',
+      check: 'Cut anything they didn’t say, and send the first week for approval. Then charge for the month.',
+    },
+    growth: {
+      again: 'Your questions, format and checklists carry over to the next person. Only the voice is new.',
+      monthly: 'Offer a standing slot: one conversation in, one month of posts out.',
+      kit: 'Package your prompts, questions and templates for other editors to buy.',
+    },
+    offer: {
+      message: `{hook}
+
+I'd like to turn one conversation into twenty posts in your own words, five a week for a month: clips, carousels, posts, stories and emails. Nothing goes out until you approve it.
+
+Send me {input} and I'll draft three posts so you can judge them. The full month is {price}.`,
+      prep: 'Draft one post from something they’ve already published, so they can hear their own voice in it.',
+      buyers: [
+        { label: 'a founder', hook: 'People like hearing from a founder, and founders rarely have time to write.', input: 'one podcast, demo or talk' },
+        { label: 'a coach', hook: 'You explain things well out loud, and most of it is never heard again.', input: 'one talk or webinar you’re happy to share' },
+        { label: 'a consultant', hook: 'Your best explanations probably happen in meetings, where only one client hears them.', input: 'one recorded talk that isn’t confidential' },
+        { label: 'a teacher', hook: 'One good lesson holds enough ideas for weeks of posts.', input: 'one recorded lesson with no students in it' },
+      ],
+    },
+  },
   {
     slug: 'brand-campaigns',
     short: 'Ads',
@@ -85,6 +148,10 @@ Use only the confirmed facts for claims. Mark anything that still needs proof as
 
 [paste reviews]
 [paste brand facts]`,
+    start: {
+      add: 'Add the brand’s reviews and the facts it has confirmed. If your AI can’t make pictures, use its descriptions with one that can.',
+      check: 'Cut every claim the brand can’t prove, and send three ads free. Then charge for all twenty.',
+    },
     growth: {
       again: 'Stay in one trade. What you learned about its customers gives the next brand a head start.',
       monthly: 'People tire of ads, so make a new batch each month, built on what the last one taught you.',
@@ -106,63 +173,9 @@ Send me {input} and I'll make three for free, so you can judge them. The full tw
       ],
     },
   },
-  {
-    slug: 'recordings-to-content',
-    short: 'Content',
-    makes: 'twenty posts',
-    title: 'Turn one conversation into a month of posts',
-    summary: 'Founders, coaches and consultants talk well and post rarely. Record one conversation and give them the month.',
-    buyer: 'Founders, coaches, consultants and teachers whose clients find them through what they publish.',
-    why: 'Being seen brings them clients, and writing eats hours they could bill.',
-    deliverable: 'Twenty posts in their own words, five a week: a video clip, a carousel, a post, a story and an email.',
-    leverage: 'One hour of their time feeds a month. Your notes on their voice make each batch faster than the last.',
-    ai: [
-      'Finds the lines worth keeping in the transcript',
-      'Learns how they speak, then drafts all twenty posts',
-      'Turns each idea into a clip, a carousel, a post, a story and an email',
-    ],
-    yours: [
-      'Asking the questions that get good answers',
-      'Choosing what’s worth saying',
-      'Getting approval before anything is published',
-      'Removing confidential details',
-    ],
-    steps: [
-      'Record one conversation of about an hour, or ask for a talk they already have. Get permission to use it.',
-      'Have the AI find the four best things they said, with the exact words and the timestamp of each.',
-      'Turn each one into a week: a video clip cut from the recording, a carousel, a post, a story and an email. Keep their phrases.',
-      'Cut anything they didn’t say, and send the first week to approve.',
-      'Charge for the month. Then offer the next one.',
-    ],
-    prompt: `Below is a transcript of [name] talking about [topic].
-
-1. Pull out the four strongest things they said. For each, give the exact words and the timestamp.
-2. Describe how this person speaks: sentence length, favourite words, what they avoid.
-3. Turn each of the four into one week of posts: the best 30 seconds to cut as a video, a carousel of six slides, a short post, a story and an email under 150 words.
-
-Use their own phrases. Don't add facts, numbers or stories that aren't in the transcript. Mark any claim that needs a source as [CHECK].
-
-[paste transcript]`,
-    growth: {
-      again: 'Your questions, format and checklists carry over to the next person. Only the voice is new.',
-      monthly: 'Offer a standing slot: one conversation in, one month of posts out.',
-      kit: 'Package your prompts, questions and templates for other editors to buy.',
-    },
-    offer: {
-      message: `{hook}
-
-I'd like to turn one conversation into twenty posts in your own words, five a week for a month: clips, carousels, posts, stories and emails. Nothing goes out until you approve it.
-
-Send me {input} and I'll draft three posts so you can judge them. The full month is {price}.`,
-      prep: 'Draft one post from something they’ve already published, so they can hear their own voice in it.',
-      buyers: [
-        { label: 'a founder', hook: 'People like hearing from a founder, and founders rarely have time to write.', input: 'one podcast, demo or talk' },
-        { label: 'a coach', hook: 'You explain things well out loud, and most of it is never heard again.', input: 'one talk or webinar you’re happy to share' },
-        { label: 'a consultant', hook: 'Your best explanations probably happen in meetings, where only one client hears them.', input: 'one recorded talk that isn’t confidential' },
-        { label: 'a teacher', hook: 'One good lesson holds enough ideas for weeks of posts.', input: 'one recorded lesson with no students in it' },
-      ],
-    },
-  },
 ]
+
+/** The job that "Change a word" is about. */
+export const ADS = 'brand-campaigns'
 
 export const playbook = (slug: string) => PLAYBOOKS.find((p) => p.slug === slug)
