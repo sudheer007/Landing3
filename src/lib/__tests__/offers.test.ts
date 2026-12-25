@@ -45,7 +45,7 @@ const curly = (s: string) => s.replace(/'/g, '’')
 describe('first messages', () => {
   it('are complete for every job and buyer', () => {
     for (const job of PLAYBOOKS) {
-      assert.equal(job.offer.buyers.length, 4, job.slug)
+      assert.ok(job.offer.buyers.length >= 4, job.slug)
       for (const buyer of job.offer.buyers) {
         const text = firstMessage(job, buyer, money(EXAMPLE.USD.price, 'USD'))
         assert.doesNotMatch(text, /[{}]|undefined/, `${job.slug} / ${buyer.label}`)

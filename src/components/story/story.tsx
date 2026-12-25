@@ -1,28 +1,31 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-import { telgraf } from '@/app/fonts/fonts'
-import { WEEKS } from '@/lib/example'
-import { SIGNATURE } from '@/lib/pen/ink'
+import { ArrowRight, ArrowUp } from 'lucide-react'
+import { gloock } from '@/app/fonts/fonts'
+import { PROMPT, REASONS, TALK } from '@/lib/example'
 import { cn } from '@/lib/utils'
 import { BEATS, MARKS } from './beats'
 import { Conductor } from './conductor'
-import { AdTiles, PenPicture, PostTiles, VOICE } from './tiles'
+import { Tape } from './tape'
+import { AdTiles, PostTiles } from './tiles'
 import './story.css'
 
 /*
- * The homepage story: a pen is asked to be sold, becomes five full-screen ads,
- * then a wall of twenty, then a month of posts. Everything here is ordinary
- * page content, one block after another. When motion is welcome, `.live` in
- * story.css pins it to the screen and conduct.ts moves it with the scroll.
+ * The homepage story, in two halves that rhyme. A sentence typed in a box
+ * becomes an ad, then twenty. A conversation on tape becomes a month of posts.
+ * Everything here is ordinary page content, one block after another. When
+ * motion is welcome, `.live` in story.css pins it to the screen and conduct.ts
+ * runs it with the scroll, over the film in public/film.
  */
 
-function Ad({ id, anchor, number, reason, children }: { id: keyof typeof VOICE; anchor?: string; number: number; reason: string; children: React.ReactNode }) {
-  return (
-    <section id={anchor} data-act={id} aria-label={`Example ad ${number} of 20`} className={cn('act ad', `world-${id}`)}>
-      {children}
-      <p className="ad-note"><span>Ad {number} of 20</span><span>Reason to buy: {reason}</span></p>
-    </section>
-  )
+/** Words that can arrive one at a time. */
+const Words = ({ children }: { children: string }) => (
+  <>{children.split(' ').map((word, i) => <Fragment key={i}><span data-word>{word}</span>{' '}</Fragment>)}</>
+)
+
+function Still({ name, alt = '', className }: { name: string; alt?: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- already the right size and format
+  return <img src={`/film/${name}.webp`} alt={alt} width={2240} height={1400} loading="lazy" decoding="async" className={cn('still picture', className)} />
 }
 
 /** Where a menu link lands while the story is pinned. See `marks` in conduct.ts. */
@@ -30,105 +33,81 @@ const Mark = ({ name }: { name: keyof typeof MARKS }) => (
   <span data-mark={name} className="mark" style={{ top: `calc((100% - 100lvh) * ${MARKS[name] / BEATS})` }} />
 )
 
+function More({ href, children }: { href: string; children: string }) {
+  return (
+    <Link href={href} className="btn btn-line group">
+      {children}
+      <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+    </Link>
+  )
+}
+
 export function Story() {
+  const [be, remembered] = REASONS[0].ads[0].line.split(' ')
   return (
     <div id="top" data-story className="story" style={{ '--beats': BEATS } as React.CSSProperties}>
       <div data-stage className="stage">
         <section data-act="hero" className="act hero">
-          <h1 className={telgraf.className}>
-            <span>Sell me</span> <span>this pen<i data-dot>.</i></span>
-          </h1>
-          <PenPicture className="still still-hero" />
           <div className="hero-words">
-            <p>
-              AI can sell it twenty ways, then talk about it for a month. Businesses pay for both. Learn to make ads and content with the AI you already have.
-            </p>
+            <h1>Get paid to make ads and content with AI.</h1>
+            <p>Businesses need both every month, and you already pay for the AI. See how each one is made, then write to your first client.</p>
             <div className="hero-ways">
-              <Link href="/#offer" className="btn btn-ink">Write your first offer</Link>
-              <Link href="/#ads" className="btn btn-line">Watch it sell</Link>
+              <Link href="/#offer" className="btn btn-ink">Write your first message</Link>
+              <Link href="/#ads" className="btn btn-line">See how it’s made</Link>
             </div>
             <p className="hero-small">Free to use. No sign-up, and no income promises.</p>
           </div>
-          <p data-try aria-hidden className="hero-try">Try it: click and drag.</p>
+          <Still name="hero" alt="A perfume bottle labelled “Your client”, standing on black water in front of a full moon." />
         </section>
 
-        <Ad id="office" anchor="ads" number={1} reason="worth stealing">
-          <h2 className={cn('ad-line', VOICE.office)}>Somebody at work is going to steal this.</h2>
-          <div data-spot="office" className="ad-spot"><PenPicture className="still -scale-x-100" /></div>
-          <p data-told aria-hidden className={cn('ad-told', VOICE.office)}>Told you.</p>
-        </Ad>
-
-        <Ad id="exam" number={2} reason="keeps going">
-          <h2 className={cn('ad-line', VOICE.exam)}>
-            <span data-clock className="ad-clock">2:00 a.m.</span> Exam at nine. Still writing.
-          </h2>
-          <div data-spot="exam" className="ad-spot"><PenPicture className="still" /></div>
-        </Ad>
-
-        <Ad id="sign" number={3} reason="big moments">
-          <h2 className={cn('ad-line', VOICE.sign)}>Don’t sign for your first home with the bank’s pen.</h2>
-          <div data-spot="sign" className="ad-spot">
-            <svg aria-hidden viewBox="0 0 600 200" className="still still-name"><path d={SIGNATURE} /></svg>
-            <PenPicture className="still" /><span aria-hidden>Sign here</span>
+        <section id="ads" data-act="ad" className="act making">
+          <h2 data-say="ad" className="say"><Words>An ad starts as one sentence.</Words></h2>
+          <div data-box="ad" className="box typing">
+            <p>
+              <span className="sr-only">{PROMPT.join('')}</span>
+              <span aria-hidden>
+                {PROMPT.map((phrase) => (
+                  <span key={phrase} data-phrase>{[...phrase].map((letter, i) => <span key={i} data-letter>{letter}</span>)}</span>
+                ))}
+              </span>
+            </p>
+            <span aria-hidden data-send className="send"><ArrowUp strokeWidth={2.4} /></span>
           </div>
-        </Ad>
+          <Still name="final" alt="The finished ad: the same bottle close up, filling the moon." />
+        </section>
+        <p data-line className={cn('ad-line', gloock.className)}><span>{be}</span> <span>{remembered}</span></p>
 
-        <Ad id="battery" number={4} reason="nothing to charge">
-          <div aria-hidden data-level className="ad-level" />
-          <h2 className={cn('ad-line', VOICE.battery)}>
-            <span className="ad-percent">
-              <span data-count aria-hidden>0</span>
-              <span data-spot="battery" aria-hidden className="ad-spot"><i /><i /><PenPicture className="still" /></span>
-              <span className="sr-only">0%</span>
-            </span>
-            <span className="ad-after">battery. Works perfectly.</span>
-          </h2>
-        </Ad>
-
-        <Ad id="gift" number={5} reason="an easy gift">
-          <div aria-hidden data-flap="left" className="ad-flap" />
-          <div aria-hidden data-flap="right" className="ad-flap" />
-          <div aria-hidden data-band="down" className="ad-band" />
-          <div aria-hidden data-band="across" className="ad-band" />
-          <h2 className={cn('ad-line', VOICE.gift)}>
-            <span>For the person who said</span> <span>“don’t get me anything.”</span>
-          </h2>
-          <div data-spot="gift" className="ad-spot"><PenPicture className="still" /></div>
-        </Ad>
-
-        <section data-act="ads" className="act half">
+        <section data-act="sheet" className="act half">
           <div data-words className="half-words">
-            <h2 className={telgraf.className}>One pen. Twenty&nbsp;ads.</h2>
-            <p>Five reasons to buy, four versions of each. The brand runs them all and keeps the winner. You’re paid for the batch.</p>
-            <Link href="/playbooks/brand-campaigns" className="btn btn-ink group">
-              How to make them
-              <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <h2>One bottle. Twenty&nbsp;ads.</h2>
+            <p>Nobody knows which ad will work, so a brand tests a batch and keeps the best one. You make the batch. That’s the first job.</p>
+            <More href="/playbooks/brand-campaigns">How to make ads</More>
           </div>
           <AdTiles />
         </section>
 
-        <section id="content" data-act="posts" className="act half">
+        <section id="content" data-act="talk" className="act making">
+          <h2 data-say="talk" className="say"><Words>A month of posts starts as one conversation.</Words></h2>
+          <blockquote className="said">
+            {TALK.map(({ said, keep }) => <p key={said} data-said data-keep={keep}><Words>{said}</Words></p>)}
+          </blockquote>
+          <div data-box="talk" className="box recording">
+            <span className="recording-label"><i />Recording the founder</span>
+            <Tape />
+          </div>
+          <Still name="voice" alt="A studio microphone on black water in front of the same moon." />
+        </section>
+
+        <section data-act="posts" className="act half">
           <div data-words className="half-words">
-            <h2 className={telgraf.className}>One conversation. Twenty&nbsp;posts.</h2>
-            <p>Interview the founder and record it. Each good answer becomes a week of posts, in their own words.</p>
-            <ol aria-label="What the founder said" className="said">
-              {WEEKS.map(({ said: [before, keep, after] }, i) => (
-                <li key={keep} data-said>
-                  <span className="sr-only">Week {i + 1}: </span>
-                  “{before}<u data-keep>{keep}</u>{after}”
-                </li>
-              ))}
-            </ol>
-            <Link href="/playbooks/recordings-to-content" className="btn btn-ink group">
-              How to make them
-              <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <h2>One conversation. Twenty&nbsp;posts.</h2>
+            <p>You ask the questions and press record. Each good answer becomes a week: a video, a carousel, a post, a story and an email. That’s the second job.</p>
+            <More href="/playbooks/recordings-to-content">How to make content</More>
           </div>
           <PostTiles />
         </section>
 
-        <p className="stage-note">A made-up brand, to show the work.</p>
+        <p className="stage-note">The perfume is made up. AI made the pictures.</p>
       </div>
       <Mark name="ads" />
       <Mark name="content" />

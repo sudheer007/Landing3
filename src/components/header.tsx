@@ -32,12 +32,12 @@ function Cta({ className, onClick }: { className: string; onClick?: () => void }
   }
   // Each playbook page has its own offer builder.
   const offer = path.startsWith('/playbooks/') ? '#offer' : '/#offer'
-  return <Link href={offer} className={className} onClick={onClick}>Write your first offer</Link>
+  return <Link href={offer} className={className} onClick={onClick}>Write your first message</Link>
 }
 
-const cta = 'btn bg-white text-night hover:bg-wash hover:text-white'
+const cta = 'btn btn-ink'
 
-/** A dark capsule that floats over every page, whatever colour is under it. */
+/** A black capsule that floats over every page. */
 export function Header() {
   const [open, setOpen] = useState(false)
 
@@ -46,7 +46,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 pointer-events-none">
-      <div className={cn('night pointer-events-auto mx-auto max-w-[1320px] overflow-hidden', open ? 'rounded-[28px]' : 'rounded-full')}>
+      <div className={cn('pointer-events-auto mx-auto max-w-[1320px] overflow-hidden bg-black/70 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] backdrop-blur-xl', open ? 'rounded-[28px] bg-black/95' : 'rounded-full')}>
         <div className="flex h-14 items-center justify-between pl-4 pr-2">
 
           {/* Logo */}

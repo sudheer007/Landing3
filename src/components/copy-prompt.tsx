@@ -17,9 +17,9 @@ export function CopyPrompt({ text }: { text: string }) {
   }
 
   return (
-    <div className="sheet overflow-hidden">
+    <div className="box overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-10 sm:pt-8">
-        <h2 className="text-xl font-semibold">Starter prompt</h2>
+        <h2 className="h3">Starter prompt</h2>
         <button
           type="button"
           onClick={copy}

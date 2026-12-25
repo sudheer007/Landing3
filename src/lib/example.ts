@@ -1,73 +1,66 @@
 /**
- * The made-up client on the homepage: a company that sells one blue pen. It
- * shows what the two jobs produce, and the page says it's an example. Never
- * swap in a real brand, a result or a number that sounds like one.
+ * The made-up client on the homepage: a perfume brand. It shows what the two
+ * jobs produce, and the page says it's made up. Never swap in a real brand, a
+ * result, or a number that sounds like one.
  */
 
-export type Ad = {
-  line: string
-  /** Where the pen lies on the small version: middle x and y, width (all % of the tile) and angle. */
-  pen: [x: number, y: number, width: number, angle: number]
-  /** Where the words sit. */
-  at?: 'top' | 'bottom' | 'middle'
-}
+/** The sentence behind the first ad. Each phrase adds one thing to the picture (story/conduct.ts). */
+export const PROMPT = ['A glass bottle', ' on black water.', ' The moon behind it.', ' Slowly, closer.'] as const
 
-/** Five reasons to buy the pen, four ads for each. The first of each is the full-screen one. */
-export const REASONS: { id: 'office' | 'exam' | 'sign' | 'battery' | 'gift'; reason: string; ads: Ad[] }[] = [
+/** `picture` is a file in public/film/ads. */
+export type Ad = { picture: number; line: string }
+
+/** Five reasons to buy, four ads for each. The first is the one that fills the screen. */
+export const REASONS: { reason: string; ads: [Ad, Ad, Ad, Ad] }[] = [
   {
-    id: 'office',
-    reason: 'Worth stealing',
+    reason: 'Being remembered',
     ads: [
-      { line: 'Somebody at work is going to steal this.', pen: [58, 84, 84, 180] },
-      { line: 'Lost: one blue pen. Reward: another blue pen.', pen: [50, 20, 70, 172], at: 'bottom' },
-      { line: 'Lend it once. Say goodbye first.', pen: [92, 78, 110, 180] },
-      { line: 'Write your name on it. With it.', pen: [74, 74, 80, -62] },
+      { picture: 1, line: 'Be remembered.' },
+      { picture: 15, line: 'You left. It didn’t.' },
+      { picture: 4, line: 'From across the room.' },
+      { picture: 5, line: 'One drop. Long story.' },
     ],
   },
   {
-    id: 'exam',
-    reason: 'Keeps going',
+    reason: 'Going out',
     ads: [
-      { line: '2 a.m. Exam at nine. Still writing.', pen: [70, 76, 72, -50] },
-      { line: 'Chapter one. Chapter nine. Same pen.', pen: [50, 16, 120, 180], at: 'bottom' },
-      { line: 'Runs on coffee and panic.', pen: [50, 79, 104, -14] },
-      { line: 'Your hand will stop first.', pen: [67, 80, 84, -38] },
+      { picture: 3, line: 'After dark.' },
+      { picture: 17, line: 'Lights off.' },
+      { picture: 10, line: 'Travels light.' },
+      { picture: 13, line: 'Look up.' },
     ],
   },
   {
-    id: 'sign',
-    reason: 'Big moments',
+    reason: 'First dates',
     ads: [
-      { line: 'Don’t sign for your first home with the bank’s pen.', pen: [74, 87, 62, -48] },
-      { line: 'Forty pages of contract. One good line.', pen: [50, 86, 86, 180] },
-      { line: 'Say yes in ink.', pen: [50, 72, 90, -36] },
-      { line: 'You only sign the register once. Hopefully.', pen: [50, 14, 96, 180], at: 'bottom' },
+      { picture: 7, line: 'Closer.' },
+      { picture: 18, line: 'Somebody’s looking.' },
+      { picture: 14, line: 'Mostly an angel.' },
+      { picture: 8, line: 'One spray. Not three.' },
     ],
   },
   {
-    id: 'battery',
-    reason: 'Nothing to charge',
+    reason: 'A good present',
     ads: [
-      { line: '0% battery. Works perfectly.', pen: [72, 84, 72, -30] },
-      { line: 'No updates. No passcode. No notifications.', pen: [50, 88, 120, 180] },
-      { line: 'Compatible with every napkin.', pen: [66, 74, 86, -42] },
-      { line: 'The last thing you own without a charger.', pen: [50, 16, 88, 188], at: 'bottom' },
+      { picture: 6, line: 'Easier than a ring.' },
+      { picture: 11, line: 'One to give. One to keep.' },
+      { picture: 9, line: 'Stop asking what they want.' },
+      { picture: 12, line: 'Everyone on your list.' },
     ],
   },
   {
-    id: 'gift',
-    reason: 'An easy gift',
+    reason: 'It lasts',
     ads: [
-      { line: 'For the person who said “don’t get me anything.”', pen: [50, 94, 96, 180] },
-      { line: 'Better than socks.', pen: [50, 70, 120, -30] },
-      { line: 'Small box. Big handwriting.', pen: [50, 16, 84, 180], at: 'bottom' },
-      { line: 'They’ll thank you in writing.', pen: [56, 86, 96, 166] },
+      { picture: 2, line: 'Still there at sunrise.' },
+      { picture: 16, line: 'Rough night. Still on.' },
+      { picture: 19, line: 'Small bottle. Long night.' },
+      { picture: 20, line: 'Last to leave.' },
     ],
   },
 ]
 
-/** The ad that wins the test: [reason, ad]. */
-export const WINNER: [number, number] = [3, 2]
+/** The ad the brand keeps: [reason, ad]. */
+export const WINNER: [number, number] = [0, 1]
 
 /** One kind of post for each working day. */
 export const DAYS = [
@@ -78,22 +71,19 @@ export const DAYS = [
   { day: 'Fri', kind: 'Email' },
 ] as const
 
-/** What the pen's founder said, the line worth keeping, and the week of posts it became. */
-export const WEEKS: { said: [before: string, keep: string, after: string]; posts: [string, string, string, string, string] }[] = [
-  {
-    said: ['Why only blue? Because ', 'black hides on a printed page.', ' Blue says somebody was here.'],
-    posts: ['Why we only make it in blue', 'Original or copy? How to tell', 'We argued about black for a year', 'The blues we said no to', 'A letter about one colour'],
-  },
-  {
-    said: ['Honestly, ', 'everybody presses too hard.', ' Let the ball do the work.'],
-    posts: ['You’re pressing too hard', 'How to hold a pen for three hours', 'Your hand hurts. Blame the grip.', 'Our tester writes with her left', 'The one-minute grip fix'],
-  },
-  {
-    said: ['My grandmother kept every letter. ', 'Nobody keeps a text message.', ''],
-    posts: ['My grandmother’s pen', 'A drawer full of letters', 'Nobody keeps a text message', 'What she wrote on birthdays', 'Who should you write to?'],
-  },
-  {
-    said: ['We spent months on the click. ', 'It’s the only part you hear.', ''],
-    posts: ['How the click got its sound', 'What’s inside a pen', 'The version we threw away', 'A morning at the workshop', 'Ask me anything about pens'],
-  },
+/** What the brand's founder says, a breath at a time. The ones worth keeping each become a week. */
+export const TALK: { said: string; keep?: true }[] = [
+  { said: 'People think perfume is about smelling good. It isn’t.' },
+  { said: 'It’s about being remembered.', keep: true },
+  { said: 'You forget what someone wore. You forget what they said.', keep: true },
+  { said: 'Then you catch that scent in a lift, ten years later, and they’re standing there.', keep: true },
+  { said: 'So never choose one in the shop. Choose it at midnight.', keep: true },
+]
+
+/** A week of posts from each kept line, Monday to Friday. */
+export const WEEKS: [string, string, string, string, string][] = [
+  ['It’s about being remembered.', 'Where to spray. Where not to.', 'Nobody remembers your shoes.', 'Who do you still remember by smell?', 'Why we never say “smells good”'],
+  ['You forget what they said.', 'What people forget first', 'You forget what someone wore. You forget what they said.', 'What did you wear last Friday?', 'The last thing you put on'],
+  ['Ten years later, in a lift.', 'A lift, in six slides', '…and they’re standing there.', 'Has a smell ever stopped you?', 'A short story about a lift'],
+  ['Never choose one in the shop.', 'How to test a perfume', 'Choose it at midnight.', 'What are you wearing right now?', 'Don’t buy it yet'],
 ]

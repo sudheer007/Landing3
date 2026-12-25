@@ -1,5 +1,3 @@
-import { telgraf } from '@/app/fonts/fonts'
-import { cn } from '@/lib/utils'
 import { SITE_URL } from '@/lib/site'
 import type { Metadata } from 'next'
 
@@ -17,7 +15,7 @@ export default function TermsOfService() {
         <section className="relative overflow-hidden pt-32 pb-12">
 
           <div className="container relative mx-auto max-w-4xl px-4">
-            <h1 className={cn(telgraf.className, "h2 mb-8")}>Terms of Service</h1>
+            <h1 className="h2 mb-8">Terms of Service</h1>
             <p className="text-lg text-soft">
               Please read these Terms of Service carefully before accessing or using our website.
             </p>
@@ -34,7 +32,7 @@ export default function TermsOfService() {
 
               {/* Section 1 */}
               <div className="mb-12">
-                <h2 className="text-2xl font-bold mb-4">SECTION 1 - ONLINE STORE TERMS</h2>
+                <h2 className="text-2xl font-medium text-ink mb-4">SECTION 1 - ONLINE STORE TERMS</h2>
                 <div className="space-y-4 text-soft">
                   <p>
                     By agreeing to these Terms of Service, you represent that you are at least the age of majority in your state or province of residence, or that you are the age of majority in your state or province of residence and you have given us your consent to allow any of your minor dependents to use this site.
@@ -53,7 +51,7 @@ export default function TermsOfService() {
 
               {/* Section 2 */}
               <div className="mb-12">
-                <h2 className="text-2xl font-bold mb-4">SECTION 2 - GENERAL CONDITIONS</h2>
+                <h2 className="text-2xl font-medium text-ink mb-4">SECTION 2 - GENERAL CONDITIONS</h2>
                 <div className="space-y-4 text-soft">
                   <p>
                     We reserve the right to refuse service to anyone for any reason at any time.

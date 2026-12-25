@@ -1,5 +1,3 @@
-import { telgraf } from '@/app/fonts/fonts'
-import { cn } from '@/lib/utils'
 import { SITE_URL } from '@/lib/site'
 import type { Metadata } from 'next'
 
@@ -17,7 +15,7 @@ export default function PrivacyPolicy() {
         <section className="relative overflow-hidden pt-32 pb-12">
 
           <div className="container relative mx-auto max-w-4xl px-4">
-            <h1 className={cn(telgraf.className, "h2 mb-8")}>Privacy Policy</h1>
+            <h1 className="h2 mb-8">Privacy Policy</h1>
             <p className="text-lg text-soft">
               How we collect, use, and protect your information.
             </p>
@@ -30,7 +28,7 @@ export default function PrivacyPolicy() {
             <div className="prose max-w-none space-y-12">
               {/* Section 1 */}
               <div>
-                <h2 className="text-2xl font-bold mb-4">SECTION 1 - WHAT DO WE DO WITH YOUR INFORMATION?</h2>
+                <h2 className="text-2xl font-medium text-ink mb-4">SECTION 1 - WHAT DO WE DO WITH YOUR INFORMATION?</h2>
                 <div className="space-y-4 text-soft">
                   <p>
                     When you purchase something from our store, as part of the buying and selling process, we collect the personal information you give us such as your name, address and email address.
@@ -46,7 +44,7 @@ export default function PrivacyPolicy() {
 
               {/* Section 2 */}
               <div>
-                <h2 className="text-2xl font-bold mb-4">SECTION 2 - CONSENT</h2>
+                <h2 className="text-2xl font-medium text-ink mb-4">SECTION 2 - CONSENT</h2>
                 <div className="space-y-4">
                   <h3 className="text-xl font-semibold">How do you get my consent?</h3>
                   <p className="text-soft">
@@ -62,7 +60,7 @@ export default function PrivacyPolicy() {
 
               {/* Payment Section */}
               <div>
-                <h2 className="text-2xl font-bold mb-4">SECTION 4 - PAYMENT</h2>
+                <h2 className="text-2xl font-medium text-ink mb-4">SECTION 4 - PAYMENT</h2>
                 <div className="space-y-4 text-soft">
                   <p>
                     We use Razorpay for processing payments. We/Razorpay do not store your card data on their servers. The data is encrypted through the Payment Card Industry Data Security Standard (PCI-DSS) when processing payment.

@@ -22,7 +22,7 @@ const BASE_URL = SITE_URL;
 const TITLE    = "Graycommit: get paid for ads and content made with AI";
 const DESC     = "Make ads and content for businesses with the AI subscription you already pay for. Two free playbooks and a first message to send, with no income promises.";
 
-export const viewport: Viewport = { themeColor: "#f6f7fb", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
  * started after five seconds, the story becomes an ordinary page again. The
  * header sets `data-ready` when it starts.
  */
-const LIVE_FLAG = `(function(d){if(window.WebGLRenderingContext&&matchMedia('${LIVE_QUERY}').matches)d.classList.add('live');setTimeout(function(){if(!('ready' in d.dataset))d.classList.remove('live')},5000)})(document.documentElement)`;
+const LIVE_FLAG = `(function(d){if(matchMedia('${LIVE_QUERY}').matches)d.classList.add('live');setTimeout(function(){if(!('ready' in d.dataset))d.classList.remove('live')},5000)})(document.documentElement)`;
 
 const jsonLd = [
   // ── Organization ────────────────────────────────────────
@@ -141,7 +141,7 @@ const jsonLd = [
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en-IN" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`} suppressHydrationWarning>
       <head>
         <meta name="format-detection"  content="telephone=no, date=no, email=no, address=no" />
         <script dangerouslySetInnerHTML={{ __html: LIVE_FLAG }} />
@@ -151,7 +151,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+      <body className="antialiased" suppressHydrationWarning>
         <Header />
         {children}
         <Footer />

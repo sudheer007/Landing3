@@ -4,109 +4,100 @@
 
 @layer base {
   :root {
-    color-scheme: light;
-    --paper: 246 247 251;
-    --sheet: 255 255 255;
-    --wash: 217 221 255;
-    --ink: 27 34 230;
-    --fg: 13 15 36;
-    --soft: 78 83 112;
+    color-scheme: dark;
+    --paper: 0 0 0;
+    --sheet: 17 17 19;
+    --wash: 42 42 46;
+    --ink: 255 255 255;
+    --fg: 245 245 247;
+    --soft: 168 168 176;
 
-    --background: 228 38% 97%;
-    --foreground: 235 47% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 235 47% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 235 47% 10%;
-    --primary: 238 80% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 234 100% 93%;
-    --secondary-foreground: 235 47% 10%;
-    --muted: 234 100% 96%;
-    --muted-foreground: 231 18% 37%;
-    --accent: 234 100% 93%;
-    --accent-foreground: 235 47% 10%;
-    --destructive: 0 72% 42%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 232 20% 84%;
-    --input: 232 20% 72%;
-    --ring: 238 80% 50%;
+    --background: 0 0% 0%;
+    --foreground: 240 11% 96%;
+    --card: 240 6% 7%;
+    --card-foreground: 240 11% 96%;
+    --popover: 240 6% 7%;
+    --popover-foreground: 240 11% 96%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 240 5% 17%;
+    --secondary-foreground: 240 11% 96%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 67%;
+    --accent: 240 5% 17%;
+    --accent-foreground: 240 11% 96%;
+    --destructive: 0 0% 85%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 240 4% 18%;
+    --input: 240 4% 30%;
+    --ring: 0 0% 100%;
     --radius: 0.75rem;
   }
-  /* The header and footer are dark, so the logo stays as it always was. */
-  .night {
-    color-scheme: dark;
-    --paper: 11 11 20;
-    --sheet: 24 25 42;
-    --wash: 38 41 84;
-    --ink: 158 167 255;
-    --fg: 255 255 255;
-    --soft: 184 189 220;
-    @apply bg-night text-fg;
-  }
-  /* Everything written in white on the ink itself. */
-  .on-ink {
-    --ink: 255 255 255;
-    --fg: 255 255 255;
-    --soft: 216 219 255;
-    background: rgb(27 34 230);
-    color: #fff;
-  }
-  /* A sheet of paper, whatever it lies on. */
-  .sheet {
+  /* One white thing on a black page, to be looked at first. */
+  .light {
     color-scheme: light;
-    --ink: 27 34 230;
-    --fg: 13 15 36;
-    --soft: 78 83 112;
+    --ink: 0 0 0;
+    --fg: 17 17 19;
+    --soft: 88 88 96;
     background: #fff;
     color: rgb(var(--fg));
   }
+  .light .border-line { border-color: rgb(0 0 0 / 0.16); }
   * { @apply border-border; }
   body { @apply bg-paper text-fg; overflow-x: clip; }
   p, dd, li { text-wrap: pretty; }
   html { font-family: var(--font-geist-sans, system-ui, -apple-system, sans-serif); }
-  ::selection { background: rgb(27 34 230); color: #fff; }
-  :focus-visible { outline: 3px solid rgb(var(--ink)); outline-offset: 3px; }
+  ::selection { background: #fff; color: #000; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1320px] px-5; }
-  .h2 { @apply text-balance text-ink text-[clamp(36px,6vw,84px)] leading-[0.98] tracking-[-0.045em]; }
+  .h1 { @apply text-balance font-medium text-ink text-[clamp(44px,8.4vw,124px)] leading-[0.96] tracking-[-0.055em]; }
+  .h2 { @apply text-balance font-medium text-ink text-[clamp(36px,5.6vw,80px)] leading-[1] tracking-[-0.05em]; }
+  .h3 { @apply text-2xl font-medium leading-8 tracking-[-0.02em] text-ink; }
 
   .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors duration-200; }
-  .btn-ink { @apply btn bg-ink text-white hover:bg-fg; }
-  .btn-line { @apply btn text-ink hover:bg-ink hover:text-white; box-shadow: inset 0 0 0 2px rgb(var(--ink)); }
+  .btn-ink { @apply btn bg-white text-black hover:bg-[#cfcfd4]; }
+  .btn-line { @apply btn text-ink hover:bg-white hover:text-black; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.38); }
+
+  /*
+   * The box: what you type, what you record, what you send. The same one all
+   * through the site, so your part always looks like your part.
+   */
+  .box { @apply rounded-[28px] bg-sheet; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
 
   /* Body text of the /learn articles (no typography plugin on this site). */
   .learn-prose { @apply text-lg leading-8 text-soft; }
-  .learn-prose h2 { @apply mt-12 mb-4 text-2xl font-bold tracking-tight text-fg; }
+  .learn-prose h2 { @apply mt-12 mb-4 text-2xl font-medium tracking-tight text-ink; }
   .learn-prose h2:first-child { @apply mt-0; }
   .learn-prose p { @apply my-4; }
   .learn-prose ul { @apply my-4 list-disc space-y-2 pl-6 marker:text-ink; }
   .learn-prose ol { @apply my-4 list-decimal space-y-2 pl-6 marker:text-ink; }
   .learn-prose strong { @apply font-semibold text-fg; }
-  .learn-prose a { @apply text-ink underline underline-offset-4 hover:text-fg; }
+  .learn-prose a { @apply text-ink underline underline-offset-4 decoration-white/40 hover:decoration-white; }
 }
 
-/* ── Fill in the blanks (offer-builder.tsx) ── */
+/* ── Words to change (change-a-word.tsx, offer-builder.tsx) ── */
 .blank {
   position: relative;
   display: inline-block;
   max-width: 100%;
-  line-height: 1.06;
-  border-bottom: 0.07em solid currentColor;
-  border-radius: 2px;
-  transition: background-color 0.2s;
+  line-height: 1.12;
+  color: #fff;
+  text-align: inherit;
+  border-bottom: 0.055em solid rgb(255 255 255 / 0.5);
+  transition: border-color 0.2s, background-color 0.2s;
 }
-.blank:hover { background: rgb(var(--ink) / 0.14); }
-.blank:focus-within { outline: 3px solid currentColor; outline-offset: 5px; }
+.blank:hover { border-color: #fff; background: rgb(255 255 255 / 0.1); }
+.blank:focus-visible, .blank:focus-within:not(button) { outline: 2px solid #fff; outline-offset: 5px; border-radius: 2px; }
 .blank select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
-.blank option { background: #fff; color: #0d0f24; }
+.blank option { background: #111113; color: #fff; }
 .blank input { background: none; outline: none; text-align: center; appearance: textfield; -moz-appearance: textfield; }
 .blank input::-webkit-inner-spin-button,
 .blank input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-/* New words in the letter settle in, line after line. */
+/* New words settle in, line after line. */
 @keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .settle { animation: settle 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
 
@@ -116,14 +107,16 @@
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: 3px;
-  border-radius: 3px;
-  background: rgb(var(--ink));
+  height: 1px;
+  background: rgb(255 255 255 / 0.32);
   transform-origin: left;
-  transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1);
+  transition: transform 1.1s cubic-bezier(0.3, 0.6, 0.2, 1);
   transition-delay: calc(var(--i, 0) * 110ms);
 }
 .live .reveal:not([data-seen]) .rule::before { transform: scaleX(0); }
+
+/* ── Pictures: every one of them fades to black, so they have no edges on this page ── */
+.picture { display: block; width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

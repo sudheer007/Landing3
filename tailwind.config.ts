@@ -10,17 +10,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        // White paper and one blue ink. The values are in globals.css, where
-        // `.night` swaps them for the dark header and footer.
+        // Black, white and the greys between. The only colour on the site is the logo's.
         paper: "rgb(var(--paper) / <alpha-value>)",  // page ground
-        sheet: "rgb(var(--sheet) / <alpha-value>)",  // a sheet lying on it
-        wash: "rgb(var(--wash) / <alpha-value>)",    // thinned ink, for areas
-        ink: "rgb(var(--ink) / <alpha-value>)",      // titles, links, anything to press
+        sheet: "rgb(var(--sheet) / <alpha-value>)",  // the box you write in
+        wash: "rgb(var(--wash) / <alpha-value>)",    // a mark on it
+        ink: "rgb(var(--ink) / <alpha-value>)",      // titles and links
         fg: "rgb(var(--fg) / <alpha-value>)",        // text
         soft: "rgb(var(--soft) / <alpha-value>)",    // quieter text
-        line: "rgb(var(--fg) / 0.16)",
-        panel: "rgb(var(--fg) / 0.05)",
-        night: "#0b0b14",
+        line: "rgb(255 255 255 / 0.16)",
+        panel: "rgb(255 255 255 / 0.07)",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },

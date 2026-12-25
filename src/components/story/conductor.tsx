@@ -6,7 +6,7 @@ import { LIVE_QUERY } from './beats'
 /**
  * Pins the story and lets the scroll run it, when motion is welcome and the
  * screen has room. The script in layout.tsx sets `live` before the first
- * paint, so nothing jumps; this takes it away again if the pen can't be drawn.
+ * paint, so nothing jumps; this takes it away again if the film can’t run.
  */
 export function Conductor() {
   useEffect(() => {

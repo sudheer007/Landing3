@@ -9,7 +9,7 @@ const LINKS = {
   Explore: [
     { label: 'Make ads with AI',     href: '/playbooks/brand-campaigns' },
     { label: 'Make content with AI', href: '/playbooks/recordings-to-content' },
-    { label: 'Write an offer',       href: '/#offer'        },
+    { label: 'Write a message',      href: '/#offer'        },
     { label: 'Graycommit Go',        href: GO_PATH          },
     { label: 'Go pricing',           href: '/pricing'       },
     { label: 'Go FAQ',               href: '/pricing#faq'   },
@@ -30,7 +30,7 @@ const LINKS = {
 
 export function Footer() {
   return (
-    <footer className="night">
+    <footer>
       <div className="wrap py-16">
 
         {/* Top row */}
@@ -42,7 +42,7 @@ export function Footer() {
               <span className={cn(telgraf.className, 'text-[16px] tracking-tight text-fg')}>Graycommit</span>
             </Link>
             <p className="text-sm leading-6 text-soft">
-              Get paid for ads and content, made with the AI you already have. Makers of Graycommit Go.
+              Get paid to make ads and content with the AI you already have. Makers of Graycommit Go.
             </p>
           </div>
 

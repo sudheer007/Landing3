@@ -48,7 +48,7 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 export function WindowFrame({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="night overflow-hidden rounded-[20px]">
+    <div className="box overflow-hidden">
       <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
         <span className="text-[15px] font-semibold text-fg">{title}</span>
         <span className="text-[13px] text-soft">Illustration</span>
@@ -221,7 +221,7 @@ export function GoShowcase() {
             onClick={() => setActive(i)}
             className={cn(
               'min-h-11 rounded-full px-5 text-left text-[15px] font-medium transition-colors lg:rounded-[22px] lg:px-6 lg:py-4 lg:text-lg lg:font-semibold',
-              active === i ? 'bg-ink text-white' : 'bg-sheet text-fg hover:bg-paper'
+              active === i ? 'bg-white text-black' : 'bg-sheet text-fg hover:bg-wash'
             )}
           >
             {name}

@@ -38,3 +38,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# film: the renders and their Python (see film/README.md)
+/film/out/
+/film/.venv/
+__pycache__/

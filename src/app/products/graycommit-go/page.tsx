@@ -6,9 +6,7 @@ import { GoShowcase } from '@/components/go-showcase'
 import { order } from '@/components/order'
 import { Reveal } from '@/components/reveal'
 import { SebiDisclaimer } from '@/components/sebi-disclaimer'
-import { telgraf } from '@/app/fonts/fonts'
 import { APP_SIGNUP_URL, GO_PATH, GO_TAGLINE, PLAY_STORE_URL, PRICES, SITE_URL } from '@/lib/site'
-import { cn } from '@/lib/utils'
 
 /*
  * Compliance: Graycommit is not registered with SEBI. This page describes
@@ -83,8 +81,6 @@ const FACTS = [
   ['Cancel any time', 'Cancel in the app. Pro stays on until the end of the period you paid for.'],
 ]
 
-const h2 = cn(telgraf.className, 'h2')
-
 function StartFree() {
   return (
     <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
@@ -102,8 +98,8 @@ export default function GraycommitGoPage() {
       <section>
         <div className="wrap grid items-center gap-14 pb-24 pt-32 lg:min-h-[100svh] lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-20 lg:pt-28">
           <div>
-            <p className="text-2xl font-semibold">Graycommit Go</p>
-            <h1 className={cn(telgraf.className, 'mt-4 text-[clamp(38px,5.4vw,80px)] leading-[0.95] tracking-[-0.05em] text-ink')}>
+            <p className="text-2xl font-medium text-soft">Graycommit Go</p>
+            <h1 className="mt-4 text-[clamp(40px,5.8vw,86px)] font-medium leading-[0.97] tracking-[-0.055em] text-ink">
               <span className="sm:whitespace-nowrap">Institutional-grade</span> intelligence for markets
             </h1>
             <p className="mt-6 max-w-lg text-xl font-medium leading-8">{GO_TAGLINE}</p>
@@ -120,7 +116,7 @@ export default function GraycommitGoPage() {
 
       <section className="pb-24 lg:pb-36 lg:pt-12">
         <div className="wrap">
-          <h2 className={cn(h2, 'max-w-[13em]')}>The price is one field. This is the rest of the record.</h2>
+          <h2 className="h2 max-w-[13em]">The price is one field. This is the rest of the record.</h2>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-soft sm:text-xl sm:leading-9">
             Metadata is everything known about a company around its share price: who owns it, what it filed, when it reports and how it compares with its sector. Go keeps it in one place so you can sort it, filter it and see what changed.
           </p>
@@ -135,9 +131,9 @@ export default function GraycommitGoPage() {
         </div>
       </section>
 
-      <section id="screens" className="scroll-mt-16 bg-wash py-24 lg:py-32">
+      <section id="screens" className="scroll-mt-16 py-24 lg:py-32">
         <div className="wrap">
-          <h2 className={h2}>One screen for each question you ask</h2>
+          <h2 className="h2">One screen for each question you ask</h2>
           <div className="mt-12"><GoShowcase /></div>
         </div>
       </section>
@@ -145,7 +141,7 @@ export default function GraycommitGoPage() {
       <section className="py-24 lg:py-36">
         <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <div>
-            <h2 className={h2}>Data, not tips</h2>
+            <h2 className="h2">Data, not tips</h2>
             <p className="mt-6 max-w-lg text-lg leading-8 text-soft sm:text-xl sm:leading-9">
               Go is for investors who make their own decisions. We give you the numbers and the tools. We don’t tell you what to trade.
             </p>

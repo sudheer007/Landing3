@@ -34,7 +34,7 @@ export type Playbook = {
   yours: string[]
   steps: string[]
   prompt: string
-  /** Where the job can go after the first sale. */
+  /** Where the job can go after the first client. */
   growth: { again: string; monthly: string; kit: string }
   offer: {
     /** The first message. {hook}, {input} and {price} are filled in by src/lib/offers.ts. */
@@ -72,7 +72,7 @@ export const PLAYBOOKS: Playbook[] = [
       'Collect what its customers say in their own words: reviews, comments and questions.',
       'Have the AI turn the five strongest reasons to buy into five ideas, then write four versions of each.',
       'Make the pictures with your AI’s image tool, starting from the brand’s own photos. The product must look exactly like the real one.',
-      'Cut every claim the brand can’t prove, send three ads free, and sell the full batch.',
+      'Cut every claim the brand can’t prove, send three ads free, and charge for the full batch.',
     ],
     prompt: `You are helping me make ads for [brand], which sells [product] to [customer].
 Below are customer reviews, followed by facts the brand has confirmed.
@@ -87,7 +87,7 @@ Use only the confirmed facts for claims. Mark anything that still needs proof as
 [paste brand facts]`,
     growth: {
       again: 'Stay in one trade. What you learned about its customers gives the next brand a head start.',
-      monthly: 'People tire of ads, so sell a new batch each month, built on what the last one taught you.',
+      monthly: 'People tire of ads, so make a new batch each month, built on what the last one taught you.',
       kit: 'Package your prompts, ideas and briefs for owners who want to make their own.',
     },
     offer: {
@@ -101,6 +101,7 @@ Send me {input} and I'll make three for free, so you can judge them. The full tw
         { label: 'an online shop', hook: 'The best lines for your next ad are probably sitting in your reviews.', input: 'a link to the product you most want to sell' },
         { label: 'an app', hook: 'People have already explained why they like your app, in the app store reviews.', input: 'a note on the feature people stay for' },
         { label: 'a gym or studio', hook: 'Members often say in reviews why they stay. That belongs in your ads.', input: 'a link to the class or offer you want to fill' },
+        { label: 'a café', hook: 'Your regulars have probably written your next ad already, in your reviews.', input: 'a photo of the thing people come back for' },
         { label: 'a course seller', hook: 'Students can often say in one line why a course was worth it. That line belongs in your ad.', input: 'your course page and a few student comments' },
       ],
     },
@@ -131,7 +132,7 @@ Send me {input} and I'll make three for free, so you can judge them. The full tw
       'Have the AI find the four best things they said, with the exact words and the timestamp of each.',
       'Turn each one into a week: a video clip cut from the recording, a carousel, a post, a story and an email. Keep their phrases.',
       'Cut anything they didn’t say, and send the first week to approve.',
-      'Sell the month. Then sell the next one.',
+      'Charge for the month. Then offer the next one.',
     ],
     prompt: `Below is a transcript of [name] talking about [topic].
 
@@ -144,7 +145,7 @@ Use their own phrases. Don't add facts, numbers or stories that aren't in the tr
 [paste transcript]`,
     growth: {
       again: 'Your questions, format and checklists carry over to the next person. Only the voice is new.',
-      monthly: 'Sell a standing slot: one conversation in, one month of posts out.',
+      monthly: 'Offer a standing slot: one conversation in, one month of posts out.',
       kit: 'Package your prompts, questions and templates for other editors to buy.',
     },
     offer: {
