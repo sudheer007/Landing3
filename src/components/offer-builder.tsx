@@ -26,9 +26,11 @@ function Rolling({ amount, currency }: { amount: number; currency: Currency }) {
     const start = from.current
     if (start === amount) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const begun = performance.now()
     let raf = 0
+    // Timed from the first frame, so the clock can't start behind and overshoot.
+    let begun: number | null = null
     const step = (now: number) => {
+      begun ??= now
       const t = still ? 1 : Math.min(1, (now - begun) / 450)
       from.current = start + (amount - start) * (1 - Math.pow(1 - t, 3))
       setShown(from.current)
@@ -94,7 +96,7 @@ export function OfferBuilder({ job: fixed }: { job?: string }) {
   const raw = typed[currency]
   const figures: Figures = { plan: Number(raw.plan), price: Number(raw.price), jobs: Number(raw.jobs), hours: Number(raw.hours) }
   const s = sums(figures)
-  const price = figures.price > 0 ? money(figures.price, currency) : '[your price]'
+  const price = s.price > 0 ? money(s.price, currency) : '[your price]'
   const message = firstMessage(job, buyer, price)
 
   const copy = async () => {
@@ -186,15 +188,22 @@ export function OfferBuilder({ job: fixed }: { job?: string }) {
         </div>
 
         <div className="border-t border-line bg-deep px-5 py-6 sm:px-8">
-          <dl className="grid grid-cols-[1fr_auto] items-baseline gap-y-1.5">
-            <dt className="text-soft">AI plan</dt>
-            <dd className="text-right font-mono text-sky">{money(-s.plan, currency)}</dd>
-            <dt className="text-soft">{figures.jobs === 1 ? '1 paid job' : `${figures.jobs || 0} paid jobs`}</dt>
-            <dd className="text-right font-mono text-peach">+{money(s.income, currency)}</dd>
-            <dt className="pt-2 text-lg font-semibold">Left over</dt>
-            <dd className={cn(telgraf.className, 'pt-2 text-right text-[clamp(34px,5vw,54px)] leading-none tracking-[-0.03em] text-peach')}>
-              <Rolling amount={s.left} currency={currency} />
-            </dd>
+          {/* An amount that doesn't fit beside its label moves to its own line, so digits stay together. */}
+          <dl className="space-y-1.5 [&>div]:flex [&>div]:flex-wrap [&>div]:items-baseline [&>div]:gap-x-4 [&_dd]:ml-auto [&_dd]:min-w-0 [&_dd]:text-right [&_dd]:[overflow-wrap:anywhere]">
+            <div>
+              <dt className="text-soft">AI plan</dt>
+              <dd className="font-mono text-sky">{money(-s.plan, currency)}</dd>
+            </div>
+            <div>
+              <dt className="text-soft">{s.jobs === 1 ? '1 paid job' : `${s.jobs} paid jobs`}</dt>
+              <dd className="font-mono text-peach">+{money(s.income, currency)}</dd>
+            </div>
+            <div className="pt-1.5">
+              <dt className="text-lg font-semibold">Left over</dt>
+              <dd className={cn(telgraf.className, 'text-[clamp(34px,5vw,54px)] leading-none tracking-[-0.03em] text-peach')}>
+                <Rolling amount={s.left} currency={currency} />
+              </dd>
+            </div>
           </dl>
           <p aria-live="polite" className="mt-4 leading-7">
             {s.toCover === null

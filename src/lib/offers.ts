@@ -32,7 +32,10 @@ export function sums(raw: Figures) {
   const left = income - plan
   const worked = jobs * hours
   return {
+    // The figures as counted, so the words beside the sums always match them.
     plan,
+    price,
+    jobs,
     income,
     left,
     /** Jobs needed to pay for the plan, or null without a price. */

@@ -23,6 +23,11 @@ describe('sums', () => {
     const s = sums({ plan: NaN, price: -5, jobs: Infinity, hours: 1 })
     assert.deepEqual([s.plan, s.income, s.left], [0, 0, 0])
   })
+
+  it('reports the figures it counted, not the ones typed', () => {
+    const s = sums({ plan: 20, price: 5e12, jobs: -3, hours: 1 })
+    assert.deepEqual([s.price, s.jobs, s.left], [1e9, 0, -20])
+  })
 })
 
 describe('money', () => {
