@@ -10,13 +10,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Graycommit palette: logo blue, ink and cool greys.
-        ink: "#10151c",
-        soft: "#4a5461",
-        line: "#d3d8de",
-        wash: "#eef1f4",
-        brand: "#0a5be0",
-        night: "#0e1420",
+        // Graycommit palette. Colour carries meaning: blue is the AI working,
+        // warm is money and the things you press to get there.
+        void: "#05071a",   // page ground
+        deep: "#0b1136",   // raised ground
+        ultra: "#1a2be0",  // full-strength field
+        logo: "#0f81fb",   // the logo's blue
+        sky: "#8accff",    // links and labels on dark
+        fg: "#f3f6ff",     // text on dark
+        soft: "#adb9dc",   // quieter text on dark
+        line: "rgba(160, 188, 255, 0.2)",
+        panel: "rgba(140, 170, 255, 0.07)",
+        coral: "#ff7a59",
+        peach: "#ffb87a",
+        dawn: "#ffe3c7",
+        ink: "#0a0e2c",    // text on warm grounds
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
@@ -42,12 +50,6 @@ export default {
       animation: {
         "accordion-down":  "accordion-down 0.2s ease-out",
         "accordion-up":    "accordion-up 0.2s ease-out",
-        "marquee":         "marquee 32s linear infinite",
-        "float-slow":      "float-slow 7s ease-in-out infinite",
-        "gradient-shift":  "gradient-shift 8s ease infinite",
-        "fade-up":         "fade-up 0.6s ease-out forwards",
-        "scale-in":        "scale-in 0.5s ease-out forwards",
-        "pulse-dot":       "pulse-dot 2s ease-in-out infinite",
       },
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },

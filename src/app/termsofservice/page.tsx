@@ -1,3 +1,14 @@
+import { telgraf } from '@/app/fonts/fonts'
+import { cn } from '@/lib/utils'
+import { SITE_URL } from '@/lib/site'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  description: 'The terms for using Graycommit and Graycommit Go.',
+  alternates: { canonical: `${SITE_URL}/termsofservice` },
+}
+
 export default function TermsOfService() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -6,7 +17,7 @@ export default function TermsOfService() {
         <section className="relative overflow-hidden pt-32 pb-12">
 
           <div className="container relative mx-auto max-w-4xl px-4">
-            <h1 className="mb-8 text-4xl font-bold tracking-tighter sm:text-5xl">Terms of Service</h1>
+            <h1 className={cn(telgraf.className, "h2 mb-8")}>Terms of Service</h1>
             <p className="text-lg text-soft">
               Please read these Terms of Service carefully before accessing or using our website.
             </p>
@@ -56,11 +67,11 @@ export default function TermsOfService() {
               {/* Add more sections following the same pattern */}
 
               {/* Contact Section */}
-              <div className="mt-16 p-6 rounded-lg border border-line bg-wash">
+              <div className="mt-16 p-6 rounded-lg border border-line bg-panel">
                 <h2 className="text-xl font-bold mb-4">CONTACT INFORMATION</h2>
                 <p className="text-soft">
                   Questions about the Terms of Service should be sent to us at{" "}
-                  <a href="mailto:info@graycommit.com" className="text-brand underline hover:text-ink">
+                  <a href="mailto:info@graycommit.com" className="text-sky underline hover:text-fg">
                     info@graycommit.com
                   </a>
                 </p>

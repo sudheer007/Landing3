@@ -1,3 +1,14 @@
+import { telgraf } from '@/app/fonts/fonts'
+import { cn } from '@/lib/utils'
+import { SITE_URL } from '@/lib/site'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'How we collect, use and protect your information.',
+  alternates: { canonical: `${SITE_URL}/privacy` },
+}
+
 export default function PrivacyPolicy() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -6,7 +17,7 @@ export default function PrivacyPolicy() {
         <section className="relative overflow-hidden pt-32 pb-12">
 
           <div className="container relative mx-auto max-w-4xl px-4">
-            <h1 className="mb-8 text-4xl font-bold tracking-tighter sm:text-5xl">Privacy Policy</h1>
+            <h1 className={cn(telgraf.className, "h2 mb-8")}>Privacy Policy</h1>
             <p className="text-lg text-soft">
               How we collect, use, and protect your information.
             </p>
@@ -61,7 +72,7 @@ export default function PrivacyPolicy() {
                   </p>
                   <p>
                     For more insight, you may also want to read terms and conditions of razorpay on{" "}
-                    <a href="https://razorpay.com" className="text-brand underline hover:text-ink" target="_blank" rel="noopener noreferrer">
+                    <a href="https://razorpay.com" className="text-sky underline hover:text-fg" target="_blank" rel="noopener noreferrer">
                       https://razorpay.com
                     </a>
                   </p>
@@ -69,12 +80,12 @@ export default function PrivacyPolicy() {
               </div>
 
               {/* Contact Section */}
-              <div className="mt-16 p-6 rounded-lg border border-line bg-wash">
+              <div className="mt-16 p-6 rounded-lg border border-line bg-panel">
                 <h2 className="text-xl font-bold mb-4">QUESTIONS AND CONTACT INFORMATION</h2>
                 <div className="space-y-4 text-soft">
                   <p>
                     If you would like to: access, correct, amend or delete any personal information we have about you, register a complaint, or simply want more information contact our Privacy Compliance Officer at{" "}
-                    <a href="mailto:info@graycommit.com" className="text-brand underline hover:text-ink">
+                    <a href="mailto:info@graycommit.com" className="text-sky underline hover:text-fg">
                       info@graycommit.com
                     </a>
                   </p>

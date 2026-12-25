@@ -1,10 +1,10 @@
 # Graycommit
 
-> Graycommit publishes free playbooks for doing paid, high-leverage work with an AI subscription people already have. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
+> Graycommit helps people earn from an AI subscription they already pay for: six paid jobs with free playbooks, and a free tool that writes the first message to a buyer. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
 
 ## Playbooks
 
-Each one says who pays, what to deliver, the steps, a starter prompt and what a person must check.
+Each one says who pays, what to deliver, the steps, a starter prompt, what a person must check and how the job can grow.
 
 - Turn messy spreadsheets into a monthly report: https://graycommit.com/playbooks/monthly-numbers-report
 - Write down how a business actually works: https://graycommit.com/playbooks/process-documents
@@ -12,6 +12,14 @@ Each one says who pays, what to deliver, the steps, a starter prompt and what a 
 - Read all the reviews and report what customers want: https://graycommit.com/playbooks/customer-review-research
 - Turn one recording into a month of posts: https://graycommit.com/playbooks/recordings-to-content
 - Draft the proposal before the deadline: https://graycommit.com/playbooks/tender-and-proposal-drafts
+
+## Offer builder
+
+https://graycommit.com/#offer: pick a job, a buyer and a price, and copy a first message to send. It also shows how many jobs pay for the AI plan. That is arithmetic on the visitor's own figures, not a forecast.
+
+## The four levels
+
+Each level hands more of the hours to the AI: sell one result, sell it again to the next client, sell it every month, then sell the tool.
 
 ## Graycommit Go
 

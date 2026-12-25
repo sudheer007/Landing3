@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/header";
@@ -18,8 +18,10 @@ const geistMono = localFont({
 });
 
 const BASE_URL = SITE_URL;
-const TITLE    = "Graycommit: put your AI subscription to paid work";
-const DESC     = "Playbooks for turning the AI subscription you already have into work people pay for: who buys it, the steps, a prompt to copy and what to check yourself.";
+const TITLE    = "Graycommit: make superintelligence earn you dollars";
+const DESC     = "Turn the AI subscription you already pay for into paid work: six jobs people need done, the prompts and steps, and a first message to send. Free, with no income promises.";
+
+export const viewport: Viewport = { themeColor: "#05071a", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -93,6 +95,13 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Lets globals.css hide things until they scroll into view, but only while the
+ * page's JavaScript is alive: if it hasn't started after five seconds,
+ * everything is shown. The header sets `data-ready` when it starts.
+ */
+const MOTION_FLAG = `(function(d){d.classList.add('js');setTimeout(function(){if(!('ready' in d.dataset))d.classList.remove('js')},5000)})(document.documentElement)`;
+
 const jsonLd = [
   // ── Organization ────────────────────────────────────────
   {
@@ -132,6 +141,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-IN" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="format-detection"  content="telephone=no, date=no, email=no, address=no" />
+        <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} />
         {/* Structured data — all schemas in one array for efficiency */}
         <script
           type="application/ld+json"

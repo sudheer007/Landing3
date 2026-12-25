@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "npx --yes tsx --test src/lib/__tests__/utm.test.ts"
+    "test": "npx --yes tsx --test src/lib/__tests__/*.test.ts"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

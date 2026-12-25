@@ -1,36 +1,21 @@
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { ArrowLeft, Home } from 'lucide-react'
+import { LightField } from '@/components/light-field'
+import { telgraf } from '@/app/fonts/fonts'
+import { cn } from '@/lib/utils'
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-ink">
-      <main className="flex-grow flex items-center justify-center">
-        <div className="text-center max-w-2xl mx-auto px-8">
-          <div className="mb-8">
-            <h1 className="text-6xl font-bold mb-4">404</h1>
-            <h2 className="text-3xl font-bold mb-4">Page Not Found</h2>
-            <p className="text-xl text-soft mb-8">
-              Sorry, we couldn't find the page you're looking for.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/">
-              <Button className="bg-brand text-white hover:bg-ink">
-                <Home className="mr-2 h-4 w-4" />
-                Go Home
-              </Button>
-            </Link>
-            <Link href="/pricing">
-              <Button variant="outline" className="border-line text-soft hover:text-ink">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                See pricing
-              </Button>
-            </Link>
-          </div>
+    <main className="relative grid min-h-[90svh] items-center overflow-hidden">
+      <LightField shape="orb" />
+      <div className="wrap relative pb-24 pt-32">
+        <p className="text-xl font-semibold text-sky">404</p>
+        <h1 className={cn(telgraf.className, 'h2 mt-4 max-w-[36rem]')}>This page doesn’t exist</h1>
+        <p className="mt-6 max-w-lg text-lg leading-8 text-soft">The address may be wrong, or the page may have moved.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/" className="btn btn-warm">Go to the homepage</Link>
+          <Link href="/#playbooks" className="btn btn-quiet">See the six jobs</Link>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   )
-} 
+}

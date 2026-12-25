@@ -1,3 +1,14 @@
+import { telgraf } from '@/app/fonts/fonts'
+import { cn } from '@/lib/utils'
+import { SITE_URL } from '@/lib/site'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Refund Policy',
+  description: 'When Graycommit Go payments are refundable, and how to cancel.',
+  alternates: { canonical: `${SITE_URL}/refunds` },
+}
+
 export default function RefundPolicy() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -6,7 +17,7 @@ export default function RefundPolicy() {
         <section className="relative overflow-hidden pt-32 pb-12">
 
           <div className="container relative mx-auto max-w-4xl px-4">
-            <h1 className="mb-8 text-4xl font-bold tracking-tighter sm:text-5xl">Refund Policy</h1>
+            <h1 className={cn(telgraf.className, "h2 mb-8")}>Refund Policy</h1>
             <p className="text-lg text-soft">
               Our policies regarding refunds and cancellations.
             </p>
@@ -52,11 +63,11 @@ export default function RefundPolicy() {
               </div>
 
               {/* Contact Section */}
-              <div className="mt-16 p-6 rounded-lg border border-line bg-wash">
+              <div className="mt-16 p-6 rounded-lg border border-line bg-panel">
                 <h2 className="text-xl font-bold mb-4">Contact Us</h2>
                 <p className="text-soft">
                   For any questions about our refund policy, please contact us at{" "}
-                  <a href="mailto:info@graycommit.com" className="text-brand underline hover:text-ink">
+                  <a href="mailto:info@graycommit.com" className="text-sky underline hover:text-fg">
                     info@graycommit.com
                   </a>
                 </p>

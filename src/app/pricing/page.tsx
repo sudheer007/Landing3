@@ -1,21 +1,13 @@
-'use client'
-
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { ArrowUpRight, Check } from "lucide-react"
+import { LightField } from "@/components/light-field"
+import { order } from "@/components/order"
+import { Reveal } from "@/components/reveal"
 import { SebiDisclaimer } from "@/components/sebi-disclaimer"
-import { APP_SIGNUP_URL, PRICES, appProUrl } from "@/lib/site"
+import { telgraf } from "@/app/fonts/fonts"
+import { APP_SIGNUP_URL, GO_PATH, PRICES, appProUrl } from "@/lib/site"
 import { FAQS } from "@/lib/faq"
-import {
-  ArrowRight,
-  CalendarClock,
-  Check,
-  Eye,
-  Filter,
-  MessageSquare,
-  Upload,
-  Users,
-  Zap,
-} from 'lucide-react'
+import { cn } from "@/lib/utils"
 
 /*
  * Compliance: research tools only. No signals, targets, return promises or
@@ -54,7 +46,7 @@ const tiers = [
     price: "₹0",
     period: "forever",
     description: "Try the screener and the stock pages before you pay.",
-    icon: Filter,
+    look: "border border-line bg-panel text-fg",
     cta: "Start free",
     href: APP_SIGNUP_URL,
     features: FREE_FEATURES,
@@ -64,7 +56,7 @@ const tiers = [
     price: PRICES.monthly,
     period: "/ month",
     description: "Everything in Free, plus Portfolio Watch and the other Pro tools.",
-    icon: Zap,
+    look: "bg-ultra text-fg",
     cta: "Get Pro",
     href: appProUrl("premium_monthly"),
     features: PRO_FEATURES,
@@ -74,7 +66,7 @@ const tiers = [
     price: PRICES.yearly,
     period: "/ year",
     description: "The same Pro, billed once a year. That's about ₹208 a month.",
-    icon: CalendarClock,
+    look: "bg-gradient-to-br from-peach to-coral text-ink",
     cta: "Get Pro yearly",
     href: appProUrl("premium_yearly"),
     features: PRO_FEATURES,
@@ -82,122 +74,107 @@ const tiers = [
 ]
 
 const highlights = [
-  { icon: Eye,    title: "What changed today",   text: "With Pro, Portfolio Watch lists what changed on your stocks once a day after the market closes, each with its source and date." },
-  { icon: Filter, title: "Screens you control",  text: "Every filter visible. With Pro, set your own value on any of them." },
-  { icon: Users,  title: "Who owns it",          text: "With Pro: institutional and insider holdings, and the largest institutional holder." },
-  { icon: Upload, title: "Portfolio from a PDF", text: "With Pro, import holdings from a statement or a screenshot." },
+  { title: "What changed today",   text: "With Pro, Portfolio Watch lists what changed on your stocks once a day after the market closes, each with its source and date." },
+  { title: "Screens you control",  text: "Every filter visible. With Pro, set your own value on any of them." },
+  { title: "Who owns it",          text: "With Pro: institutional and insider holdings, and the largest institutional holder." },
+  { title: "Portfolio from a PDF", text: "With Pro, import holdings from a statement or a screenshot." },
 ]
+
+const h2 = cn(telgraf.className, "h2")
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen bg-white text-ink">
-      <section className="relative overflow-hidden border-b border-line pt-32 pb-20">
-        <div className="container relative mx-auto max-w-4xl px-4 text-center lg:px-8">
-          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-wash px-4 py-2 text-sm text-ink">
-            <Filter className="h-4 w-4" />
-            Graycommit Go pricing
-          </div>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Free to research. Pro to watch.</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-soft">
+    <main>
+      <section className="relative overflow-hidden pb-24 pt-32 lg:pb-36 lg:pt-44">
+        <LightField shape="surface" layout="behind" className="h-[90svh]" />
+        <div className="wrap relative">
+          <p className="text-xl font-semibold text-sky">Graycommit Go pricing</p>
+          <h1 className={cn(telgraf.className, "mt-4 text-[clamp(32px,5.6vw,82px)] leading-none tracking-[-0.035em] text-balance")}>Free to research. Pro to watch.</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-soft sm:text-xl sm:leading-9">
             Start free. Pro is {PRICES.monthly} a month or {PRICES.yearly} a year, paid through Razorpay. Cancel any time in the app.
           </p>
-        </div>
-      </section>
 
-      <section className="border-b border-line py-16">
-        <div className="container mx-auto max-w-6xl px-4 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-3">
-            {tiers.map((tier) => (
-              <div
-                key={tier.name}
-                className="relative flex flex-col rounded-2xl border border-line bg-white p-7 transition duration-300 hover:border-brand"
-              >
-                <tier.icon className={`mb-5 h-7 w-7 $text-brand`} />
-                <h2 className="text-xl font-semibold text-ink">{tier.name}</h2>
-                <p className="mt-1 text-sm text-soft">{tier.description}</p>
+          <Reveal each className="mt-14 grid gap-4 lg:grid-cols-3">
+            {tiers.map((tier, i) => (
+              <div key={tier.name} style={order(i * 1.6)} className={cn("flex flex-col rounded-[28px] p-6 sm:p-9", tier.look, i === 0 && "!bg-void/85")}>
+                <h2 className="text-xl font-semibold">{tier.name}</h2>
+                <p className="mt-5 flex items-baseline gap-2">
+                  <span className={cn(telgraf.className, "text-[52px] leading-none tracking-[-0.03em]")}>{tier.price}</span>
+                  <span className="text-lg">{tier.period}</span>
+                </p>
+                <p className="mt-5 leading-7">{tier.description}</p>
 
-                <div className="mt-6 flex items-baseline gap-1.5">
-                  <span className="text-4xl font-bold text-ink">{tier.price}</span>
-                  <span className="text-sm text-soft">{tier.period}</span>
-                </div>
-
-                <ul className="mt-7 flex-1 space-y-3">
-                  {tier.features.map((feature, i) => {
+                <ul className={cn("mt-7 flex-1 space-y-3 border-t pt-7", i === 2 ? "border-ink/30" : "border-white/25")}>
+                  {tier.features.map((feature, n) => {
                     // Lead each Pro card with Portfolio Watch, the reason to pay.
-                    const lead = tier.features === PRO_FEATURES && i === 0
+                    const lead = tier.features === PRO_FEATURES && n === 0
                     return (
-                      <li key={feature} className={`flex items-start gap-2.5 text-sm ${lead ? "font-medium text-ink" : "text-soft"}`}>
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                      <li key={feature} className={cn("flex items-start gap-3 leading-6", lead && "font-semibold")}>
+                        <Check aria-hidden className="mt-0.5 h-5 w-5 shrink-0" />
                         <span>{feature}</span>
                       </li>
                     )
                   })}
                 </ul>
 
-                <Button asChild size="lg" className="mt-8 w-full justify-center">
-                  <Link href={tier.href} target="_blank" rel="noopener noreferrer">
-                    {tier.cta}
-                  </Link>
-                </Button>
+                <Link
+                  href={tier.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn("btn mt-9 w-full", i === 2 ? "bg-ink text-fg hover:bg-deep" : "btn-warm")}
+                >
+                  {tier.cta}
+                  <ArrowUpRight aria-hidden className="h-4 w-4" />
+                </Link>
               </div>
             ))}
-          </div>
-          <SebiDisclaimer className="mx-auto mt-8 max-w-3xl text-center text-soft" />
+          </Reveal>
+          <SebiDisclaimer className="mt-8 max-w-3xl text-soft" />
         </div>
       </section>
 
-      <section className="border-b border-line py-20">
-        <div className="container mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          {highlights.map((f) => (
-            <div key={f.title} className="rounded-lg border border-line bg-white p-6 transition hover:border-brand">
-              <f.icon className="mb-4 h-6 w-6 text-brand" />
-              <div className="mb-1.5 font-semibold text-ink">{f.title}</div>
-              <p className="text-sm leading-6 text-soft">{f.text}</p>
+      <section className="pb-24 lg:pb-36">
+        <Reveal as="dl" each className="wrap grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map((f, i) => (
+            <div key={f.title} style={order(i * 1.4)} className="record-row pt-6">
+              <dt className="text-xl font-semibold">{f.title}</dt>
+              <dd className="mt-3 leading-7 text-soft">{f.text}</dd>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
-      <section id="faq" className="scroll-mt-20 bg-wash py-20">
-        <div className="container mx-auto max-w-3xl px-4 lg:px-8">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Questions</h2>
-          </div>
-          <div className="space-y-4">
+      <section id="faq" className="scroll-mt-16 bg-deep py-24 lg:py-36">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <h2 className={cn(h2, "lg:sticky lg:top-28 lg:self-start")}>Questions</h2>
+          <dl>
             {FAQS.map((item) => (
-              <div key={item.q} className="rounded-lg border border-line bg-white p-5">
-                <h3 className="flex items-start gap-2.5 font-medium text-ink">
-                  <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                  {item.q}
-                </h3>
-                <p className="mt-2 pl-6 text-sm leading-6 text-soft">
+              <Reveal key={item.q} className="border-t border-line py-7">
+                <dt className="text-xl font-semibold">{item.q}</dt>
+                <dd className="mt-2 max-w-2xl text-lg leading-8 text-soft">
                   {item.a}
                   {item.q === 'Can I get a refund?' && (
-                    <> <Link href="/refunds" className="text-soft underline underline-offset-4 hover:text-ink">Read the Refund Policy</Link>.</>
+                    <> <Link href="/refunds" className="text-sky underline underline-offset-4 hover:text-fg">Read the Refund Policy</Link>.</>
                   )}
-                </p>
-              </div>
+                </dd>
+              </Reveal>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-line py-20 text-center">
-        <div className="container relative mx-auto max-w-2xl px-4">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Start free. Upgrade when it&apos;s worth it.</h2>
-          <div className="mt-7 flex flex-col items-center gap-3">
-            <Button asChild size="lg">
-              <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
-                Start free
-              </Link>
-            </Button>
-            <Link href="/products/graycommit-go" className="text-sm text-soft underline-offset-4 hover:text-ink hover:underline">
-              <ArrowRight className="mr-1 inline h-3.5 w-3.5 rotate-180" />
-              Back to Graycommit Go
+      <section className="py-24 lg:py-36">
+        <Reveal className="wrap">
+          <h2 className={h2}>Start free. Upgrade when it’s worth it.</h2>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-warm">
+              Start free
+              <ArrowUpRight aria-hidden className="h-4 w-4" />
             </Link>
+            <Link href={GO_PATH} className="btn btn-quiet">See what Go does</Link>
           </div>
-          <SebiDisclaimer className="mx-auto mt-8 max-w-xl text-soft" />
-        </div>
+          <SebiDisclaimer className="mt-6 max-w-xl text-soft" />
+        </Reveal>
       </section>
     </main>
   )

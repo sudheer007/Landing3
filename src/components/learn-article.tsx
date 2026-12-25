@@ -1,7 +1,9 @@
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { SebiDisclaimer } from '@/components/sebi-disclaimer'
+import { telgraf } from '@/app/fonts/fonts'
 import { learnArticle, learnSignupUrl } from '@/lib/learn'
+import { cn } from '@/lib/utils'
 
 /** Shared layout for a /learn/<slug> page: title, intro, body, sign-up CTA and the SEBI notice. */
 export function LearnArticlePage({
@@ -15,37 +17,28 @@ export function LearnArticlePage({
 }) {
   const article = learnArticle(slug)
   return (
-    <main className="min-h-screen bg-white text-ink">
-      <section className="relative overflow-hidden border-b border-line pt-32 pb-14">
-        <div className="container relative mx-auto max-w-3xl px-4 lg:px-8">
-          <Link
-            href="/learn"
-            className="text-sm font-semibold text-brand hover:text-ink"
-          >
-            Learn
+    <main>
+      <header className="mx-auto max-w-3xl px-5 pb-12 pt-28 sm:px-8 lg:pt-40">
+        <Link href="/learn" className="group inline-flex min-h-11 items-center gap-2 text-soft transition-colors hover:text-fg">
+          <ArrowLeft aria-hidden className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+          Learn
+        </Link>
+        <h1 className={cn(telgraf.className, 'mt-3 text-[clamp(30px,4.6vw,56px)] leading-[1.04] tracking-[-0.03em] text-balance')}>{article.h1}</h1>
+        <p className="mt-6 text-lg leading-8 text-fg sm:text-xl sm:leading-9">{intro}</p>
+      </header>
+
+      <article className="learn-prose mx-auto max-w-3xl border-t border-line px-5 py-12 sm:px-8">{children}</article>
+
+      <section className="mx-auto max-w-3xl px-5 pb-24 pt-8 sm:px-8 lg:pb-36">
+        <h2 className={cn(telgraf.className, 'text-[clamp(28px,3.4vw,44px)] leading-[1.05] tracking-[-0.03em] text-balance')}>Start free. Upgrade when it’s worth it.</h2>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href={learnSignupUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-warm">
+            Start free
+            <ArrowUpRight aria-hidden className="h-4 w-4" />
           </Link>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{article.h1}</h1>
-          <p className="mt-6 text-lg leading-8 text-soft">{intro}</p>
+          <Link href="/pricing" className="btn btn-quiet">See what Pro includes</Link>
         </div>
-      </section>
-
-      <article className="learn-prose container mx-auto max-w-3xl px-4 py-14 lg:px-8">{children}</article>
-
-      <section className="border-t border-line py-16 text-center">
-        <div className="container mx-auto max-w-2xl px-4">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Start free. Upgrade when it&apos;s worth it.</h2>
-          <div className="mt-6 flex flex-col items-center gap-3">
-            <Button asChild size="lg">
-              <Link href={learnSignupUrl()} target="_blank" rel="noopener noreferrer">
-                Start free
-              </Link>
-            </Button>
-            <Link href="/pricing" className="text-sm text-soft underline-offset-4 hover:text-ink hover:underline">
-              See what Pro includes
-            </Link>
-          </div>
-          <SebiDisclaimer className="mx-auto mt-8 max-w-xl text-soft" />
-        </div>
+        <SebiDisclaimer className="mt-6 max-w-xl text-soft" />
       </section>
     </main>
   )

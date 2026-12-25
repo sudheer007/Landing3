@@ -17,18 +17,18 @@ export function CopyPrompt({ text }: { text: string }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-lg bg-night text-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 px-5 py-3">
-        <h2 className="text-lg font-semibold">Starter prompt</h2>
+    <div className="overflow-hidden rounded-[28px] border border-line bg-deep">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-8">
+        <h2 className="text-xl font-semibold">Starter prompt</h2>
         <button
           type="button"
           onClick={copy}
-          className="min-h-11 rounded-md bg-white px-4 text-sm font-medium text-ink hover:bg-wash focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="btn btn-quiet min-h-11 px-5"
         >
           <span aria-live="polite">{status}</span>
         </button>
       </div>
-      <pre className="whitespace-pre-wrap break-words p-5 font-mono text-sm leading-6">{text}</pre>
+      <pre className="whitespace-pre-wrap break-words px-5 py-6 font-mono text-[15px] leading-7 text-soft sm:px-8">{text}</pre>
     </div>
   )
 }

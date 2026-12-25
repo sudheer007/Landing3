@@ -7,7 +7,8 @@ import { cn } from '@/lib/utils'
 
 const LINKS = {
   Explore: [
-    { label: 'Playbooks',            href: '/#playbooks'    },
+    { label: 'Paid jobs',            href: '/#playbooks'    },
+    { label: 'Write an offer',       href: '/#offer'        },
     { label: 'Graycommit Go',        href: GO_PATH          },
     { label: 'Go pricing',           href: '/pricing'       },
     { label: 'Go FAQ',               href: '/pricing#faq'   },
@@ -28,19 +29,19 @@ const LINKS = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-wash text-ink">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+    <footer className="relative border-t border-line bg-void text-fg">
+      <div className="wrap py-16">
 
         {/* Top row */}
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           {/* Brand */}
           <div className="max-w-xs">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <Image src="/logo.png" alt="Graycommit" width={26} height={26} />
-              <span className={cn(telgraf.className, 'text-[16px] tracking-tight text-ink')}>Graycommit</span>
+              <Image src="/logo.png" alt="" width={26} height={26} />
+              <span className={cn(telgraf.className, 'text-[16px] tracking-tight text-fg')}>Graycommit</span>
             </Link>
             <p className="text-sm leading-6 text-soft">
-              Paid work from the AI subscription you already have. Makers of Graycommit Go.
+              Turn the AI you already pay for into paid work. Makers of Graycommit Go.
             </p>
           </div>
 
@@ -48,13 +49,13 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             {Object.entries(LINKS).map(([group, items]) => (
               <div key={group}>
-                <h4 className="text-sm font-semibold mb-4">{group}</h4>
+                <h2 className="text-sm font-semibold mb-4">{group}</h2>
                 <ul className="space-y-3">
                   {items.map((item) => (
                     <li key={item.label}>
                       <Link
                         href={item.href}
-                        className="text-sm text-soft hover:text-ink"
+                        className="text-sm text-soft transition-colors hover:text-fg"
                         {...(item.href.startsWith('http') ? { target:'_blank', rel:'noopener noreferrer' } : {})}
                       >
                         {item.label}

@@ -1,3 +1,5 @@
+import type { ShapeName } from '@/lib/particles/shapes'
+
 /**
  * The playbooks: paid work a person can do with an AI subscription they
  * already have. Rules: never promise or estimate earnings, never invent
@@ -5,8 +7,20 @@
  * investment advice (that needs SEBI registration). Prompts are plain text
  * that works in any general AI chat product.
  */
+export type Buyer = {
+  label: string
+  /** Opening line of the first message. Must be true of most buyers of this kind. */
+  hook: string
+  /** Fills {input} in the message. */
+  input: string
+}
+
 export type Playbook = {
   slug: string
+  /** Two or three words, for the offer builder and the scroll index. */
+  short: string
+  /** The shape the light takes for this job. */
+  shape: ShapeName
   title: string
   /** One line for the homepage list. */
   summary: string
@@ -18,11 +32,22 @@ export type Playbook = {
   prompt: string
   /** What the person must do, because the AI can't be trusted with it. */
   yours: string[]
+  /** How the same job climbs the four levels on the homepage. Level one is `steps`. */
+  growth: { again: string; monthly: string; tool: string }
+  offer: {
+    /** The first message. {hook}, {input} and {price} are filled in by src/lib/offers.ts. */
+    message: string
+    /** What to do before sending it, so the message is honest. */
+    prep: string
+    buyers: Buyer[]
+  }
 }
 
 export const PLAYBOOKS: Playbook[] = [
   {
     slug: 'monthly-numbers-report',
+    short: 'Monthly report',
+    shape: 'report',
     title: 'Turn messy spreadsheets into a monthly report',
     summary: 'Shops, clinics and agencies export numbers every month and rarely read them. Send them two pages they will.',
     buyer: 'Owners of small businesses that already keep records in Excel, Tally or a billing app.',
@@ -45,9 +70,30 @@ Don't guess at causes. If the data can't answer something, say so.
 
 [paste data]`,
     yours: ['Checking every number against the source file', 'Keeping customer data out of the chat', 'Knowing which change matters to this owner'],
+    growth: {
+      again: 'Keep the cleaning steps and the layout. The next client who uses the same billing app needs far less setup.',
+      monthly: 'Have the draft prepared on the first of each month, then check the figures before it goes out.',
+      tool: 'Let clients upload the export and get the draft themselves, with your checks built in.',
+    },
+    offer: {
+      message: `{hook}
+
+I'd like to turn that file into a two-page report for you each month: what changed, what looks odd and what to ask about it.
+
+Send me {input} and I'll make the first one so you can judge it. If it's useful, each month after that is {price}.`,
+      prep: 'Make one report from a sample export, so you know how long it takes and which checks you need.',
+      buyers: [
+        { label: 'Online shop', hook: "Your store exports every order, but it's hard to learn anything from a file that long.", input: 'last month’s orders, with customer names removed,' },
+        { label: 'Restaurant or café', hook: 'Your billing app knows which dishes and hours changed this month. Getting it to tell you is another matter.', input: 'last month’s sales export' },
+        { label: 'Agency', hook: 'Somewhere in your time sheets and invoices is the answer to which clients take more than they pay for.', input: 'last month’s time and invoice exports, with client names removed,' },
+        { label: 'Gym or studio', hook: 'Your booking app can show which classes fill up and which quietly empty, if someone reads the export.', input: 'last month’s bookings, with member names removed,' },
+      ],
+    },
   },
   {
     slug: 'process-documents',
+    short: 'Process manual',
+    shape: 'manual',
     title: 'Write down how a business actually works',
     summary: 'Every growing team has steps that live in one person’s head. Interview them and hand over the manual.',
     buyer: 'Teams of 5 to 50 people that are hiring, or that depend on one person who knows everything.',
@@ -71,9 +117,30 @@ Then list every step where the transcript is unclear or skips something, as ques
 
 [paste transcript]`,
     yours: ['Running the interview', 'Asking the follow-up questions', 'Watching a real person use the guide'],
+    growth: {
+      again: 'Reuse your interview questions and your guide format with the next team.',
+      monthly: 'Offer a regular review: what changed in the business, and which guides are now out of date.',
+      tool: 'Put the guides behind a private assistant that the team can ask.',
+    },
+    offer: {
+      message: `{hook}
+
+I'd like to write it down for you. We record one 30-minute call about {input}, and I send back a step-by-step guide that a new person can follow.
+
+The first guide is free, so you can judge it. After that it's {price} each.`,
+      prep: 'Write one guide for a task you know well yourself, and use it as your sample.',
+      buyers: [
+        { label: 'Clinic front desk', hook: 'When someone new joins your front desk, they probably learn by asking whoever is nearby.', input: 'how you book and confirm a visit' },
+        { label: 'Growing agency', hook: 'When an agency grows, every new person learns by interrupting someone.', input: 'how you take on a new client' },
+        { label: 'Online shop', hook: 'Returns, refunds and damaged parcels are often handled from memory.', input: 'how you handle a return' },
+        { label: 'Workshop', hook: 'In a lot of workshops, the steps live in one person’s head.', input: 'how an order goes from quote to delivery' },
+      ],
+    },
   },
   {
     slug: 'small-internal-tools',
+    short: 'Small tool',
+    shape: 'tool',
     title: 'Build the small tool nobody has time to build',
     summary: 'A quote calculator, an inventory tracker, a form that fills a document. Too small for a software agency, ideal for you.',
     buyer: 'Teams that copy and paste between the same two places every day.',
@@ -94,9 +161,30 @@ Before you write any code:
 
 Once I answer, build the smallest version that works and give me ten test cases, including awkward ones.`,
     yours: ['Agreeing the rules in writing', 'Testing on real past cases', 'Looking after passwords and customer data'],
+    growth: {
+      again: 'Sell the same calculator to the next business in that trade, with their own rates.',
+      monthly: 'Charge a monthly fee for hosting, fixes and small changes.',
+      tool: 'Add sign-in and billing, and sell it as a product.',
+    },
+    offer: {
+      message: `{hook}
+
+I can build {input}. You tell me the rules, I build it, and we test it on ten past cases before you rely on it.
+
+It's {price}, with a month of fixes included. Could I watch someone do the job once?`,
+      prep: 'Build one tiny tool you can show on your phone, even if it only does one sum.',
+      buyers: [
+        { label: 'Contractor', hook: 'Working out a quote by hand takes time, and two people rarely get the same number.', input: 'a small calculator that turns your measurements and rates into a quote' },
+        { label: 'Property manager', hook: 'Rent dates and repair requests are easy to lose across calls and messages.', input: 'one simple list with dates, names and reminders' },
+        { label: 'Online seller', hook: 'Listing one product on three sites usually means typing it three times.', input: 'one sheet that fills in all three listings' },
+        { label: 'Caterer', hook: 'When the guest count changes, someone has to redo the whole order.', input: 'a small calculator that updates the order when the count changes' },
+      ],
+    },
   },
   {
     slug: 'customer-review-research',
+    short: 'Review brief',
+    shape: 'reviews',
     title: 'Read all the reviews and report what customers want',
     summary: 'Owners read their latest three reviews. You read three hundred, theirs and their rivals’, and bring back the pattern.',
     buyer: 'Restaurants, clinics, hotels, tutors and online sellers with public reviews.',
@@ -118,9 +206,30 @@ Quote word for word. If a theme has fewer than three reviews, label it "weak evi
 
 [paste reviews]`,
     yours: ['Following each site’s rules on collecting content', 'Checking the quotes are real', 'Spotting reviews that look fake'],
+    growth: {
+      again: 'Same trade, next town. The method and the layout don’t change.',
+      monthly: 'Read the new reviews each month and send a short note on what moved.',
+      tool: 'Give owners a page that shows their themes, using sources that allow it.',
+    },
+    offer: {
+      message: `{hook}
+
+I've been reading {input}. One thing stood out: [your finding, with a real quote].
+
+I can put the whole pattern into a short brief: what people complain about, what they praise and how you compare, with a quote behind every point. It's {price}. Would that help?`,
+      prep: 'Read at least 30 of their reviews and find one true, specific thing. The message doesn’t work without it.',
+      buyers: [
+        { label: 'Restaurant', hook: 'Your latest reviews are easy to read. The pattern is in the few hundred before them.', input: 'your public reviews and those of three places nearby' },
+        { label: 'Hotel or guest house', hook: 'Guests often say in reviews why they’d pick you, or the place next door.', input: 'your public reviews and those of three hotels nearby' },
+        { label: 'Clinic', hook: 'Reviews of a clinic say a lot about waiting and booking, which are things you can fix.', input: 'your public reviews and those of three clinics nearby' },
+        { label: 'Coaching centre', hook: 'Parents often explain in reviews why they chose a centre, or why they left.', input: 'your public reviews and those of three centres nearby' },
+      ],
+    },
   },
   {
     slug: 'recordings-to-content',
+    short: 'Month of posts',
+    shape: 'posts',
     title: 'Turn one recording into a month of posts',
     summary: 'Coaches, consultants and founders talk well and publish rarely. Take one call and give them the month.',
     buyer: 'Experts whose clients find them through what they publish.',
@@ -142,9 +251,30 @@ Don't add facts, numbers or stories that aren't in the transcript. Mark any clai
 
 [paste transcript]`,
     yours: ['Choosing what’s worth saying', 'Getting approval before anything is published', 'Removing confidential details'],
+    growth: {
+      again: 'Your format and checklists carry over to the next expert. Only the voice is new.',
+      monthly: 'Sell a standing slot: one recording in, one month of drafts out.',
+      tool: 'Package your prompts and templates as a kit that other editors can buy.',
+    },
+    offer: {
+      message: `{hook}
+
+I'd like to turn one recording into a month of posts in your own words: an article, eight short posts and an email. Nothing goes out until you approve it.
+
+Send me {input} and I'll draft three posts so you can judge them. A full month is {price}.`,
+      prep: 'Draft one post from something they’ve already published, so they can hear their own voice in it.',
+      buyers: [
+        { label: 'Coach', hook: 'You explain things well out loud, and most of it is never heard again.', input: 'one talk or webinar you’re happy to share' },
+        { label: 'Consultant', hook: 'Your best explanations probably happen in meetings, where only one client hears them.', input: 'one recorded talk that isn’t confidential' },
+        { label: 'Founder', hook: 'People like hearing from a founder, and founders rarely have time to write.', input: 'one podcast, demo or talk' },
+        { label: 'Trainer or teacher', hook: 'One good lesson holds enough ideas for weeks of posts.', input: 'one recorded lesson with no students in it' },
+      ],
+    },
   },
   {
     slug: 'tender-and-proposal-drafts',
+    short: 'Bid draft',
+    shape: 'bid',
     title: 'Draft the proposal before the deadline',
     summary: 'Good contractors skip tenders because the paperwork takes days. Read it, map it and get the first draft done.',
     buyer: 'Contractors, suppliers and agencies that bid for work and have no one to write.',
@@ -167,6 +297,25 @@ Write [MISSING] wherever a fact isn't provided. Never invent experience, certifi
 [paste tender]
 [paste company facts]`,
     yours: ['Reading the mandatory clauses yourself', 'Making sure every claim is true', 'Charging for the work, whether or not the bid wins'],
+    growth: {
+      again: 'The company’s facts and answers go into a library, so the next bid starts half written.',
+      monthly: 'Watch the tender sites for them and send a shortlist of matching notices each week.',
+      tool: 'Sell your requirement checklist builder to other people who write bids.',
+    },
+    offer: {
+      message: `{hook}
+
+I can read the whole document, list every requirement and write the first draft from your real records. You check the facts and submit it yourself.
+
+It's {price} for a draft, whether or not you win. Send me {input} and I'll return the list of requirements first.`,
+      prep: 'Make the requirement list for one public tender in their trade, and attach it.',
+      buyers: [
+        { label: 'Contractor', hook: 'A tender can take days of paperwork before any work begins.', input: 'a tender you’re looking at' },
+        { label: 'Equipment supplier', hook: 'A bid can fail on one missing certificate, however good the price is.', input: 'a tender you skipped because of the paperwork' },
+        { label: 'Agency', hook: 'Proposals pull your best people away from paid work.', input: 'the last brief you had to answer in a hurry' },
+        { label: 'Non-profit', hook: 'Grant forms ask similar questions in a different order every time.', input: 'a grant you’d like to apply for' },
+      ],
+    },
   },
 ]
 
