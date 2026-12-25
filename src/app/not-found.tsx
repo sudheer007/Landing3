@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils'
 
 export default function NotFound() {
   return (
-    <main className="relative grid min-h-[90svh] items-center overflow-hidden">
+    <main className="relative grid min-h-[90svh] items-end overflow-hidden lg:items-center">
       <LightField shape="orb" />
-      <div className="wrap relative pb-24 pt-32">
+      <div className="wrap relative pb-14 pt-32 lg:pb-24">
         <p className="text-xl font-semibold text-sky">404</p>
         <h1 className={cn(telgraf.className, 'h2 mt-4 max-w-[36rem]')}>This page doesn’t exist</h1>
         <p className="mt-6 max-w-lg text-lg leading-8 text-soft">The address may be wrong, or the page may have moved.</p>

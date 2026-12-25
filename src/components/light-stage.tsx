@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 
 export type StageScene = {
   shape: ShapeName
-  /** Scenes with a label appear in the index beside the picture. */
+  /** Scenes with a label appear in the timeline. */
   label?: string
   id: string
 }
