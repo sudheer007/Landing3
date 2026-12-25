@@ -4,7 +4,7 @@ import { describe, it } from 'node:test'
 import { shapePoints, type ShapeName } from '../particles/shapes'
 
 // The other shapes are drawn on a canvas, which Node doesn't have.
-const MATHS: ShapeName[] = ['orb', 'dust', 'surface']
+const MATHS: ShapeName[] = ['orb', 'dust', 'book', 'surface']
 const COUNT = 6000
 
 const xs = (points: Float32Array, upTo: number) => Array.from({ length: upTo }, (_, i) => points[i * 4])

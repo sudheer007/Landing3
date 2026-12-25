@@ -13,8 +13,8 @@ export type Figures = { plan: number; price: number; jobs: number; hours: number
 
 /** Example figures only, and labelled as such wherever they appear. */
 export const EXAMPLE: Record<Currency, Figures> = {
-  USD: { plan: 20, price: 150, jobs: 2, hours: 4 },
-  INR: { plan: 2000, price: 6000, jobs: 2, hours: 4 },
+  USD: { plan: 20, price: 500, jobs: 2, hours: 10 },
+  INR: { plan: 2000, price: 25000, jobs: 2, hours: 10 },
 }
 
 /** Whole amounts, with a real minus sign when negative. */

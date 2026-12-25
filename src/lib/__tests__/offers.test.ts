@@ -49,7 +49,7 @@ describe('first messages', () => {
       for (const buyer of job.offer.buyers) {
         const text = firstMessage(job, buyer, money(EXAMPLE.USD.price, 'USD'))
         assert.doesNotMatch(text, /[{}]|undefined/, `${job.slug} / ${buyer.label}`)
-        assert.ok(text.includes('$150') && text.includes(curly(buyer.hook)) && text.includes(curly(buyer.input)))
+        assert.ok(text.includes(money(EXAMPLE.USD.price, 'USD')) && text.includes(curly(buyer.hook)) && text.includes(curly(buyer.input)))
         assert.doesNotMatch(text, / ,|,,|\.\.|  /, `${job.slug} / ${buyer.label}`)
       }
     }

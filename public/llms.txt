@@ -1,16 +1,16 @@
 # Graycommit
 
-> Graycommit helps people earn from an AI subscription they already pay for: six paid jobs with free playbooks, and a free tool that writes the first message to a buyer. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
+> Graycommit helps people earn from an AI subscription they already pay for: six jobs businesses already pay well for (ads, posts, sales pages, emails, books and bids), with free playbooks, and a free tool that writes the first message to a buyer. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
 
 ## Playbooks
 
-Each one says who pays, what to deliver, the steps, a starter prompt, what a person must check and how the job can grow.
+None needs code. Each one says who pays and why, what to deliver, the steps, a starter prompt, what a person must check and how the job can grow.
 
-- Turn messy spreadsheets into a monthly report: https://graycommit.com/playbooks/monthly-numbers-report
-- Write down how a business actually works: https://graycommit.com/playbooks/process-documents
-- Build the small tool nobody has time to build: https://graycommit.com/playbooks/small-internal-tools
-- Read all the reviews and report what customers want: https://graycommit.com/playbooks/customer-review-research
+- Give a brand its next twenty ads: https://graycommit.com/playbooks/brand-campaigns
 - Turn one recording into a month of posts: https://graycommit.com/playbooks/recordings-to-content
+- Write the page where people decide to buy: https://graycommit.com/playbooks/sales-pages
+- Write the emails that bring customers back: https://graycommit.com/playbooks/sales-emails
+- Turn an expert’s talks into a book: https://graycommit.com/playbooks/expert-books
 - Draft the proposal before the deadline: https://graycommit.com/playbooks/tender-and-proposal-drafts
 
 ## Offer builder
@@ -19,7 +19,7 @@ https://graycommit.com/#offer: pick a job, a buyer and a price, and copy a first
 
 ## The four levels
 
-Each level hands more of the hours to the AI: sell one result, sell it again to the next client, sell it every month, then sell the tool.
+Each level hands more of the hours to the AI: sell one result, sell it again to the next client, sell it every month, then sell the kit.
 
 ## Graycommit Go
 

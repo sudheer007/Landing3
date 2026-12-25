@@ -11,11 +11,11 @@
 export type ShapeName =
   | 'orb'
   | 'dust'
-  | 'report'
-  | 'manual'
-  | 'tool'
-  | 'reviews'
+  | 'campaign'
   | 'posts'
+  | 'page'
+  | 'emails'
+  | 'book'
   | 'bid'
   | 'dollar'
   | 'surface'
@@ -36,11 +36,11 @@ export type ShapeStyle = {
 export const SHAPE_STYLE: Record<ShapeName, ShapeStyle> = {
   orb:     { pitch: 0.32, yaw: 0,     spin: 0.09, sway: 0,    motion: MOTION.orb },
   dust:    { pitch: 0,    yaw: 0,     spin: 0.02, sway: 0,    motion: MOTION.still },
-  report:  { pitch: 0.5,  yaw: -0.62, spin: 0,    sway: 0.22, motion: MOTION.still },
-  manual:  { pitch: 0.12, yaw: -0.42, spin: 0,    sway: 0.2,  motion: MOTION.still },
-  tool:    { pitch: 0.16, yaw: 0.42,  spin: 0,    sway: 0.2,  motion: MOTION.still },
-  reviews: { pitch: 0.06, yaw: -0.3,  spin: 0,    sway: 0.24, motion: MOTION.still },
+  campaign: { pitch: 0.1, yaw: -0.5,  spin: 0,    sway: 0.24, motion: MOTION.still },
   posts:   { pitch: 0.22, yaw: -0.34, spin: 0,    sway: 0.16, motion: MOTION.wave },
+  page:    { pitch: 0.1,  yaw: 0.44,  spin: 0,    sway: 0.2,  motion: MOTION.still },
+  emails:  { pitch: 0.14, yaw: -0.36, spin: 0,    sway: 0.22, motion: MOTION.still },
+  book:    { pitch: -0.72, yaw: -0.2, spin: 0,    sway: 0.2,  motion: MOTION.still },
   bid:     { pitch: 0.12, yaw: 0.4,   spin: 0,    sway: 0.2,  motion: MOTION.still },
   dollar:  { pitch: 0.08, yaw: -0.3,  spin: 0,    sway: 0.42, motion: MOTION.still },
   surface: { pitch: 0.5,  yaw: -0.3,  spin: 0,    sway: 0.06, motion: MOTION.surface },
@@ -89,45 +89,6 @@ function dust(n: number, put: Put, rnd: Random) {
   for (let i = 0; i < n; i++) put((rnd() * 2 - 1) * 2.6, (rnd() * 2 - 1) * 1.7, (rnd() * 2 - 1) * 1.1)
 }
 
-/** Columns rising out of a spreadsheet. One of them changed. */
-function report(n: number, put: Put, rnd: Random) {
-  const cols = 8
-  const rows = 5
-  const [w, d, floor] = [1.06, 0.72, -0.58]
-  const bars = [
-    [0, 1, 0.5], [1, 3, 0.34], [2, 1, 0.78], [2, 3, 0.5], [3, 2, 0.62], [4, 1, 0.42],
-    [4, 3, 0.95], [5, 2, 1.32, 1], [6, 1, 0.7], [6, 3, 0.55], [7, 2, 0.88], [1, 1, 0.66],
-  ]
-  const grid = Math.floor(n * 0.26)
-  for (let i = 0; i < grid; i++) {
-    const across = rnd() < 0.55
-    const x = across ? rnd() * 2 - 1 : (Math.floor(rnd() * (cols + 1)) / cols) * 2 - 1
-    const z = across ? (Math.floor(rnd() * (rows + 1)) / rows) * 2 - 1 : rnd() * 2 - 1
-    put(x * w, floor, z * d)
-  }
-  const [hw, hd] = [w / cols - 0.03, d / rows - 0.03]
-  const weights = bars.map(([, , h]) => 0.35 + h)
-  const total = weights.reduce((a, b) => a + b, 0)
-  for (let i = grid; i < n; i++) {
-    let pick = rnd() * total
-    let b = 0
-    while (b < bars.length - 1 && (pick -= weights[b]) > 0) b++
-    const [c, r, tall, warm = 0] = bars[b]
-    const h = tall * 0.92
-    let x = rnd() * 2 - 1
-    let z = rnd() * 2 - 1
-    let y = rnd()
-    // Mostly edges, so the columns read as solid objects.
-    const kind = rnd()
-    if (kind < 0.5) { x = Math.sign(x) || 1; z = Math.sign(z) || 1 }
-    else if (kind < 0.72) { y = 1; if (rnd() < 0.5) x = Math.sign(x) || 1; else z = Math.sign(z) || 1 }
-    else if (kind < 0.8) y = 1
-    else if (rnd() < 0.5) x = Math.sign(x) || 1
-    else z = Math.sign(z) || 1
-    put(((c + 0.5) / cols) * 2 * w - w + x * hw, floor + y * h, ((r + 0.5) / rows) * 2 * d - d + z * hd, warm)
-  }
-}
-
 /** A recording: three rows of sound bars, the best passage lit warm. */
 function posts(n: number, put: Put, rnd: Random) {
   const bars = 58
@@ -139,6 +100,55 @@ function posts(n: number, put: Put, rnd: Random) {
     const height = envelope * (0.5 + 0.5 * Math.abs(Math.sin(b * 12.9898 + lane * 4.1))) * (lane ? 0.5 : 0.95)
     const warm = lane === 0 && b >= 33 && b <= 43 ? 1 : 0
     put(x * 1.08 + (rnd() - 0.5) * 0.012, (rnd() * 2 - 1) * height, lane * 0.55 + (rnd() - 0.5) * 0.03, warm)
+  }
+}
+
+/** An open book with two pages turning. The chapter title and the ribbon are lit warm. */
+function book(n: number, put: Put, rnd: Random) {
+  const [wide, tall] = [0.9, 0.7]
+  // How far a page stands off the table, from the spine (0) to its outer edge (1).
+  const lift = (s: number) => 0.27 * Math.pow(Math.sin(Math.PI * (0.05 + 0.87 * s)), 0.7)
+  const page = (side: number, s: number, v: number, up = 0, warm = 0) =>
+    put(side * (0.03 + s * wide), v * tall, lift(s) + up, warm)
+  // Lines of text: [height on the page, how much of its width they fill].
+  const lines = [[0.5, 0.8], [0.38, 0.8], [0.26, 0.77], [0.14, 0.8], [0.02, 0.44], [-0.16, 0.8], [-0.28, 0.78], [-0.4, 0.8], [-0.52, 0.76], [-0.64, 0.8], [-0.76, 0.52]]
+  const line = () => lines[Math.floor(rnd() * lines.length)]
+  // Text starts at the left of a page: the outer edge on one side, the spine on the other.
+  const across = (side: number, run: number) => (side < 0 ? 0.9 - rnd() * run : 0.1 + rnd() * run)
+  for (let i = 0; i < n; i++) {
+    const kind = rnd()
+    const side = rnd() < 0.5 ? -1 : 1
+    if (kind < 0.42) {
+      const [v, run] = line()
+      page(side, across(side, run), v + (rnd() - 0.5) * 0.026, 0.01)
+    } else if (kind < 0.5) {
+      // The chapter title
+      const [v, run] = rnd() < 0.6 ? [0.8, 0.62] : [0.67, 0.4]
+      page(-1, across(-1, run), v + (rnd() - 0.5) * 0.06, 0.012, 1)
+    } else if (kind < 0.6) {
+      // The ribbon, down the spine and over the bottom edge
+      const t = rnd()
+      const v = 1 - t * 2.36
+      put(0.05 + 0.05 * Math.sin(t * 3) + (rnd() - 0.5) * 0.05, v * tall, v < -1 ? 0.02 + (1 + v) * 0.5 : 0.1 + 0.04 * Math.sin(t * 5), 1)
+    } else if (kind < 0.76) {
+      // The edges of both pages, and of the pages under them
+      const under = -Math.floor(rnd() * 5) * 0.028
+      const edge = rnd()
+      if (edge < 0.4) page(side, 1, rnd() * 2 - 1, under)
+      else page(side, rnd(), edge < 0.75 ? -1 : 1, under)
+    } else if (kind < 0.82) {
+      // The cover
+      const edge = rnd()
+      if (edge < 0.4) put(side * 0.99, (rnd() * 2 - 1) * 0.76, -0.1)
+      else put((rnd() * 2 - 1) * 0.99, edge < 0.7 ? -0.76 : 0.76, -0.1)
+    } else {
+      // Two pages in the air
+      const far = rnd() < 0.5
+      const s = rnd() < 0.24 ? 1 : rnd()
+      const v = rnd() < 0.3 ? side : rnd() < 0.6 ? line()[0] : rnd() * 2 - 1
+      const angle = far ? 1.95 + 0.5 * s : 1.15 - 0.5 * s
+      put(Math.cos(angle) * s * wide, v * tall, Math.sin(angle) * s * 0.8)
+    }
   }
 }
 
@@ -230,72 +240,92 @@ function tick(c: CanvasRenderingContext2D, x: number, y: number, s: number, z: n
   c.stroke()
 }
 
-function star(c: CanvasRenderingContext2D, x: number, y: number, r: number, z: number, warm: number, fill: number) {
-  c.beginPath()
-  for (let i = 0; i < 10; i++) {
-    const a = (i * Math.PI) / 5 - Math.PI / 2
-    const q = i % 2 ? r * 0.45 : r
-    c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q)
+/** A wall of ads being tested. One of them wins. */
+const campaign: Draw = (c) => {
+  const card = (x: number, y: number, w: number, h: number, look: number, z: number, warm = 0) => {
+    box(c, x, y, w, h, 4, z, warm, warm ? 0.16 : 0.05, warm ? 2.2 : 1.5)
+    const m = w * 0.12
+    const inner = w - m * 2
+    if (look === 2) {
+      // Words only: a quote.
+      ;[0.2, 0.36, 0.52].forEach((t, i) => rule(c, x + m, y + h * t, inner * (i === 2 ? 0.55 : 1), z, warm, 0.9, w * 0.07))
+    } else {
+      c.fillStyle = ink(z, warm, warm ? 0.42 : 0.3)
+      c.fillRect(x + m, y + m, inner, h * 0.46)
+      if (look === 1) {
+        // A video: the play button sits in a clear circle, so it reads from far away.
+        const [cx, cy, r] = [x + w / 2, y + m + h * 0.23, w * 0.13]
+        c.globalCompositeOperation = 'destination-out'
+        c.fillStyle = '#000'
+        c.beginPath(); c.arc(cx, cy, r * 2.1, 0, 7); c.fill()
+        c.globalCompositeOperation = 'source-over'
+        c.fillStyle = ink(z + 0.06, warm)
+        c.beginPath(); c.moveTo(cx - r * 0.7, cy - r); c.lineTo(cx + r, cy); c.lineTo(cx - r * 0.7, cy + r); c.closePath(); c.fill()
+      }
+    }
+    rule(c, x + m, y + h * 0.7, inner, z, warm, 0.9, w * 0.055)
+    rule(c, x + m, y + h * 0.84, inner * 0.6, z, warm, 0.6, w * 0.045)
   }
-  c.closePath()
-  if (fill) { c.fillStyle = ink(z, warm, fill); c.fill() }
-  c.strokeStyle = ink(z, warm)
-  c.lineWidth = 1.4
-  c.stroke()
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) card(-97 + k * 49, -96 + r * 65, 44, 59, (k * 2 + r) % 3, -0.42 + ((k * 5 + r * 3) % 4) * 0.09)
+  card(-5, -50, 66, 92, 1, 0.55, 1)
 }
 
-/** Three sheets, the front one with numbered steps and one of them done. */
-const manual: Draw = (c) => {
-  box(c, -34, -92, 100, 138, 6, -0.6, 0, 0.05)
-  box(c, -48, -74, 100, 138, 6, -0.2, 0, 0.06)
-  box(c, -64, -56, 104, 144, 6, 0.25, 0, 0.05, 2)
-  rule(c, -50, -36, 48, 0.3, 0, 1, 5)
-  ;[-10, 18, 46, 72].forEach((y, i) => {
-    const warm = i === 3 ? 1 : 0
-    c.strokeStyle = ink(0.4, warm)
-    c.lineWidth = 2
-    c.beginPath()
-    c.arc(-44, y, 7, 0, Math.PI * 2)
-    c.stroke()
-    if (warm) tick(c, -44, y, 3.6, 0.45, 1, 2)
-    rule(c, -28, y - 3, 54, 0.3, warm)
-    rule(c, -28, y + 4, 32 + ((i * 13) % 20), 0.3, warm, 0.6)
+/** A web page. The button is the part that sells. */
+const page: Draw = (c) => {
+  box(c, -70, -96, 140, 192, 9, -0.05, 0, 0.04, 2)
+  rule(c, -70, -78, 140, -0.05, 0, 1, 1.4)
+  ;[-60, -51, -42].forEach((x) => { c.fillStyle = ink(0); c.beginPath(); c.arc(x, -87, 2.6, 0, 7); c.fill() })
+  rule(c, -54, -58, 104, 0.05, 0, 1, 7)
+  rule(c, -54, -44, 78, 0.05, 0, 1, 7)
+  rule(c, -54, -28, 100, 0, 0, 0.6)
+  rule(c, -54, -20, 84, 0, 0, 0.6)
+  box(c, -56, -6, 76, 26, 13, 0.4, 1, 0.5, 2.2)
+  rule(c, -36, 7, 36, 0.46, 1, 1, 5)
+  // Proof underneath: three short quotes.
+  ;[-56, -16, 24].forEach((x, i) => {
+    box(c, x, 38, 32, 44, 4, 0.1, 0, 0.1)
+    rule(c, x + 6, 49, 20, 0.1, 0, 0.8, 2.2)
+    rule(c, x + 6, 57, 16 + i * 2, 0.1, 0, 0.6, 2.2)
+    rule(c, x + 6, 65, 12, 0.1, 0, 0.6, 2.2)
   })
+  // The visitor's hand
+  c.save()
+  c.translate(12, 10)
+  c.scale(1.5, 1.5)
+  c.globalCompositeOperation = 'destination-out'
+  c.fillStyle = '#000'
+  const arrow = new Path2D('M0 0L20 14L11.5 15.4L16.4 25L12.2 27L7.4 17.4L0 23Z')
+  c.fill(arrow)
+  c.globalCompositeOperation = 'source-over'
+  c.fillStyle = ink(0.75, 1, 0.75)
+  c.fill(arrow)
+  c.strokeStyle = ink(0.75, 1)
+  c.lineWidth = 1.4
+  c.stroke(arrow)
+  c.restore()
 }
 
-/** A small app window: fields, keys and one result. */
-const tool: Draw = (c) => {
-  box(c, -82, -78, 164, 156, 12, -0.1, 0, 0.04, 2)
-  rule(c, -82, -56, 164, -0.1, 0, 1, 1.4)
-  ;[-70, -60, -50].forEach((x) => { c.fillStyle = ink(-0.05); c.beginPath(); c.arc(x, -67, 2.8, 0, 7); c.fill() })
-  box(c, -68, -44, 76, 18, 4, 0.12, 0, 0.08)
-  rule(c, -60, -35, 34, 0.12)
-  box(c, -68, -18, 76, 18, 4, 0.12, 0, 0.08)
-  rule(c, -60, -9, 48, 0.12)
-  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) box(c, -68 + k * 20, 12 + r * 19, 16, 15, 4, 0.22, 0, 0.16)
-  box(c, 20, -44, 50, 109, 8, 0.42, 1, 0.14, 2.2)
-  rule(c, 30, -28, 24, 0.45, 1)
-  rule(c, 30, -16, 30, 0.45, 1, 0.6)
-  rule(c, 30, 46, 30, 0.5, 1, 1, 9)
-}
-
-/** Many reviews, one pattern. */
-const reviews: Draw = (c) => {
-  const bubble = (x: number, y: number, w: number, h: number, z: number, line: number) => {
-    box(c, x, y, w, h, 13, z, 0, 0.05, line)
-    c.fillStyle = ink(z)
-    c.beginPath(); c.moveTo(x + 18, y + h); c.lineTo(x + 18, y + h + 15); c.lineTo(x + 36, y + h); c.closePath(); c.fill()
+/** Letters going out to people who already know the shop. */
+const emails: Draw = (c) => {
+  const closed = (x: number, y: number, w: number, z: number) => {
+    const h = w * 0.64
+    box(c, x, y, w, h, 4, z, 0, 0.07, 1.6)
+    c.beginPath(); c.moveTo(x + 2, y + 3); c.lineTo(x + w / 2, y + h * 0.56); c.lineTo(x + w - 2, y + 3)
+    c.strokeStyle = ink(z); c.lineWidth = 1.6; c.stroke()
   }
-  bubble(12, -92, 80, 46, -0.6, 1.6)
-  ;[0, 1, 2, 3, 4].forEach((i) => star(c, 26 + i * 13, -76, 5, -0.6, 0, i < 2 ? 0.7 : 0))
-  rule(c, 22, -61, 52, -0.6, 0, 0.6)
-  bubble(-94, -62, 74, 42, -0.3, 1.6)
-  ;[0, 1, 2, 3, 4].forEach((i) => star(c, -82 + i * 13, -47, 5, -0.3, 0, i < 3 ? 0.7 : 0))
-  rule(c, -86, -33, 46, -0.3, 0, 0.6)
-  bubble(-66, -16, 144, 78, 0.35, 2.2)
-  ;[0, 1, 2, 3, 4].forEach((i) => star(c, -42 + i * 24, 8, 10.5, 0.5, 1, i < 4 ? 0.8 : 0.12))
-  rule(c, -52, 32, 112, 0.35)
-  rule(c, -52, 44, 78, 0.35, 0, 0.6)
+  closed(-98, -88, 56, -0.7)
+  closed(38, -96, 58, -0.45)
+  closed(-96, -34, 44, -0.35)
+  // The open one: flap, letter, then the front of the envelope over both.
+  c.beginPath(); c.moveTo(-68, 2); c.lineTo(4, -54); c.lineTo(76, 2); c.closePath()
+  c.fillStyle = ink(0.05, 0, 0.08); c.fill(); c.strokeStyle = ink(0.05); c.lineWidth = 2; c.stroke()
+  box(c, -48, -66, 104, 110, 5, 0.2, 1, 0.14, 2.2)
+  rule(c, -34, -48, 48, 0.24, 1, 1, 6)
+  ;[-32, -22, -12, -2].forEach((y, i) => rule(c, -34, y, 76 - ((i * 17) % 30), 0.24, 1, 0.75))
+  box(c, -68, 2, 144, 88, 7, 0.4, 0, 0.06, 2.2)
+  c.beginPath(); c.moveTo(-66, 5); c.lineTo(4, 54); c.lineTo(74, 5)
+  c.moveTo(-65, 87); c.lineTo(-18, 39); c.moveTo(73, 87); c.lineTo(26, 39)
+  c.strokeStyle = ink(0.42); c.lineWidth = 2; c.stroke()
 }
 
 /** A bid: every requirement ticked, then sealed. */
@@ -361,13 +391,13 @@ function dollar(n: number, put: Put, rnd: Random) {
 const MAKE: Record<ShapeName, (n: number, put: Put, rnd: Random) => void> = {
   orb,
   dust,
-  report,
   posts,
+  book,
   surface,
   dollar,
-  manual: fromDrawing(manual, 1.02),
-  tool: fromDrawing(tool, 1.02),
-  reviews: fromDrawing(reviews, 1.05),
+  campaign: fromDrawing(campaign, 1.02),
+  page: fromDrawing(page, 0.94),
+  emails: fromDrawing(emails, 0.94),
   bid: fromDrawing(bid, 1.02),
 }
 

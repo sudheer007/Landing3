@@ -57,10 +57,10 @@ export default async function PlaybookPage({ params }: Props) {
       </section>
 
       <section className="py-16 lg:py-24">
-        <Reveal as="dl" each className="wrap grid gap-10 md:grid-cols-3 lg:gap-14">
-          {[['Who pays', p.buyer], ['What you hand over', p.deliverable], ['Where the leverage is', p.leverage]].map(([t, d], i) => (
+        <Reveal as="dl" each className="wrap grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+          {[['Who pays', p.buyer], ['Why it pays well', p.why], ['What you hand over', p.deliverable], ['Where the leverage is', p.leverage]].map(([t, d], i) => (
             <div key={t} style={order(i * 1.6)} className="record-row pt-6">
-              <dt className={cn('text-xl font-semibold', i === 0 && 'text-peach')}>{t}</dt>
+              <dt className={cn('text-xl font-semibold', i < 2 && 'text-peach')}>{t}</dt>
               <dd className="mt-3 text-lg leading-8 text-soft">{d}</dd>
             </div>
           ))}

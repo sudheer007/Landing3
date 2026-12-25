@@ -30,8 +30,8 @@ const LEVELS = [
     yours: 2, coins: 4, look: 'bg-[#3d9bff] text-ink',
   },
   {
-    title: 'Sell the tool',
-    text: 'Put the work behind a form or a small app, and let customers run it themselves.',
+    title: 'Sell the kit',
+    text: 'Package your prompts, templates and checklists once, and let customers do the job themselves.',
     paid: 'Paid by each customer',
     yours: 1, coins: 8, look: 'bg-gradient-to-br from-peach to-coral text-ink',
   },
@@ -60,8 +60,8 @@ function Hours({ yours, coins }: { yours: number; coins: number }) {
 
 /** The homepage stack: each card slides over the last and stays (`.level` in globals.css). */
 export function LevelStack({ playbook }: { playbook: Playbook }) {
-  const { again, monthly, tool } = playbook.growth
-  const examples = [playbook.steps[playbook.steps.length - 1], again, monthly, tool]
+  const { again, monthly, kit } = playbook.growth
+  const examples = [playbook.steps[playbook.steps.length - 1], again, monthly, kit]
   return (
     <>
       <ol className="space-y-5">
@@ -93,11 +93,11 @@ export function LevelStack({ playbook }: { playbook: Playbook }) {
 
 /** Levels two to four for one job, climbing left to right. */
 export function LevelSteps({ playbook }: { playbook: Playbook }) {
-  const { again, monthly, tool } = playbook.growth
+  const { again, monthly, kit } = playbook.growth
   const rise = ['', 'lg:mb-14', 'lg:mb-28']
   return (
     <Reveal as="ol" each className="grid gap-4 lg:grid-cols-3 lg:items-end">
-      {[again, monthly, tool].map((text, i) => {
+      {[again, monthly, kit].map((text, i) => {
         const { title, paid, look } = LEVELS[i + 1]
         return (
           <li key={title} style={order(i * 2)} className={cn('flex flex-col rounded-[28px] p-6 sm:p-8', look, rise[i])}>

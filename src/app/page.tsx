@@ -29,7 +29,8 @@ const SCENES: StageScene[] = [
 
 const ANSWERS = [
   ['Will I make money?', 'We can’t promise that. It depends on your skill, your buyers and the hours you put in. Graycommit makes the start shorter, not certain.'],
-  ['Is today’s AI really superintelligence?', 'Not by the strict meaning, which is better than people at everything. It already reads, drafts and writes code faster than any of us, and that’s enough for the jobs here.'],
+  ['Why these six jobs?', 'Each one sits close to the buyer’s own income: ads, sales, reputation and contracts. Businesses already have budgets for that work, and none of it needs code.'],
+  ['Is today’s AI really superintelligence?', 'Not by the strict meaning, which is better than people at everything. It already reads, drafts and compares faster than any of us, and that’s enough for the jobs here.'],
   ['How do I get paid in dollars?', 'Quote in dollars when your client is abroad, and agree how they’ll pay before you start. Which payment services you can use, and what tax and paperwork apply, depends on your country, so ask your bank or an accountant.'],
   ['Which AI do I need?', 'Any general AI chat subscription you already have. The prompts are plain text and aren’t tied to one product. Upgrade only when a paid job needs it.'],
   ['Am I allowed to sell the work?', 'Read your plan’s terms on commercial use first. Sell your finished work, never access to your account.'],
@@ -52,7 +53,7 @@ export default function HomePage() {
               text={'Make superintelligence earn\u00a0you\u00a0dollars'}
             />
             <p className="mt-5 max-w-[30rem] text-[17px] leading-7 text-soft sm:mt-6 sm:text-xl sm:leading-9">
-              You already pay for an AI that can read, write, build and analyse all day. Graycommit shows you the jobs people will pay for, and how to deliver them on the plan you have.
+              You already pay for an AI that can read, write, plan and analyse all day. Graycommit shows you the work businesses pay well for, and how to deliver it on the plan you have.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
               <Link href="/#offer" className="btn btn-warm">Write your first offer</Link>
@@ -69,7 +70,7 @@ export default function HomePage() {
               text="On its own, intelligence pays nothing. It has to become something a person needs done."
             />
             <p className="mt-8 max-w-xl text-lg leading-8 text-soft sm:mt-10 sm:text-xl sm:leading-9">
-              Here are six ways to do that. <span className="text-sky">Blue light is the AI working.</span> <span className="text-peach">Warm light is what somebody pays for.</span>
+              Here are six jobs businesses already pay well for. <span className="text-sky">Blue light is the AI working.</span> <span className="text-peach">Warm light is what somebody pays for.</span>
             </p>
           </div>
         </section>
@@ -80,7 +81,7 @@ export default function HomePage() {
               <div className="max-w-[33rem]">
                 <h3 className={cn(telgraf.className, 'text-[clamp(29px,4.3vw,58px)] leading-[1.03] tracking-[-0.03em] text-balance')}>{p.title}</h3>
                 <p className="mt-4 text-lg leading-8 text-soft sm:mt-6">{p.summary}</p>
-                <p className="mt-4 leading-7 text-peach"><span className="font-semibold">Who pays:</span> {p.buyer}</p>
+                <p className="mt-4 leading-7 text-peach"><span className="font-semibold">Why it pays well:</span> {p.why}</p>
                 <Link href={`/playbooks/${p.slug}`} className="btn btn-quiet group mt-6">
                   Open the playbook
                   <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />

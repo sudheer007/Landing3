@@ -19,7 +19,7 @@ const geistMono = localFont({
 
 const BASE_URL = SITE_URL;
 const TITLE    = "Graycommit: make superintelligence earn you dollars";
-const DESC     = "Turn the AI subscription you already pay for into paid work: six jobs people need done, the prompts and steps, and a first message to send. Free, with no income promises.";
+const DESC     = "Turn the AI subscription you already pay for into paid work: ads, posts, sales pages, emails, books and bids. Free playbooks, with no income promises.";
 
 export const viewport: Viewport = { themeColor: "#05071a", colorScheme: "dark" };
 
