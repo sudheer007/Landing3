@@ -1,8 +1,21 @@
 # Graycommit
 
-> Graycommit makes Graycommit Go, a stock research app for Indian and US stocks. It provides data and tools for investors who do their own research. It does not give tips, recommendations or market calls.
+> Graycommit publishes free playbooks for doing paid, high-leverage work with an AI subscription people already have. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
+
+## Playbooks
+
+Each one says who pays, what to deliver, the steps, a starter prompt and what a person must check.
+
+- Turn messy spreadsheets into a monthly report: https://graycommit.com/playbooks/monthly-numbers-report
+- Write down how a business actually works: https://graycommit.com/playbooks/process-documents
+- Build the small tool nobody has time to build: https://graycommit.com/playbooks/small-internal-tools
+- Read all the reviews and report what customers want: https://graycommit.com/playbooks/customer-review-research
+- Turn one recording into a month of posts: https://graycommit.com/playbooks/recordings-to-content
+- Draft the proposal before the deadline: https://graycommit.com/playbooks/tender-and-proposal-drafts
 
 ## Graycommit Go
+
+The metadata system for your intelligence on public companies and ETFs.
 
 - Portfolio Watch (Pro): add up to 200 stocks you own or track. Once a day, after the market closes, the app lists what changed on them (price moves of 5% or more, results dates and results, dividends, splits, bonuses, shareholding changes, insider filings), each with its source and date. Alerts are in the app only.
 - Screener: 10 ready-made screens named by their filters; Pro users set their own filter values. About 543 Indian stocks (Nifty 500 and more) and the S&P 500.
@@ -18,6 +31,7 @@ Graycommit is not registered with SEBI as an investment adviser or research anal
 ## Links
 
 - Home: https://graycommit.com/
-- Pricing and FAQ: https://graycommit.com/pricing
+- Graycommit Go: https://graycommit.com/products/graycommit-go
+- Graycommit Go pricing and FAQ: https://graycommit.com/pricing
 - Android app: https://play.google.com/store/apps/details?id=com.graycommit.markets
 - Contact: info@graycommit.com

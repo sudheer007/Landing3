@@ -15,6 +15,10 @@ export const APP_SIGNUP_URL = 'https://markets.graycommit.com/login'
 export const appProUrl = (plan: 'premium_monthly' | 'premium_yearly') =>
   `${APP_SIGNUP_URL}?next=subscribe&plan=${plan}`
 
+/** Graycommit Go's page, and its one-line description wherever the product is listed. */
+export const GO_PATH = '/products/graycommit-go'
+export const GO_TAGLINE = 'The metadata system for your intelligence on public companies and ETFs.'
+
 export const COMPANY_NAME = 'Ritlo Technologies Private Limited'
 
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.graycommit.markets'

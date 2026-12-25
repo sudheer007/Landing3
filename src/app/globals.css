@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 222 47% 3%;
-    --foreground: 210 40% 98%;
-    --card: 222 40% 5%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 40% 5%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 3%;
-    --secondary: 217 32% 10%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 32% 10%;
-    --muted-foreground: 215 20% 55%;
-    --accent: 217 32% 10%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 32% 10%;
-    --input: 217 32% 10%;
-    --ring: 212 97% 87%;
+    --background: 0 0% 100%;
+    --foreground: 215 27% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 27% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 27% 9%;
+    --primary: 217 91% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 21% 95%;
+    --secondary-foreground: 215 27% 9%;
+    --muted: 210 21% 95%;
+    --muted-foreground: 214 13% 34%;
+    --accent: 210 21% 95%;
+    --accent-foreground: 215 27% 9%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 14% 85%;
+    --input: 213 14% 85%;
+    --ring: 217 91% 46%;
     --radius: 0.5rem;
   }
   * { @apply border-border; }
@@ -32,14 +32,14 @@
 
 @layer components {
   /* Body text of the /learn articles (no typography plugin on this site). */
-  .learn-prose { @apply text-base leading-7 text-slate-300; }
-  .learn-prose h2 { @apply mt-12 mb-4 text-2xl font-bold tracking-tight text-white; }
+  .learn-prose { @apply text-base leading-7 text-soft; }
+  .learn-prose h2 { @apply mt-12 mb-4 text-2xl font-bold tracking-tight text-ink; }
   .learn-prose h2:first-child { @apply mt-0; }
   .learn-prose p { @apply my-4; }
-  .learn-prose ul { @apply my-4 list-disc space-y-2 pl-6 marker:text-slate-500; }
-  .learn-prose ol { @apply my-4 list-decimal space-y-2 pl-6 marker:text-slate-500; }
-  .learn-prose strong { @apply font-semibold text-white; }
-  .learn-prose a { @apply text-emerald-300 underline underline-offset-4 hover:text-emerald-200; }
+  .learn-prose ul { @apply my-4 list-disc space-y-2 pl-6 marker:text-soft; }
+  .learn-prose ol { @apply my-4 list-decimal space-y-2 pl-6 marker:text-soft; }
+  .learn-prose strong { @apply font-semibold text-ink; }
+  .learn-prose a { @apply text-brand underline underline-offset-4 hover:text-ink; }
 }
 
 @layer utilities {
@@ -69,4 +69,9 @@
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

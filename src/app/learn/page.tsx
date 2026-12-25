@@ -18,13 +18,12 @@ export const metadata: Metadata = {
 
 export default function LearnIndexPage() {
   return (
-    <main className="min-h-screen bg-[#05070b] text-white">
-      <section className="relative overflow-hidden border-b border-white/10 pt-32 pb-14">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(16,185,129,0.12),transparent_30%),radial-gradient(circle_at_80%_15%,rgba(34,211,238,0.10),transparent_28%)]" />
+    <main className="min-h-screen bg-white text-ink">
+      <section className="relative overflow-hidden border-b border-line pt-32 pb-14">
         <div className="container relative mx-auto max-w-3xl px-4 lg:px-8">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-300">Learn</p>
+          <p className="text-sm font-semibold text-brand">Learn</p>
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Indian stock filings, in plain words</h1>
-          <p className="mt-6 text-lg leading-8 text-slate-300">
+          <p className="mt-6 text-lg leading-8 text-soft">
             Where companies publish what changed, how to read it, and how to keep up with the stocks you own.
           </p>
         </div>
@@ -35,13 +34,13 @@ export default function LearnIndexPage() {
           <Link
             key={a.slug}
             href={`/learn/${a.slug}`}
-            className="block rounded-lg border border-white/10 bg-white/[0.03] p-6 transition hover:border-emerald-300/30"
+            className="block rounded-lg border border-line bg-white p-6 transition hover:border-brand"
           >
-            <h2 className="text-xl font-semibold text-white">{a.h1}</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-400">{a.summary}</p>
+            <h2 className="text-xl font-semibold text-ink">{a.h1}</h2>
+            <p className="mt-2 text-sm leading-6 text-soft">{a.summary}</p>
           </Link>
         ))}
-        <SebiDisclaimer className="pt-6 text-slate-400" />
+        <SebiDisclaimer className="pt-6 text-soft" />
       </section>
     </main>
   )

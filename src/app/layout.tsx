@@ -5,7 +5,6 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CarryUtm } from "@/components/carry-utm";
 import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, YOUTUBE_URL } from "@/lib/site";
-import { FAQS, FAQ_SCHEMA_COUNT } from "@/lib/faq";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -19,8 +18,8 @@ const geistMono = localFont({
 });
 
 const BASE_URL = SITE_URL;
-const TITLE    = "Graycommit Go: stock screener for NSE and US stocks";
-const DESC     = "Know what changed on your stocks today. Portfolio Watch lists results, dividends, holding changes, insider filings and 5% price moves, with sources. Plus a stock screener. No tips.";
+const TITLE    = "Graycommit: put your AI subscription to paid work";
+const DESC     = "Playbooks for turning the AI subscription you already have into work people pay for: who buys it, the steps, a prompt to copy and what to check yourself.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -33,21 +32,18 @@ export const metadata: Metadata = {
   description: DESC,
 
   keywords: [
-    "stock screener India",
-    "NSE stock screener",
-    "institutional holding",
-    "stock research app",
-    "fundamental analysis",
-    "technical indicators",
-    "portfolio tracker India",
-    "Graycommit Go",
+    "make money with AI subscription",
+    "AI side income",
+    "AI freelancing playbooks",
+    "high leverage AI work",
+    "Graycommit",
   ],
 
   authors:     [{ name: "Graycommit", url: BASE_URL }],
   creator:     "Graycommit",
   publisher:   "Graycommit",
-  category:    "Finance",
-  applicationName: "Graycommit Go",
+  category:    "Business",
+  applicationName: "Graycommit",
 
   robots: {
     index:          true,
@@ -111,7 +107,7 @@ const jsonLd = [
       width:        512,
       height:       512,
     },
-    description: "Graycommit builds data and research tools for investors. Its product is Graycommit Go, a stock research app for Indian and US stocks.",
+    description: "Graycommit publishes playbooks for doing paid work with an AI subscription, and makes Graycommit Go, a research app for Indian and US stocks.",
     contactPoint: {
       "@type":       "ContactPoint",
       contactType:   "customer support",
@@ -129,60 +125,11 @@ const jsonLd = [
     name:            "Graycommit",
     publisher:       { "@id": `${BASE_URL}/#organization` },
   },
-
-  // ── SoftwareApplication (Graycommit Go) ─────────────────
-  {
-    "@context":           "https://schema.org",
-    "@type":              "SoftwareApplication",
-    "@id":                `${BASE_URL}/#product`,
-    name:                 "Graycommit Go",
-    applicationCategory:  "FinanceApplication",
-    applicationSubCategory: "StockScreener",
-    operatingSystem:      "Web, Android",
-    url:                  BASE_URL,
-    description:          DESC,
-    offers: [
-      {
-        "@type":         "Offer",
-        name:            "Free",
-        price:           "0",
-        priceCurrency:   "INR",
-      },
-      {
-        "@type":         "Offer",
-        name:            "Pro Monthly",
-        price:           "499",
-        priceCurrency:   "INR",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: "499", priceCurrency: "INR", billingDuration: "P1M" },
-        description:     "Billed monthly through Razorpay. Cancel any time.",
-      },
-      {
-        "@type":         "Offer",
-        name:            "Pro Yearly",
-        price:           "2499",
-        priceCurrency:   "INR",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: "2499", priceCurrency: "INR", billingDuration: "P1Y" },
-        description:     "Billed yearly through Razorpay. Cancel any time.",
-      },
-    ],
-    creator: { "@id": `${BASE_URL}/#organization` },
-  },
-
-  // ── FAQ (Pricing) — same words as the visible FAQ ───────
-  {
-    "@context": "https://schema.org",
-    "@type":    "FAQPage",
-    mainEntity: FAQS.slice(0, FAQ_SCHEMA_COUNT).map(({ q, a }) => ({
-      "@type": "Question",
-      name:    q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  },
 ];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en-IN" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="format-detection"  content="telephone=no, date=no, email=no, address=no" />
         {/* Structured data — all schemas in one array for efficiency */}

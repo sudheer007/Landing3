@@ -1,7 +1,7 @@
 import { SEBI_DISCLAIMER } from '@/lib/site'
 
 /**
- * Pricing FAQ. The first five also feed the FAQPage JSON-LD in layout.tsx,
+ * Pricing FAQ. The first five also feed the FAQPage JSON-LD in pricing/layout.tsx,
  * so the structured data always matches the visible page word for word.
  * Every answer must be true of the shipped app; check before editing.
  */

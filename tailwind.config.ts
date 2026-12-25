@@ -10,6 +10,13 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Graycommit palette: logo blue, ink and cool greys.
+        ink: "#10151c",
+        soft: "#4a5461",
+        line: "#d3d8de",
+        wash: "#eef1f4",
+        brand: "#0a5be0",
+        night: "#0e1420",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },

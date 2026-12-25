@@ -1,4 +1,16 @@
 import type { Metadata } from "next"
+import { FAQS, FAQ_SCHEMA_COUNT } from "@/lib/faq"
+
+/** Same words as the visible FAQ on this page. */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.slice(0, FAQ_SCHEMA_COUNT).map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+}
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -12,5 +24,10 @@ export const metadata: Metadata = {
 }
 
 export default function PricingLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      {children}
+    </>
+  )
 }

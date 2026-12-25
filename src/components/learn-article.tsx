@@ -15,24 +15,23 @@ export function LearnArticlePage({
 }) {
   const article = learnArticle(slug)
   return (
-    <main className="min-h-screen bg-[#05070b] text-white">
-      <section className="relative overflow-hidden border-b border-white/10 pt-32 pb-14">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(16,185,129,0.12),transparent_30%),radial-gradient(circle_at_80%_15%,rgba(34,211,238,0.10),transparent_28%)]" />
+    <main className="min-h-screen bg-white text-ink">
+      <section className="relative overflow-hidden border-b border-line pt-32 pb-14">
         <div className="container relative mx-auto max-w-3xl px-4 lg:px-8">
           <Link
             href="/learn"
-            className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-300 hover:text-emerald-200"
+            className="text-sm font-semibold text-brand hover:text-ink"
           >
             Learn
           </Link>
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{article.h1}</h1>
-          <p className="mt-6 text-lg leading-8 text-slate-300">{intro}</p>
+          <p className="mt-6 text-lg leading-8 text-soft">{intro}</p>
         </div>
       </section>
 
       <article className="learn-prose container mx-auto max-w-3xl px-4 py-14 lg:px-8">{children}</article>
 
-      <section className="border-t border-white/10 py-16 text-center">
+      <section className="border-t border-line py-16 text-center">
         <div className="container mx-auto max-w-2xl px-4">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Start free. Upgrade when it&apos;s worth it.</h2>
           <div className="mt-6 flex flex-col items-center gap-3">
@@ -41,11 +40,11 @@ export function LearnArticlePage({
                 Start free
               </Link>
             </Button>
-            <Link href="/pricing" className="text-sm text-slate-400 underline-offset-4 hover:text-white hover:underline">
+            <Link href="/pricing" className="text-sm text-soft underline-offset-4 hover:text-ink hover:underline">
               See what Pro includes
             </Link>
           </div>
-          <SebiDisclaimer className="mx-auto mt-8 max-w-xl text-slate-400" />
+          <SebiDisclaimer className="mx-auto mt-8 max-w-xl text-soft" />
         </div>
       </section>
     </main>

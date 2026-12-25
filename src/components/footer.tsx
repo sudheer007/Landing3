@@ -1,15 +1,16 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { telgraf } from '@/app/fonts/fonts'
-import { COMPANY_NAME, CONTACT_EMAIL, DELETE_ACCOUNT_URL, INSTAGRAM_URL, YOUTUBE_URL } from '@/lib/site'
+import { COMPANY_NAME, CONTACT_EMAIL, DELETE_ACCOUNT_URL, GO_PATH, INSTAGRAM_URL, YOUTUBE_URL } from '@/lib/site'
 import { SebiDisclaimer } from '@/components/sebi-disclaimer'
 import { cn } from '@/lib/utils'
 
 const LINKS = {
-  Product: [
-    { label: 'Features',             href: '/#features'     },
-    { label: 'Pricing',              href: '/pricing'       },
-    { label: 'FAQ',                  href: '/pricing#faq'   },
+  Explore: [
+    { label: 'Playbooks',            href: '/#playbooks'    },
+    { label: 'Graycommit Go',        href: GO_PATH          },
+    { label: 'Go pricing',           href: '/pricing'       },
+    { label: 'Go FAQ',               href: '/pricing#faq'   },
     { label: 'Learn',                href: '/learn'         },
   ],
   Legal: [
@@ -27,7 +28,7 @@ const LINKS = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] bg-[#030507]">
+    <footer className="border-t border-line bg-wash text-ink">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
 
         {/* Top row */}
@@ -36,10 +37,10 @@ export function Footer() {
           <div className="max-w-xs">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <Image src="/logo.png" alt="Graycommit" width={26} height={26} />
-              <span className={cn(telgraf.className, 'text-[16px] tracking-tight text-white')}>Graycommit</span>
+              <span className={cn(telgraf.className, 'text-[16px] tracking-tight text-ink')}>Graycommit</span>
             </Link>
-            <p className="text-sm leading-6 text-zinc-500">
-              Graycommit Go: stock research tools for Indian investors.
+            <p className="text-sm leading-6 text-soft">
+              Paid work from the AI subscription you already have. Makers of Graycommit Go.
             </p>
           </div>
 
@@ -47,13 +48,13 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             {Object.entries(LINKS).map(([group, items]) => (
               <div key={group}>
-                <h4 className="font-mono text-[10px] font-semibold tracking-[0.15em] text-zinc-500 uppercase mb-4">{group}</h4>
+                <h4 className="text-sm font-semibold mb-4">{group}</h4>
                 <ul className="space-y-3">
                   {items.map((item) => (
                     <li key={item.label}>
                       <Link
                         href={item.href}
-                        className="text-sm text-zinc-400 transition hover:text-zinc-200"
+                        className="text-sm text-soft hover:text-ink"
                         {...(item.href.startsWith('http') ? { target:'_blank', rel:'noopener noreferrer' } : {})}
                       >
                         {item.label}
@@ -67,9 +68,9 @@ export function Footer() {
         </div>
 
         {/* Bottom bar: the SEBI notice is on every page */}
-        <div className="mt-14 border-t border-white/[0.06] pt-8 space-y-4">
-          <SebiDisclaimer className="max-w-3xl text-zinc-400" />
-          <p className="font-mono text-[11px] text-zinc-500">
+        <div className="mt-14 border-t border-line pt-8 space-y-4">
+          <SebiDisclaimer className="max-w-3xl text-soft" />
+          <p className="text-[13px] text-soft">
             © {new Date().getFullYear()} Graycommit. Operated by {COMPANY_NAME}. All rights reserved.
           </p>
         </div>
