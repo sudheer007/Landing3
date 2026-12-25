@@ -35,7 +35,7 @@ const showcaseTabs = [
 
 /** A grey placeholder bar standing in for a value in the illustrations. */
 function Bar({ w = 'w-10', className }: { w?: string; className?: string }) {
-  return <span aria-hidden className={cn('inline-block h-2 rounded-full bg-sky/20 align-middle', w, className)} />
+  return <span aria-hidden className={cn('inline-block h-2 rounded-full bg-ink/25 align-middle', w, className)} />
 }
 
 function Chip({ children }: { children: React.ReactNode }) {
@@ -48,7 +48,7 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 export function WindowFrame({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-[28px] bg-void shadow-[0_40px_90px_-30px_rgba(5,7,26,0.9)]">
+    <div className="night overflow-hidden rounded-[20px]">
       <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
         <span className="text-[15px] font-semibold text-fg">{title}</span>
         <span className="text-[13px] text-soft">Illustration</span>
@@ -69,7 +69,7 @@ function ResultRows({ cols, rows = 5 }: { cols: string[]; rows?: number }) {
       {Array.from({ length: rows }).map((_, r) => (
         <div key={r} className="grid gap-3 px-5 py-3" style={{ gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }}>
           {cols.map((c, i) => (
-            <Bar key={c} w={i === 0 ? 'w-14' : r % 2 ? 'w-8' : 'w-10'} className={i === 0 ? 'bg-sky/40' : undefined} />
+            <Bar key={c} w={i === 0 ? 'w-14' : r % 2 ? 'w-8' : 'w-10'} className={i === 0 ? 'bg-ink/55' : undefined} />
           ))}
         </div>
       ))}
@@ -83,7 +83,7 @@ export function WatchAlerts() {
     <ul className="divide-y divide-line">
       {watchRows.map(({ what, source }, i) => (
         <li key={what} className="flex items-start gap-3 px-4 py-3">
-          <span className="w-12 shrink-0 pt-1.5"><Bar w={i % 2 ? 'w-10' : 'w-12'} className="block bg-sky/40" /></span>
+          <span className="w-12 shrink-0 pt-1.5"><Bar w={i % 2 ? 'w-10' : 'w-12'} className="block bg-ink/55" /></span>
           <div className="min-w-0">
             <div className="text-[15px] font-medium leading-6 text-fg">{what}</div>
             <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[13px] leading-5 text-soft">
@@ -118,7 +118,7 @@ function ShowcaseScreener() {
       <div className="p-5 space-y-4">
         <div className="flex flex-wrap gap-2">
           {['ROE ≥ 18%, debt/equity ≤ 80', 'P/E ≤ 15, P/B ≤ 2.5', 'RSI ≤ 35', 'Dividend yield ≥ 3%', 'Within 3% of 52-week high'].map((s, i) => (
-            <span key={s} className={cn('rounded-full border px-3 py-1 text-xs', i === 0 ? 'border-sky text-sky' : 'border-line text-soft')}>{s}</span>
+            <span key={s} className={cn('rounded-full border px-3 py-1 text-xs', i === 0 ? 'border-ink text-ink' : 'border-line text-soft')}>{s}</span>
           ))}
         </div>
         <p className="text-[13px] leading-5 text-soft">Every ready-made screen is named by its filters. With Pro, change any value and run your own.</p>
@@ -140,7 +140,7 @@ function ShowcaseStock() {
       <div className="p-5 grid gap-4 sm:grid-cols-2">
         {sections.map(([title, items]) => (
           <div key={title} className="rounded-2xl border border-line bg-panel p-4">
-            <div className="mb-3 text-[15px] font-semibold text-sky">{title}</div>
+            <div className="mb-3 text-[15px] font-semibold text-ink">{title}</div>
             <div className="space-y-2">
               {items.map((it) => (
                 <div key={it} className="flex items-center justify-between gap-3">
@@ -167,7 +167,7 @@ function ShowcaseOwnership() {
         {['Held by institutions', 'Held by insiders', 'Largest institutional holder'].map((l) => (
           <div key={l} className="rounded-2xl border border-line bg-panel p-4">
             <div className="text-[13px] leading-5 text-soft mb-2">{l}</div>
-            <Bar w="w-20" className="h-3 bg-sky/35" />
+            <Bar w="w-20" className="h-3 bg-ink/45" />
           </div>
         ))}
       </div>
@@ -221,7 +221,7 @@ export function GoShowcase() {
             onClick={() => setActive(i)}
             className={cn(
               'min-h-11 rounded-full px-5 text-left text-[15px] font-medium transition-colors lg:rounded-[22px] lg:px-6 lg:py-4 lg:text-lg lg:font-semibold',
-              active === i ? 'bg-fg text-ink' : 'bg-void/25 text-fg hover:bg-void/45'
+              active === i ? 'bg-ink text-white' : 'bg-sheet text-fg hover:bg-paper'
             )}
           >
             {name}

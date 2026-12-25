@@ -3,8 +3,6 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { GoRecord } from '@/components/go-record'
 import { GoShowcase } from '@/components/go-showcase'
-import { LightField } from '@/components/light-field'
-import { LitText } from '@/components/lit-text'
 import { order } from '@/components/order'
 import { Reveal } from '@/components/reveal'
 import { SebiDisclaimer } from '@/components/sebi-disclaimer'
@@ -89,7 +87,7 @@ const h2 = cn(telgraf.className, 'h2')
 
 function StartFree() {
   return (
-    <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-warm">
+    <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
       Start free
       <ArrowUpRight aria-hidden className="h-4 w-4" />
     </Link>
@@ -101,36 +99,34 @@ export default function GraycommitGoPage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="relative overflow-hidden">
-        {/* On phones the light fills the first screen, between the words and the record. */}
-        <LightField shape="surface" layout="behind" className="h-[100svh] lg:h-full" />
-        <div className="wrap relative grid min-h-[100svh] items-center gap-44 pb-20 pt-28 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-          <div className="scrim relative">
-            <p className="text-xl font-semibold text-sky">Graycommit Go</p>
-            <h1 className={cn(telgraf.className, 'mt-4 text-[clamp(31px,4.5vw,66px)] leading-[1] tracking-[-0.035em] text-balance')}>
+      <section>
+        <div className="wrap grid items-center gap-14 pb-24 pt-32 lg:min-h-[100svh] lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-20 lg:pt-28">
+          <div>
+            <p className="text-2xl font-semibold">Graycommit Go</p>
+            <h1 className={cn(telgraf.className, 'mt-4 text-[clamp(38px,5.4vw,80px)] leading-[0.95] tracking-[-0.05em] text-ink')}>
               <span className="sm:whitespace-nowrap">Institutional-grade</span> intelligence for markets
             </h1>
-            <p className="mt-6 max-w-lg text-xl leading-9">{GO_TAGLINE}</p>
+            <p className="mt-6 max-w-lg text-xl font-medium leading-8">{GO_TAGLINE}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <StartFree />
-              <Link href="/pricing" className="btn btn-quiet">Pro is {PRICES.monthly} a month</Link>
+              <Link href="/pricing" className="btn btn-line">Pro is {PRICES.monthly} a month</Link>
             </div>
             <p className="mt-4 text-soft">Free plan, no card needed</p>
             <SebiDisclaimer className="mt-4 max-w-lg text-soft" />
           </div>
-          <GoRecord heading="h2" className="bg-void/85" />
+          <GoRecord heading="h2" />
         </div>
       </section>
 
-      <section className="py-24 lg:py-36">
+      <section className="pb-24 lg:pb-36 lg:pt-12">
         <div className="wrap">
-          <LitText className={h2} text="The price is one field. This is the rest of the record." />
+          <h2 className={cn(h2, 'max-w-[13em]')}>The price is one field. This is the rest of the record.</h2>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-soft sm:text-xl sm:leading-9">
             Metadata is everything known about a company around its share price: who owns it, what it filed, when it reports and how it compares with its sector. Go keeps it in one place so you can sort it, filter it and see what changed.
           </p>
-          <Reveal as="dl" each className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(([title, text], i) => (
-              <div key={title} style={order(i * 1.4)} className="record-row pt-6">
+              <div key={title} style={order(i)} className="rule pt-6">
                 <dt className="text-xl font-semibold">{title}</dt>
                 <dd className="mt-3 leading-7 text-soft">{text}</dd>
               </div>
@@ -139,29 +135,29 @@ export default function GraycommitGoPage() {
         </div>
       </section>
 
-      <section id="screens" className="scroll-mt-16 bg-ultra py-24 lg:py-32">
+      <section id="screens" className="scroll-mt-16 bg-wash py-24 lg:py-32">
         <div className="wrap">
-          <Reveal><h2 className={h2}>One screen for each question you ask</h2></Reveal>
+          <h2 className={h2}>One screen for each question you ask</h2>
           <div className="mt-12"><GoShowcase /></div>
         </div>
       </section>
 
       <section className="py-24 lg:py-36">
         <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <Reveal>
+          <div>
             <h2 className={h2}>Data, not tips</h2>
             <p className="mt-6 max-w-lg text-lg leading-8 text-soft sm:text-xl sm:leading-9">
               Go is for investors who make their own decisions. We give you the numbers and the tools. We don’t tell you what to trade.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <StartFree />
-              <Link href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">Get the Android app</Link>
+              <Link href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-line">Get the Android app</Link>
             </div>
             <SebiDisclaimer className="mt-5 max-w-lg text-soft" />
-          </Reveal>
-          <Reveal as="dl" each>
+          </div>
+          <Reveal>
             {FACTS.map(([t, d], i) => (
-              <div key={t} style={order(i * 1.6)} className="record-row grid gap-x-8 gap-y-1 py-7 sm:grid-cols-[11rem_1fr]">
+              <div key={t} style={order(i)} className="rule grid gap-x-8 gap-y-1 py-7 sm:grid-cols-[11rem_1fr]">
                 <dt className="text-lg font-semibold">{t}</dt>
                 <dd className="text-lg leading-8 text-soft">{d}</dd>
               </div>

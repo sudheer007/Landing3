@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CarryUtm } from "@/components/carry-utm";
+import { LIVE_QUERY } from "@/components/story/beats";
 import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, YOUTUBE_URL } from "@/lib/site";
 
 const geistSans = localFont({
@@ -18,10 +19,10 @@ const geistMono = localFont({
 });
 
 const BASE_URL = SITE_URL;
-const TITLE    = "Graycommit: make superintelligence earn you dollars";
-const DESC     = "Turn the AI subscription you already pay for into paid work: ads, posts, sales pages, emails, books and bids. Free playbooks, with no income promises.";
+const TITLE    = "Graycommit: get paid for ads and content made with AI";
+const DESC     = "Make ads and content for businesses with the AI subscription you already pay for. Two free playbooks and a first message to send, with no income promises.";
 
-export const viewport: Viewport = { themeColor: "#05071a", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#f6f7fb", colorScheme: "light" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -34,10 +35,11 @@ export const metadata: Metadata = {
   description: DESC,
 
   keywords: [
-    "make money with AI subscription",
-    "AI side income",
-    "AI freelancing playbooks",
-    "high leverage AI work",
+    "make ads with AI",
+    "make content with AI",
+    "get paid for AI ads",
+    "AI content for businesses",
+    "earn with an AI subscription",
     "Graycommit",
   ],
 
@@ -96,11 +98,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Lets globals.css hide things until they scroll into view, but only while the
- * page's JavaScript is alive: if it hasn't started after five seconds,
- * everything is shown. The header sets `data-ready` when it starts.
+ * Pins the homepage story before the first paint, when motion is welcome and
+ * the screen has room (story.css, `.live`). If the page's JavaScript hasn't
+ * started after five seconds, the story becomes an ordinary page again. The
+ * header sets `data-ready` when it starts.
  */
-const MOTION_FLAG = `(function(d){d.classList.add('js');setTimeout(function(){if(!('ready' in d.dataset))d.classList.remove('js')},5000)})(document.documentElement)`;
+const LIVE_FLAG = `(function(d){if(window.WebGLRenderingContext&&matchMedia('${LIVE_QUERY}').matches)d.classList.add('live');setTimeout(function(){if(!('ready' in d.dataset))d.classList.remove('live')},5000)})(document.documentElement)`;
 
 const jsonLd = [
   // ── Organization ────────────────────────────────────────
@@ -116,7 +119,7 @@ const jsonLd = [
       width:        512,
       height:       512,
     },
-    description: "Graycommit publishes playbooks for doing paid work with an AI subscription, and makes Graycommit Go, a research app for Indian and US stocks.",
+    description: "Graycommit teaches people to make ads and content for businesses with AI, and makes Graycommit Go, a research app for Indian and US stocks.",
     contactPoint: {
       "@type":       "ContactPoint",
       contactType:   "customer support",
@@ -141,7 +144,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-IN" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="format-detection"  content="telephone=no, date=no, email=no, address=no" />
-        <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} />
+        <script dangerouslySetInnerHTML={{ __html: LIVE_FLAG }} />
         {/* Structured data — all schemas in one array for efficiency */}
         <script
           type="application/ld+json"

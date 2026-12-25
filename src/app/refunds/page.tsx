@@ -67,7 +67,7 @@ export default function RefundPolicy() {
                 <h2 className="text-xl font-bold mb-4">Contact Us</h2>
                 <p className="text-soft">
                   For any questions about our refund policy, please contact us at{" "}
-                  <a href="mailto:info@graycommit.com" className="text-sky underline hover:text-fg">
+                  <a href="mailto:info@graycommit.com" className="text-ink underline hover:text-fg">
                     info@graycommit.com
                   </a>
                 </p>

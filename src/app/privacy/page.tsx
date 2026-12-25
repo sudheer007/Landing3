@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
                   </p>
                   <p>
                     For more insight, you may also want to read terms and conditions of razorpay on{" "}
-                    <a href="https://razorpay.com" className="text-sky underline hover:text-fg" target="_blank" rel="noopener noreferrer">
+                    <a href="https://razorpay.com" className="text-ink underline hover:text-fg" target="_blank" rel="noopener noreferrer">
                       https://razorpay.com
                     </a>
                   </p>
@@ -85,7 +85,7 @@ export default function PrivacyPolicy() {
                 <div className="space-y-4 text-soft">
                   <p>
                     If you would like to: access, correct, amend or delete any personal information we have about you, register a complaint, or simply want more information contact our Privacy Compliance Officer at{" "}
-                    <a href="mailto:info@graycommit.com" className="text-sky underline hover:text-fg">
+                    <a href="mailto:info@graycommit.com" className="text-ink underline hover:text-fg">
                       info@graycommit.com
                     </a>
                   </p>

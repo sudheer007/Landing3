@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { ArrowUpRight, Check } from "lucide-react"
-import { LightField } from "@/components/light-field"
 import { order } from "@/components/order"
 import { Reveal } from "@/components/reveal"
 import { SebiDisclaimer } from "@/components/sebi-disclaimer"
@@ -46,7 +45,7 @@ const tiers = [
     price: "₹0",
     period: "forever",
     description: "Try the screener and the stock pages before you pay.",
-    look: "border border-line bg-panel text-fg",
+    look: "sheet",
     cta: "Start free",
     href: APP_SIGNUP_URL,
     features: FREE_FEATURES,
@@ -56,7 +55,7 @@ const tiers = [
     price: PRICES.monthly,
     period: "/ month",
     description: "Everything in Free, plus Portfolio Watch and the other Pro tools.",
-    look: "bg-ultra text-fg",
+    look: "on-ink",
     cta: "Get Pro",
     href: appProUrl("premium_monthly"),
     features: PRO_FEATURES,
@@ -66,7 +65,7 @@ const tiers = [
     price: PRICES.yearly,
     period: "/ year",
     description: "The same Pro, billed once a year. That's about ₹208 a month.",
-    look: "bg-gradient-to-br from-peach to-coral text-ink",
+    look: "night",
     cta: "Get Pro yearly",
     href: appProUrl("premium_yearly"),
     features: PRO_FEATURES,
@@ -85,18 +84,17 @@ const h2 = cn(telgraf.className, "h2")
 export default function PricingPage() {
   return (
     <main>
-      <section className="relative overflow-hidden pb-24 pt-32 lg:pb-36 lg:pt-44">
-        <LightField shape="surface" layout="behind" className="h-[90svh]" />
-        <div className="wrap relative">
-          <p className="text-xl font-semibold text-sky">Graycommit Go pricing</p>
-          <h1 className={cn(telgraf.className, "mt-4 text-[clamp(32px,5.6vw,82px)] leading-none tracking-[-0.035em] text-balance")}>Free to research. Pro to watch.</h1>
+      <section className="pb-24 pt-32 lg:pb-36 lg:pt-40">
+        <div className="wrap">
+          <p className="text-2xl font-semibold">Graycommit Go pricing</p>
+          <h1 className={cn(telgraf.className, "mt-4 max-w-[9em] text-[clamp(42px,8vw,124px)] leading-[0.92] tracking-[-0.055em] text-ink")}>Free to research. Pro to watch.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-soft sm:text-xl sm:leading-9">
             Start free. Pro is {PRICES.monthly} a month or {PRICES.yearly} a year, paid through Razorpay. Cancel any time in the app.
           </p>
 
-          <Reveal each className="mt-14 grid gap-4 lg:grid-cols-3">
+          <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {tiers.map((tier, i) => (
-              <div key={tier.name} style={order(i * 1.6)} className={cn("flex flex-col rounded-[28px] p-6 sm:p-9", tier.look, i === 0 && "!bg-void/85")}>
+              <div key={tier.name} className={cn("flex flex-col p-6 sm:p-9", tier.look)}>
                 <h2 className="text-xl font-semibold">{tier.name}</h2>
                 <p className="mt-5 flex items-baseline gap-2">
                   <span className={cn(telgraf.className, "text-[52px] leading-none tracking-[-0.03em]")}>{tier.price}</span>
@@ -104,7 +102,7 @@ export default function PricingPage() {
                 </p>
                 <p className="mt-5 leading-7">{tier.description}</p>
 
-                <ul className={cn("mt-7 flex-1 space-y-3 border-t pt-7", i === 2 ? "border-ink/30" : "border-white/25")}>
+                <ul className="mt-7 flex-1 space-y-3 border-t border-line pt-7">
                   {tier.features.map((feature, n) => {
                     // Lead each Pro card with Portfolio Watch, the reason to pay.
                     const lead = tier.features === PRO_FEATURES && n === 0
@@ -121,22 +119,22 @@ export default function PricingPage() {
                   href={tier.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn("btn mt-9 w-full", i === 2 ? "bg-ink text-fg hover:bg-deep" : "btn-warm")}
+                  className={cn("btn mt-9 w-full", i === 0 ? "btn-ink" : "bg-white text-night hover:bg-wash hover:text-fg")}
                 >
                   {tier.cta}
                   <ArrowUpRight aria-hidden className="h-4 w-4" />
                 </Link>
               </div>
             ))}
-          </Reveal>
+          </div>
           <SebiDisclaimer className="mt-8 max-w-3xl text-soft" />
         </div>
       </section>
 
       <section className="pb-24 lg:pb-36">
-        <Reveal as="dl" each className="wrap grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal className="wrap grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((f, i) => (
-            <div key={f.title} style={order(i * 1.4)} className="record-row pt-6">
+            <div key={f.title} style={order(i)} className="rule pt-6">
               <dt className="text-xl font-semibold">{f.title}</dt>
               <dd className="mt-3 leading-7 text-soft">{f.text}</dd>
             </div>
@@ -144,37 +142,37 @@ export default function PricingPage() {
         </Reveal>
       </section>
 
-      <section id="faq" className="scroll-mt-16 bg-deep py-24 lg:py-36">
+      <section id="faq" className="scroll-mt-16 bg-wash py-24 lg:py-36">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <h2 className={cn(h2, "lg:sticky lg:top-28 lg:self-start")}>Questions</h2>
-          <dl>
+          <dl className="divide-y divide-line">
             {FAQS.map((item) => (
-              <Reveal key={item.q} className="border-t border-line py-7">
+              <div key={item.q} className="py-7 first:pt-0 lg:first:pt-2">
                 <dt className="text-xl font-semibold">{item.q}</dt>
-                <dd className="mt-2 max-w-2xl text-lg leading-8 text-soft">
+                <dd className="mt-2 max-w-2xl text-lg leading-8">
                   {item.a}
                   {item.q === 'Can I get a refund?' && (
-                    <> <Link href="/refunds" className="text-sky underline underline-offset-4 hover:text-fg">Read the Refund Policy</Link>.</>
+                    <> <Link href="/refunds" className="text-ink underline underline-offset-4 hover:text-fg">Read the Refund Policy</Link>.</>
                   )}
                 </dd>
-              </Reveal>
+              </div>
             ))}
           </dl>
         </div>
       </section>
 
       <section className="py-24 lg:py-36">
-        <Reveal className="wrap">
+        <div className="wrap">
           <h2 className={h2}>Start free. Upgrade when it’s worth it.</h2>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-warm">
+            <Link href={APP_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
               Start free
               <ArrowUpRight aria-hidden className="h-4 w-4" />
             </Link>
-            <Link href={GO_PATH} className="btn btn-quiet">See what Go does</Link>
+            <Link href={GO_PATH} className="btn btn-line">See what Go does</Link>
           </div>
           <SebiDisclaimer className="mt-6 max-w-xl text-soft" />
-        </Reveal>
+        </div>
       </section>
     </main>
   )

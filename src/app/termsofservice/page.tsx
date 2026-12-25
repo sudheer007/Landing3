@@ -71,7 +71,7 @@ export default function TermsOfService() {
                 <h2 className="text-xl font-bold mb-4">CONTACT INFORMATION</h2>
                 <p className="text-soft">
                   Questions about the Terms of Service should be sent to us at{" "}
-                  <a href="mailto:info@graycommit.com" className="text-sky underline hover:text-fg">
+                  <a href="mailto:info@graycommit.com" className="text-ink underline hover:text-fg">
                     info@graycommit.com
                   </a>
                 </p>

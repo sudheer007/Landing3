@@ -24,21 +24,20 @@ export const metadata: Metadata = {
 export default function LearnIndexPage() {
   return (
     <main className="wrap pb-24 pt-32 lg:pb-36 lg:pt-44">
-      <p className="text-xl font-semibold text-sky">Learn</p>
-      <h1 className={cn(telgraf.className, 'h2 mt-4')}>Indian stock filings, in plain words</h1>
+      <h1 className={cn(telgraf.className, 'h2 max-w-[11em]')}>Indian stock filings, in plain words</h1>
       <p className="mt-6 max-w-2xl text-lg leading-8 text-soft sm:text-xl sm:leading-9">
         Where companies publish what changed, how to read it, and how to keep up with the stocks you own.
       </p>
 
-      <Reveal as="ul" each className="mt-14 lg:mt-20">
+      <Reveal as="ul" className="mt-14 lg:mt-20">
         {LEARN_ARTICLES.map((a, i) => (
-          <li key={a.slug} style={order(i * 1.4)} className="record-row">
+          <li key={a.slug} style={order(i)} className="rule">
             <Link href={`/learn/${a.slug}`} className="group flex items-center justify-between gap-8 py-8 lg:py-10">
               <span className="grid gap-x-16 gap-y-3 lg:grid-cols-[1fr_1fr] lg:items-baseline">
-                <span className="text-2xl font-semibold leading-8 text-balance transition-colors group-hover:text-sky">{a.h1}</span>
+                <span className="text-2xl font-semibold leading-8 text-balance transition-colors group-hover:text-ink">{a.h1}</span>
                 <span className="text-lg leading-8 text-soft">{a.summary}</span>
               </span>
-              <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-sky transition-transform duration-500 group-hover:translate-x-2" />
+              <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-ink transition-transform duration-500 group-hover:translate-x-2" />
             </Link>
           </li>
         ))}

@@ -10,21 +10,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Graycommit palette. Colour carries meaning: blue is the AI working,
-        // warm is money and the things you press to get there.
-        void: "#05071a",   // page ground
-        deep: "#0b1136",   // raised ground
-        ultra: "#1a2be0",  // full-strength field
-        logo: "#0f81fb",   // the logo's blue
-        sky: "#8accff",    // links and labels on dark
-        fg: "#f3f6ff",     // text on dark
-        soft: "#adb9dc",   // quieter text on dark
-        line: "rgba(160, 188, 255, 0.2)",
-        panel: "rgba(140, 170, 255, 0.07)",
-        coral: "#ff7a59",
-        peach: "#ffb87a",
-        dawn: "#ffe3c7",
-        ink: "#0a0e2c",    // text on warm grounds
+        // White paper and one blue ink. The values are in globals.css, where
+        // `.night` swaps them for the dark header and footer.
+        paper: "rgb(var(--paper) / <alpha-value>)",  // page ground
+        sheet: "rgb(var(--sheet) / <alpha-value>)",  // a sheet lying on it
+        wash: "rgb(var(--wash) / <alpha-value>)",    // thinned ink, for areas
+        ink: "rgb(var(--ink) / <alpha-value>)",      // titles, links, anything to press
+        fg: "rgb(var(--fg) / <alpha-value>)",        // text
+        soft: "rgb(var(--soft) / <alpha-value>)",    // quieter text
+        line: "rgb(var(--fg) / 0.16)",
+        panel: "rgb(var(--fg) / 0.05)",
+        night: "#0b0b14",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },

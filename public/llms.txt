@@ -1,25 +1,21 @@
 # Graycommit
 
-> Graycommit helps people earn from an AI subscription they already pay for: six jobs businesses already pay well for (ads, posts, sales pages, emails, books and bids), with free playbooks, and a free tool that writes the first message to a buyer. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
+> Graycommit helps people earn from an AI subscription they already pay for: two jobs businesses already pay well for, ads and content, with a free playbook for each and a free tool that writes the first message to a buyer. It also makes Graycommit Go, a research app for Indian and US stocks. It doesn't promise income, and Graycommit Go doesn't give tips, recommendations or market calls.
 
 ## Playbooks
 
-None needs code. Each one says who pays and why, what to deliver, the steps, a starter prompt, what a person must check and how the job can grow.
+Neither needs code. Each one says who pays and why, what to deliver, what the AI does, what a person must check, the steps, a starter prompt and where the job can go next.
 
 - Give a brand its next twenty ads: https://graycommit.com/playbooks/brand-campaigns
-- Turn one recording into a month of posts: https://graycommit.com/playbooks/recordings-to-content
-- Write the page where people decide to buy: https://graycommit.com/playbooks/sales-pages
-- Write the emails that bring customers back: https://graycommit.com/playbooks/sales-emails
-- Turn an expert’s talks into a book: https://graycommit.com/playbooks/expert-books
-- Draft the proposal before the deadline: https://graycommit.com/playbooks/tender-and-proposal-drafts
+- Turn one conversation into a month of posts: https://graycommit.com/playbooks/recordings-to-content
 
 ## Offer builder
 
 https://graycommit.com/#offer: pick a job, a buyer and a price, and copy a first message to send. It also shows how many jobs pay for the AI plan. That is arithmetic on the visitor's own figures, not a forecast.
 
-## The four levels
+## The example on the homepage
 
-Each level hands more of the hours to the AI: sell one result, sell it again to the next client, sell it every month, then sell the kit.
+One blue pen is sold in twenty ads (five reasons to buy, four versions of each), then its founder's four good lines become twenty posts. The pen, its brand and its founder are made up, to show the work.
 
 ## Graycommit Go
 

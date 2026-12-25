@@ -10,8 +10,8 @@ import { APP_SIGNUP_URL, GO_PATH } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const NAV = [
-  { label: 'Paid jobs',     href: '/#playbooks' },
-  { label: 'How it grows',  href: '/#levels' },
+  { label: 'Ads',           href: '/#ads' },
+  { label: 'Content',       href: '/#content' },
   { label: 'Graycommit Go', href: GO_PATH },
   { label: 'Go pricing',    href: '/pricing' },
   { label: 'Learn',         href: '/learn' },
@@ -35,6 +35,9 @@ function Cta({ className, onClick }: { className: string; onClick?: () => void }
   return <Link href={offer} className={className} onClick={onClick}>Write your first offer</Link>
 }
 
+const cta = 'btn bg-white text-night hover:bg-wash hover:text-white'
+
+/** A dark capsule that floats over every page, whatever colour is under it. */
 export function Header() {
   const [open, setOpen] = useState(false)
 
@@ -42,67 +45,66 @@ export function Header() {
   useEffect(() => { document.documentElement.dataset.ready = '' }, [])
 
   return (
-    <header data-open={open || undefined} className="site-header fixed inset-x-0 top-0 z-50 text-fg">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 pointer-events-none">
+      <div className={cn('night pointer-events-auto mx-auto max-w-[1320px] overflow-hidden', open ? 'rounded-[28px]' : 'rounded-full')}>
+        <div className="flex h-14 items-center justify-between pl-4 pr-2">
 
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0" onClick={() => setOpen(false)}>
-          <Image src="/logo.png" alt="" width={28} height={28} priority />
-          <span className={cn(telgraf.className, 'text-[17px] tracking-tight text-fg')}>
-            Graycommit
-          </span>
-        </Link>
+          {/* Logo */}
+          <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-full" onClick={() => setOpen(false)}>
+            <Image src="/logo.png" alt="" width={28} height={28} priority />
+            <span className={cn(telgraf.className, 'text-[17px] tracking-tight text-fg')}>
+              Graycommit
+            </span>
+          </Link>
 
-        {/* Desktop nav */}
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
-          {NAV.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="rounded-full px-3.5 py-2 text-[15px] font-medium text-soft transition-colors hover:text-fg"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          <Cta className="btn btn-warm min-h-10 px-5 text-[15px]" />
-        </div>
-
-        {/* Mobile toggle */}
-        <button
-          className="lg:hidden -mr-2 flex h-11 w-11 items-center justify-center text-fg"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-void lg:hidden">
-          <div className="mx-auto max-w-7xl space-y-1 px-5 py-4 sm:px-8">
+          {/* Desktop nav */}
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="block rounded-2xl px-3 py-3 text-lg font-medium text-fg hover:bg-panel"
+                className="rounded-full px-3.5 py-2 text-[15px] font-medium text-soft transition-colors hover:text-fg"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* CTA */}
+          <div className="hidden lg:block">
+            <Cta className={cn(cta, 'min-h-10 px-5 text-[15px]')} />
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            className="flex h-11 w-11 items-center justify-center rounded-full text-fg lg:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        {/* Mobile menu */}
+        {open && (
+          <nav aria-label="Main" className="max-h-[calc(100svh-6rem)] space-y-1 overflow-y-auto px-2 pb-3 lg:hidden">
+            {NAV.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="block rounded-2xl px-3 py-3 text-xl font-medium text-fg hover:bg-panel"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-            <div className="border-t border-line pt-3 pb-1">
-              <Cta className="btn btn-warm w-full" onClick={() => setOpen(false)} />
+            <div className="px-1 pt-3">
+              <Cta className={cn(cta, 'w-full')} onClick={() => setOpen(false)} />
             </div>
-          </div>
-        </div>
-      )}
-      <div aria-hidden className="page-progress absolute inset-x-0 -bottom-px hidden lg:block h-0.5 origin-left scale-x-0 bg-gradient-to-r from-logo via-sky to-peach" />
+          </nav>
+        )}
+      </div>
     </header>
   )
 }

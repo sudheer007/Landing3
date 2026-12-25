@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { CopyPrompt } from '@/components/copy-prompt'
-import { LevelSteps } from '@/components/levels'
-import { LightField } from '@/components/light-field'
 import { OfferBuilder } from '@/components/offer-builder'
 import { order } from '@/components/order'
 import { Reveal } from '@/components/reveal'
+import { AdTiles, PenPicture, PostTiles } from '@/components/story/tiles'
+import '@/components/story/story.css'
 import { telgraf } from '@/app/fonts/fonts'
 import { PLAYBOOKS, playbook } from '@/lib/playbooks'
 import { SITE_URL } from '@/lib/site'
@@ -36,94 +36,107 @@ const h2 = cn(telgraf.className, 'h2')
 export default async function PlaybookPage({ params }: Props) {
   const p = playbook((await params).slug)
   if (!p) notFound()
+  const ads = p.short === 'Ads'
   const next = PLAYBOOKS[(PLAYBOOKS.indexOf(p) + 1) % PLAYBOOKS.length]
+  const { again, monthly, kit } = p.growth
 
   return (
     <main>
-      <section className="relative overflow-hidden">
-        <LightField shape={p.shape} />
-        <div className="wrap relative flex min-h-[92svh] flex-col items-start justify-end pb-14 pt-24 lg:justify-center lg:pb-24">
-          <Link href="/#playbooks" className="group inline-flex min-h-11 items-center gap-2 text-soft transition-colors hover:text-fg">
-            <ArrowLeft aria-hidden className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            All six jobs
-          </Link>
-          <h1 className={cn(telgraf.className, 'mt-2 max-w-[36rem] text-[clamp(31px,4.9vw,68px)] leading-[1.02] tracking-[-0.03em] text-balance')}>{p.title}</h1>
-          <p className="mt-5 max-w-[32rem] text-lg leading-8 text-soft sm:mt-6 sm:text-xl sm:leading-9">{p.summary}</p>
-          <div className="mt-7 flex flex-wrap gap-2.5 sm:gap-3">
-            <a href="#offer" className="btn btn-warm">Write the message</a>
-            <a href="#prompt" className="btn btn-quiet">Get the prompt</a>
+      <section className={cn('relative overflow-hidden', ads ? 'world-office' : 'world-posts')}>
+        <div className="wrap relative flex min-h-[88svh] flex-col justify-between gap-12 pb-10 pt-28 lg:min-h-[92svh] lg:pb-14 lg:pt-36">
+          <h1 className={cn(telgraf.className, 'max-w-[9.4em] text-[clamp(46px,8.8vw,140px)] leading-[0.92] tracking-[-0.055em]')}>{p.title}</h1>
+          <PenPicture className="w-[86%] self-end drop-shadow-[6px_14px_10px_rgb(13_15_36/0.34)] sm:w-[60%] lg:absolute lg:-right-[8%] lg:bottom-[15%] lg:w-[56%] lg:-rotate-[14deg]" />
+          <div className="relative lg:max-w-[30rem]">
+            <p className="text-xl font-medium leading-8">{p.summary}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#offer" className="btn bg-night text-white hover:bg-white hover:text-night">Write the message</a>
+              <a href="#prompt" className="btn text-night shadow-[inset_0_0_0_2px_#0b0b14] hover:bg-night hover:text-white">Get the prompt</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
-        <Reveal as="dl" each className="wrap grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+      <section className="py-20 lg:py-32">
+        <Reveal className="wrap grid gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
           {[['Who pays', p.buyer], ['Why it pays well', p.why], ['What you hand over', p.deliverable], ['Where the leverage is', p.leverage]].map(([t, d], i) => (
-            <div key={t} style={order(i * 1.6)} className="record-row pt-6">
-              <dt className={cn('text-xl font-semibold', i < 2 && 'text-peach')}>{t}</dt>
-              <dd className="mt-3 text-lg leading-8 text-soft">{d}</dd>
+            <div key={t} style={order(i)} className="rule pt-6">
+              <dt className="text-2xl font-semibold text-ink">{t}</dt>
+              <dd className="mt-3 text-lg leading-8">{d}</dd>
             </div>
           ))}
         </Reveal>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section className="pb-20 lg:pb-32">
+        <div className="wrap">
+          <h2 className={cn(h2, 'max-w-[12em]')}>{ads ? 'What twenty ads look like' : 'What a month looks like'}</h2>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-soft">
+            {ads
+              ? 'Five reasons to buy one pen, four ads for each. The brand is made up, to show the work.'
+              : 'Four good lines from one conversation, a week of posts from each. The founder is made up, to show the work.'}
+          </p>
+          <div className="example mt-10 lg:mt-14">{ads ? <AdTiles /> : <PostTiles />}</div>
+        </div>
+      </section>
+
+      <section className="pb-20 lg:pb-32">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <h2 className={cn(h2, 'lg:sticky lg:top-28 lg:self-start')}>The steps</h2>
-          <ol>
+          <Reveal as="ol" className="space-y-1">
             {p.steps.map((s, i) => (
-              <li key={s}>
-                <Reveal className="grid grid-cols-[2.75rem_1fr] items-baseline border-t border-line py-7 sm:grid-cols-[5.5rem_1fr] sm:py-9">
-                  <span className={cn(telgraf.className, 'text-[32px] leading-none text-sky sm:text-[52px]')}>{i + 1}</span>
-                  <span className="text-lg leading-8 sm:text-xl sm:leading-9">{s}</span>
-                </Reveal>
+              <li key={s} style={order(i)} className="rule grid grid-cols-[3.25rem_1fr] items-baseline pb-8 pt-7 sm:grid-cols-[6.5rem_1fr]">
+                <span className={cn(telgraf.className, 'text-[40px] leading-none tracking-[-0.05em] text-ink sm:text-[68px]')}>{i + 1}</span>
+                <span className="text-xl leading-8 sm:text-2xl sm:leading-9">{s}</span>
               </li>
             ))}
-          </ol>
+          </Reveal>
         </div>
       </section>
 
-      <section id="prompt" className="scroll-mt-24 py-16 lg:py-24">
+      <section id="prompt" className="scroll-mt-24 pb-20 lg:pb-32">
         <div className="wrap grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
-          <Reveal><CopyPrompt text={p.prompt} /></Reveal>
-          <Reveal className="lg:sticky lg:top-28 lg:self-start">
-            <h2 className={cn(telgraf.className, 'text-[clamp(28px,3vw,40px)] leading-[1.05] tracking-[-0.02em]')}>What stays your job</h2>
-            <ul className="mt-6 space-y-4 text-lg leading-8">
-              {p.yours.map((y) => <li key={y} className="border-l-2 border-peach pl-5">{y}</li>)}
+          <CopyPrompt text={p.prompt} />
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="text-2xl font-semibold">What stays your job</h2>
+            <ul className="mt-5 list-disc space-y-3 pl-5 text-lg leading-8 marker:text-ink">
+              {p.yours.map((y) => <li key={y}>{y}</li>)}
             </ul>
-            <p className="mt-8 leading-7 text-soft">
+            <p className="mt-7 leading-7 text-soft">
               This is a way to start, not a promise of income. Check your AI plan’s terms on commercial use before you sell the work.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-24 lg:pb-36">
+        <div className="wrap">
+          <h2 className={h2}>After the first one</h2>
+          <Reveal as="ol" className="mt-12 grid gap-x-10 gap-y-12 lg:grid-cols-3">
+            {[['Sell it again', again, 'Paid for each job, in fewer hours'], ['Sell it every month', monthly, 'Paid every month'], ['Sell the kit', kit, 'Paid by each customer']].map(([title, text, paid], i) => (
+              <li key={title} style={order(i)} className="rule flex flex-col pt-6">
+                <h3 className="text-2xl font-semibold text-ink">{title}</h3>
+                <p className="mb-5 mt-3 text-lg leading-8">{text}</p>
+                <p className="mt-auto text-soft">{paid}</p>
+              </li>
+            ))}
           </Reveal>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section id="offer" className="on-ink overflow-x-clip pb-24 pt-28 lg:pb-36 lg:pt-36">
         <div className="wrap">
-          <Reveal>
-            <h2 className={h2}>Where it can go next</h2>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-soft sm:text-xl sm:leading-9">
-              Sell one result first. Each level after that hands more of the work to the AI.
-            </p>
-          </Reveal>
-          <div className="mt-10"><LevelSteps playbook={p} /></div>
+          <h2 className="text-2xl font-semibold">Write your first message</h2>
+          <div className="mt-5"><OfferBuilder job={p.slug} /></div>
         </div>
       </section>
 
-      <section id="offer" className="scroll-mt-16 bg-gradient-to-b from-[#ff8a5e] via-peach to-dawn pb-28 pt-20 text-ink lg:pb-40 lg:pt-28">
-        <div className="wrap">
-          <h2 className={h2}>Write your first message</h2>
-          <div className="mt-12"><OfferBuilder job={p.slug} /></div>
-        </div>
-      </section>
-
-      <Link href={`/playbooks/${next.slug}`} className="group relative -mt-12 block rounded-t-[48px] bg-void">
-        <span className="wrap flex items-center justify-between gap-8 py-16 lg:py-24">
+      <Link href={`/playbooks/${next.slug}`} className={cn('group block focus-visible:-outline-offset-8', ads ? 'world-posts' : 'world-office')}>
+        <span className="wrap flex items-center justify-between gap-8 py-16 lg:py-28">
           <span>
-            <span className="text-lg text-soft">Next job</span>
-            <span className={cn(telgraf.className, 'mt-3 block max-w-3xl text-[clamp(28px,4vw,54px)] leading-[1.04] tracking-[-0.03em] text-balance transition-colors group-hover:text-peach')}>{next.title}</span>
+            <span className="text-xl font-medium">The other job</span>
+            <span className={cn(telgraf.className, 'mt-3 block max-w-[12em] text-[clamp(34px,6.4vw,96px)] leading-[0.96] tracking-[-0.05em]')}>{next.title}</span>
           </span>
-          <ArrowRight aria-hidden className="h-9 w-9 shrink-0 text-peach transition-transform duration-500 group-hover:translate-x-3 sm:h-14 sm:w-14" />
+          <ArrowRight aria-hidden className="h-10 w-10 shrink-0 transition-transform duration-500 group-hover:translate-x-3 sm:h-20 sm:w-20" />
         </span>
       </Link>
     </main>

@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
       ...RETIRED_PAGES.map((source) => ({ source, destination: "/", permanent: false })),
       // Neither has its own index page; both are sections of the homepage.
       { source: "/products", destination: "/#products", permanent: false },
-      { source: "/playbooks", destination: "/#playbooks", permanent: false },
+      { source: "/playbooks", destination: "/#jobs", permanent: false },
     ];
   },
 };
