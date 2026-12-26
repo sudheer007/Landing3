@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./memo.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CarryUtm } from "@/components/carry-utm";
@@ -19,8 +20,8 @@ const geistMono = localFont({
 });
 
 const BASE_URL = SITE_URL;
-const TITLE    = "Graycommit Go: stock screener for NSE and US stocks";
-const DESC     = "Know what changed on your stocks today. Portfolio Watch lists results, dividends, holding changes, insider filings and 5% price moves, with sources. Plus a stock screener. No tips.";
+const TITLE    = "Graycommit | AI for equity research teams";
+const DESC = "Explore a working investment memo prototype for equity research teams. Compare past assumptions with company filings, inspect sources and draft a review.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -140,7 +141,7 @@ const jsonLd = [
     applicationSubCategory: "StockScreener",
     operatingSystem:      "Web, Android",
     url:                  BASE_URL,
-    description:          DESC,
+    description:          "Graycommit Go provides stock research tools for Indian and US equities.",
     offers: [
       {
         "@type":         "Offer",
