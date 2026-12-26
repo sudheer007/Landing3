@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./wealth.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CarryUtm } from "@/components/carry-utm";
@@ -19,8 +20,8 @@ const geistMono = localFont({
 });
 
 const BASE_URL = SITE_URL;
-const TITLE    = "Graycommit Go: stock screener for NSE and US stocks";
-const DESC     = "Know what changed on your stocks today. Portfolio Watch lists results, dividends, holding changes, insider filings and 5% price moves, with sources. Plus a stock screener. No tips.";
+const TITLE    = "Graycommit | Wealth intelligence for independent investors";
+const DESC     = "Research Indian and US stocks with Graycommit Go. Compare companies with their peers, check ownership and follow portfolio changes after the close.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
