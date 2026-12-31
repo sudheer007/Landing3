@@ -18,6 +18,10 @@ const RETIRED_PAGES = [
 ];
 
 const nextConfig: NextConfig = {
+  // The living world demo is a plain static page in public/world, shown at /world.
+  async rewrites() {
+    return [{ source: "/world", destination: "/world/index.html" }];
+  },
   async redirects() {
     return RETIRED_PAGES.map((source) => ({ source, destination: "/", permanent: false }));
   },
