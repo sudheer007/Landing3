@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 const LINKS = {
   Product: [
-    { label: 'Features',             href: '/#features'     },
+    { label: 'Features',             href: '/product#features' },
     { label: 'Pricing',              href: '/pricing'       },
     { label: 'FAQ',                  href: '/pricing#faq'   },
     { label: 'Learn',                href: '/learn'         },

@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Move the world. Watch your money move. | Graycommit</title>
-<meta name="description" content="Move the world. Watch your money move. A hypothetical demo: change one thing anywhere and watch how it could reach your money. Not a forecast, not advice.">
-<link rel="canonical" href="https://graycommit.com/world">
+<title>Graycommit: stock screener and research for NSE and US stocks</title>
+<meta name="description" content="Move the world and watch a sample portfolio react, in a hypothetical demo. Then research real NSE and US stocks with Graycommit’s screener and company reports. No tips.">
+<link rel="canonical" href="https://graycommit.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Graycommit">
-<meta property="og:url" content="https://graycommit.com/world">
+<meta property="og:url" content="https://graycommit.com">
 <meta property="og:title" content="Move the world. Watch your money move.">
 <meta property="og:description" content="Move the world. Watch your money move. A hypothetical demo: change one thing anywhere and watch how it could reach your money. Not a forecast, not advice.">
 <meta property="og:image" content="https://graycommit.com/logo.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://graycommit.com/#organization","name":"Graycommit","url":"https://graycommit.com","logo":{"@type":"ImageObject","url":"https://graycommit.com/logo.png","width":512,"height":512},"description":"Graycommit builds data and research tools for investors. Its product is Graycommit Go, a stock research app for Indian and US stocks.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@graycommit.com"},"sameAs":["https://www.instagram.com/graycommit_scanner/","https://www.youtube.com/@Graycommit"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://graycommit.com/#website","url":"https://graycommit.com","name":"Graycommit","publisher":{"@id":"https://graycommit.com/#organization"}}]</script>
 <link rel="icon" href="/world/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -194,6 +195,7 @@ html:not(.js) #how{display:block;position:static;width:auto;height:auto}html:not
 
 footer{border-top:1px solid rgba(255,255,255,.2);background:rgba(5,8,10,.72);color:#A9B8BF;padding:14px var(--side) 16px;font-size:.84rem;line-height:1.45;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4px 40px}
 footer .sebi{color:#fff}
+footer .site{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}footer .site a,.truth a{color:#fff;font-weight:600;text-underline-offset:3px}footer .site a{padding:5px 0;text-decoration:none}footer .site a:hover{text-decoration:underline}
 
 @media(max-width:1180px){.hero{grid-template-columns:420px minmax(0,1fr) 320px;gap:0 14px}}
 @media(max-width:1100px){
@@ -228,9 +230,11 @@ footer .sebi{color:#fff}
   .acts{gap:8px;margin-top:1.1em}.acts .btn{min-height:52px;font-size:.97rem;padding:.4em .6em;flex:1 1 auto}
   .fin h2{font-size:clamp(2rem,10.2vw,2.7rem)}.fin .in{padding-bottom:12px}.fin .in>p{font-size:.98rem;margin-top:.6em}.fin .in>.truth{font-size:.84rem;margin-top:.9em}.clock .num{font-size:clamp(2.8rem,15.4vw,4.4rem)}.clock .swap{min-height:4.4em}footer{font-size:.84rem;line-height:1.36;padding-top:9px;padding-bottom:11px}.one{font-size:.8rem}.one b{font-size:1.15rem}
 }
+@media(max-width:700px){footer .site{flex-wrap:nowrap;justify-content:space-between;gap:0 8px}footer .site a:last-child{display:none}}
 @media(max-height:780px) and (max-width:700px){
   .hero{padding-top:66px;padding-bottom:7px}.sb{min-height:42px}.rd canvas{display:none}.shr{margin-top:9px}.say{margin-top:.4em}.fin h2{font-size:clamp(1.9rem,9.6vw,2.3rem)}footer{padding-top:7px;padding-bottom:8px}.fin .in>p{font-size:.93rem}.fin .in>.truth{margin-top:.7em}.acts{margin-top:.9em}.acts .btn{min-height:48px}
 }
+@media(max-height:600px) and (max-width:700px){.fin h2{font-size:1.45rem}.fin .in>p:not(.truth){display:none}.acts{margin-top:.6em}.acts .btn{min-height:44px}.fin .in>.truth{margin-top:.5em}.fin .in{padding-bottom:5px}footer{line-height:1.3;padding-top:5px;padding-bottom:4px}}
 @media(max-height:760px) and (min-width:1101px){.fin h2{font-size:clamp(2.4rem,4.3vw,4rem)}.acts .btn{min-height:50px}footer{padding:9px var(--side) 10px}.rd{min-height:29px}h1{font-size:clamp(2.6rem,3.9vw,4.2rem)}.card{padding:12px 18px}.head{top:86px}}
 @media(max-height:660px),(max-height:720px) and (max-width:700px){.head p{display:none}}
 
@@ -316,11 +320,12 @@ html:not(.js) .map,html:not(.js) .shr,html:not(.js) .cardh{display:none!importan
       <h2><span>Nobody can tell you the future.</span> <span>Here are 25,000.</span></h2>
       <p>No tips and no forecasts. Every link in this demo is open for you to change.<span class="pic"> Touch a light to see one future.</span></p>
       <div class="acts"><a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open Graycommit</a><a class="btn line" href="#top" id="again">Start again</a></div>
-      <p class="truth">The app today has stock screens, company reports and calculators. This demo is not in the app yet.</p>
+      <p class="truth">The app today has stock screens, company reports and calculators. This demo is not in the app yet. <a href="/product">See the app</a></p>
     </div>
     <footer>
     <p>These results are hypothetical and come from assumptions. They do not reflect actual investment results, are not guarantees of future results and say nothing about how likely any future is. You can lose money when you invest. <button class="lnk" type="button" data-how>How this works</button></p>
     <p class="sebi">Graycommit is not registered with SEBI as an investment adviser or research analyst. We provide data and tools for your own research, not investment advice. <span id="nus">Graycommit is not registered with the US SEC, any US state or any other financial regulator, and is not a member of FINRA.</span></p>
+    <nav class="site" aria-label="Site"><a href="/product">The app</a><a href="/pricing">Pricing</a><a href="/learn">Learn</a><a href="/refunds">Refunds</a><a href="/termsofservice">Terms</a><a href="/privacy">Privacy</a><a href="mailto:info@graycommit.com">Contact</a></nav>
   </footer>
   </div>
 </div></section>

@@ -30,8 +30,8 @@ Graycommit is **not registered with SEBI** as an investment adviser or research 
 | Sign-up URL, Play link, contact email, disclaimer, prices | `src/lib/site.ts` |
 | Pricing FAQ (the first five also feed the FAQPage JSON-LD, word for word) | `src/lib/faq.ts` |
 | Title, meta tags, JSON-LD | `src/app/layout.tsx` |
-| Living world demo at `/world` (static page, hypothetical figures, not in the app; carries its own copy of the disclaimer) | `public/world/`, sums tested in `tests/world.test.js` |
-| Homepage / pricing | `src/app/page.tsx`, `src/app/pricing/page.tsx` |
+| Homepage: the living world demo (static page, hypothetical figures, not in the app; carries its own copy of the disclaimer and the site links) | `public/world/`, shown at `/` by a rewrite in `next.config.ts`; sums tested in `tests/world.test.js` |
+| The app page (the homepage until 31 Dec 2026) / pricing | `src/app/product/page.tsx`, `src/app/pricing/page.tsx` |
 | AI-crawler summary, sitemap, robots | `public/llms.txt`, `public/sitemap.xml`, `public/robots.txt` |
 | Retired pages (old products and the old sales business) | redirected home in `next.config.ts`; their source is kept until the Chairman decides to delete it |
 
