@@ -304,7 +304,9 @@
     if (later.length) doLater();
     if (begun < 3 && ++begun === 3) topEl.style.background = '';
     if (sc && over > 0) { const m = scrollY > 2 && scrollY < over + vh ? Math.round(Math.min(scrollY, over)) : -1; if (m !== hero.mk) { hero.mk = m; hero.style.maskImage = hero.style.webkitMaskImage = m < 0 ? '' : `linear-gradient(transparent ${m + 58}px,#000 ${m + 84}px)`; } } else if (hero.mk > -1) { hero.mk = -1; hero.style.maskImage = hero.style.webkitMaskImage = ''; }
-    raf = 0; const dt = Math.min(0.1, (now - last) / 1000 || 0.016), t = still ? 40 : now / 1000; if (!still && last && dt > 0.026) { if (++frame.bad > 50 && slow < 3) { slow++; frame.bad = -60; measure(); } } else if (frame.bad > 0) frame.bad -= 0.5; last = now;
+    /* slow frames can be the device holding every page to 30 a second to save power. Rest for 8 frames and time them: if the pace does not pick up, drawing less sharply would gain nothing */
+    if (frame.rest) { const g = (now - last) / 1000; last = now; if (frame.rest < 7) frame.cap = Math.min(frame.cap || 1, Math.max(0.001, g)); if (!--frame.rest) frame.bad = frame.cap > 0.026 ? 0 : 50; raf = requestAnimationFrame(frame); return; }
+    raf = 0; const dt = Math.min(0.1, (now - last) / 1000 || 0.016), t = still ? 40 : now / 1000; if (!still && last && dt > Math.max(0.026, frame.cap * 1.3)) { if (++frame.bad > 50 && slow < 3) { if (frame.cap) { slow++; frame.bad = -60; measure(); } else frame.rest = 8; } } else if (frame.bad > 0) frame.bad -= 0.5; last = now;
     const sy = scrollY; sNow = still ? sy : Math.abs(sy - sNow) > vh * 5 ? sy : sNow + (sy - sNow) * (1 - Math.exp(-dt * (narrow ? 13 : 7.5))); const s = sNow;
     const pr = id => { const o = secs[id]; return (s - o.y) / Math.max(1, o.h - vh); }, seg = (a, b) => clamp((s - a) / (b - a), 0, 1), step = v => still ? (v < 0.5 ? 0 : 1) : v, a0 = over, pm = pr('many'), pp = pr('map'), pf = pr('now');
 
@@ -366,7 +368,7 @@
     if (pm > 0.12 && pm < 0.46) { const n = num(inView(LK.cam, LK.F)); if (cntEl.textContent !== n) cntEl.textContent = n; }
     if (!still && !document.hidden) kick();
   }
-  frame.bad = 0; frame.n = 0; const cntEl = $('#cnt'); function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  frame.bad = 0; frame.cap = 0; frame.rest = 0; frame.n = 0; const cntEl = $('#cnt'); function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
   /* ---- place every node and every grain ---- */
   const SLATE = [0.24, 0.33, 0.37], c01 = c => [c[0] / 255, c[1] / 255, c[2] / 255], P0 = new Float32Array(24);
