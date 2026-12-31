@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Graycommit">
 <meta property="og:url" content="https://graycommit.com">
 <meta property="og:title" content="Move the world. Watch your money move.">
-<meta property="og:description" content="Move the world. Watch your money move. A hypothetical demo: change one thing anywhere and watch how it could reach your money. Not a forecast, not advice.">
+<meta property="og:description" content="Move the world. Watch your money move. A hypothetical demo: run today’s events and imagined later ones in one world, change the year, and watch how they could reach your money. Not a forecast, not advice.">
 <meta property="og:image" content="https://graycommit.com/logo.png">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://graycommit.com/#organization","name":"Graycommit","url":"https://graycommit.com","logo":{"@type":"ImageObject","url":"https://graycommit.com/logo.png","width":512,"height":512},"description":"Graycommit builds data and research tools for investors. Its product is Graycommit Go, a stock research app for Indian and US stocks.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@graycommit.com"},"sameAs":["https://www.instagram.com/graycommit_scanner/","https://www.youtube.com/@Graycommit"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://graycommit.com/#website","url":"https://graycommit.com","name":"Graycommit","publisher":{"@id":"https://graycommit.com/#organization"}}]</script>
 <link rel="icon" href="/world/logo.png">
@@ -63,19 +63,31 @@ html:not(.js) .desk,html:not(.js) .sh{display:none!important}
 
 /* inside one world */
 #top::after{content:"";display:block;height:30vh}
-.hero{position:sticky;top:var(--ht,0px);min-height:max(100vh,700px);min-height:max(100svh,700px);display:grid;grid-template-columns:clamp(420px,37.5vw,640px) minmax(0,1fr) 340px;gap:0 24px;align-items:center;padding:86px var(--side) 28px}
-.left,.card{position:relative;z-index:3;opacity:var(--hf,1)}
-h1{font:850 clamp(2.95rem,4.28vw,4.55rem)/.96 var(--display);font-stretch:96%;letter-spacing:-.045em}
+.hero{position:sticky;top:var(--ht,0px);min-height:max(100vh,700px);min-height:max(100svh,700px);display:grid;grid-template-columns:clamp(430px,38vw,650px) minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr) auto;gap:14px 24px;align-items:center;padding:80px var(--side) 20px}
+.left,.card,.time{position:relative;z-index:3;opacity:var(--hf,1)}
+h1{font:850 clamp(2.7rem,4vw,4.4rem)/.95 var(--display);font-stretch:96%;letter-spacing:-.045em}
 h1 span{display:block;white-space:nowrap}
-.say{font-size:clamp(1.08rem,1.42vw,1.32rem);line-height:1.42;max-width:32em;margin-top:1em;min-height:4.3em;font-weight:500}
+.say{font-size:clamp(1.06rem,1.34vw,1.28rem);line-height:1.42;max-width:33em;margin-top:.9em;min-height:5.7em;font-weight:500}
 .say b{font-weight:800}
-.sh{font:800 1rem/1.2 var(--body);margin-top:14px}
-.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-width:600px}
-.sb{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:8px 13px;border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.5);font-weight:700;font-size:.97rem;line-height:1.15}
-.sb::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2.5px solid currentColor}
-.sb:hover{background:#fff}.sb[aria-pressed=true]{background:var(--ink);color:#fff}.sb[aria-pressed=true]::before{background:#fff}
-.sb .s,.sfine{display:none}
-.cue{margin-top:16px;font-weight:700;display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .6s}.cue.on{opacity:1}
+.row{margin-top:12px;max-width:640px}.sh{font:800 1rem/1.2 var(--body)}.sh .s,.sb .s,.sfine,.yl .s{display:none}
+.sbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+.sb{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:3px 7px;border:2px solid var(--ink);border-radius:11px;background:rgba(255,255,255,.42);font-weight:700;font-size:.9rem;line-height:1.08;transition:background .5s}
+@media(hover:hover){.sb:not([aria-pressed=true]):hover{background:#fff}}.sb.here{background:#fff}.sb[aria-pressed=true]{background:var(--ink);color:#fff}
+.sb.lead{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}.adding .sb[aria-pressed=false]{border-style:dashed;background:#fff}
+/* the year bar: one bar for every year the event could happen in, and the arrivals underneath */
+.time{grid-column:1/-1;background:#fff;border-radius:18px;padding:10px 20px 9px;box-shadow:0 40px 80px -44px rgba(13,20,23,.6)}
+.tq{display:flex;align-items:center;gap:8px 20px;min-height:40px}.yl{flex:none;font-weight:700;font-size:1.1rem}.yl b{display:inline-block;min-width:2.5em;margin-left:.12em;font:850 1.7rem/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.yh{flex:1;color:var(--ink2);font-size:.97rem;font-weight:500}.tb{display:flex;align-items:center;gap:8px;flex:none}
+.tl{position:relative;height:94px;margin-top:5px}.bars{position:absolute;left:0;right:0;top:0;height:46px}.bars i{position:absolute;top:var(--t,0);height:var(--h,0);width:calc(100%/24 - 5px);min-height:2px;border-radius:3px;background:var(--c,#9FB0B8);opacity:.62;transition:top .45s,height .45s,background .45s,opacity .2s}.bars i.on{opacity:1}
+.axis{position:absolute;left:0;right:0;top:57px;height:2px;background:var(--ink);opacity:.25}
+.hand{position:absolute;z-index:2;left:0;top:-3px;height:60px;width:var(--tw,40px);will-change:transform;pointer-events:none;border:2.5px solid var(--ink);border-radius:9px;background:rgba(13,20,23,.05)}
+.hand::after{content:attr(data-y);position:absolute;left:calc(50% + var(--hx,0px));top:100%;transform:translate(-50%,-9px);padding:2px 9px 3px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;font-size:.95rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.tl input[type=range]{position:absolute;left:0;top:-6px;width:100%;height:78px;opacity:0}.tl input::-webkit-slider-runnable-track{height:78px;background:none}.tl input::-webkit-slider-thumb{width:var(--tw,40px);height:78px;margin:0;border:0;border-radius:0;box-shadow:none}.tl input::-moz-range-thumb{width:var(--tw,40px);height:78px;border:0;border-radius:0}
+.tl:has(input:focus-visible) .hand{outline:3px solid var(--ink);outline-offset:3px}
+.flags{position:absolute;inset:0;pointer-events:none}.fl{position:absolute;left:0;top:53px;border:0;padding:0;background:none;width:0;height:0;transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.fl i{position:absolute;left:-5px;top:0;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}.fl.on i{background:var(--ink)}
+.fl span{position:absolute;left:var(--lx,-5px);top:calc(12px + var(--r,0)*17px);white-space:nowrap;font-size:.84rem;line-height:1.2;color:var(--ink2);font-weight:600;border-radius:5px;pointer-events:auto;cursor:pointer}.fl span u{text-decoration:none}.fl span:hover u{text-decoration:underline}.fl span b{font-weight:800;font-variant-numeric:tabular-nums}.fl.on span{color:var(--ink);font-weight:700}.fl.first i{box-shadow:0 0 0 3px rgba(13,20,23,.28)}.fl.first span{background:var(--ink);color:#fff;box-shadow:0 0 0 3px var(--ink)}.fl.hid span{visibility:hidden}.fl.mine i{border-radius:2px;background:var(--ink)}
+.cue{font-weight:700;white-space:nowrap;margin-left:6px;display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .6s}.cue.on{opacity:1}
 .cue svg{width:16px;height:16px}.motion .cue svg{animation:bob 1.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
 .globe{align-self:stretch;min-height:300px;cursor:grab;touch-action:pan-y}.globe:active{cursor:grabbing}
 .lab,.epi{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;visibility:hidden;will-change:transform}
@@ -107,24 +119,23 @@ input[type=range]:disabled{opacity:.35;cursor:default}
 .card .fine{color:var(--ink2);margin-top:9px}
 
 .cardh{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--line);margin-top:10px;padding-top:9px;font-weight:700;font-size:.95rem}
-.rd{display:grid;grid-template-columns:minmax(0,1fr) 84px 70px;gap:0 10px;align-items:center;min-height:33px;border-bottom:1px solid var(--line);font-size:.93rem}
-.rd:last-child{border:0}.rd .n{font-weight:500}.rd canvas{width:84px;height:22px;display:block}.rd b{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.rd.hot .n{font-weight:800}.rd.hot b{color:var(--loss)}.good .rd.hot b{color:#0B6E45}
-.shr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;max-width:600px}.shr .sh{margin:0}
-.feed{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border:1.5px solid currentColor;border-radius:18px;background:transparent;font-weight:700;font-size:.88rem;white-space:nowrap}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) 56px 98px;gap:0 10px;align-items:center;min-height:33px;border-bottom:1px solid var(--line);font-size:.93rem}
+.rd:last-child{border:0}.rd .n{font-weight:500}.rd canvas{width:56px;height:22px;display:block}.rd b{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd.hot .n,.rd.hot b{font-weight:800}.rd.hot.sc b{color:var(--loss)}
+.feed,.add{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border:1.5px solid currentColor;border-radius:18px;background:transparent;font-weight:700;font-size:.88rem;white-space:nowrap}
 .feed::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}.feed.on::before{opacity:1}
-.motion .feed.on::before{animation:beat 1.6s ease-in-out infinite}@keyframes beat{50%{transform:scale(.55)}}
-.feed:hover{background:var(--ink);color:#fff}
+.dock .feed{margin-left:auto}.motion .feed.on::before{animation:beat 1.6s ease-in-out infinite}@keyframes beat{50%{transform:scale(.55)}}
+@media(hover:hover){.feed:hover,.add:hover{background:rgba(13,20,23,.09)}}.add[aria-pressed=true]{background:var(--ink);color:#fff}.add:disabled{opacity:.4;cursor:default}
 
 /* outside: text over the moving picture */
 .scene{position:relative;color:#fff}
 .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.scene,.st{pointer-events:none}.dock,.fin{pointer-events:auto}
-.many{height:270vh}.map{height:410vh;margin-top:-45vh}.now{height:330vh;margin-top:-100vh;margin-top:-100svh}
+.many{height:310vh}.map{height:390vh;margin-top:-45vh}.now{height:330vh;margin-top:-100vh;margin-top:-100svh}
 .cap{position:absolute;left:var(--side);bottom:clamp(48px,10vh,110px);max-width:min(660px,88vw);opacity:var(--o,1);transform:translate3d(0,var(--y,0px),0);will-change:transform,opacity}
 .cap h2,.cap .num{font:850 clamp(2.6rem,5.4vw,5.3rem)/.95 var(--display);letter-spacing:-.045em;text-wrap:balance}
 .cap .num{display:block;font-size:clamp(4.2rem,10.4vw,10rem);line-height:.86;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
 .cap p{font-size:clamp(1.08rem,1.45vw,1.32rem);line-height:1.42;margin-top:.8em;max-width:27em;color:#D5E0E5;font-weight:500}
-.cap p b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.cap p b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}.key{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin:0 .1em 0 .05em;vertical-align:-.06em;background:#BEEED4}.key.r{background:#FF602C}
 .cap .when{display:inline-block;margin:0 0 .8em;padding:4px 11px;border-radius:14px;background:#fff;color:var(--ink);font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
 .cap h2 #fitn{font-variant-numeric:tabular-nums}
 .step h2{font-size:clamp(2.3rem,4.6vw,4.6rem)}
@@ -134,14 +145,14 @@ input[type=range]:disabled{opacity:.35;cursor:default}
 .shade::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 66% 84% at 0% 100%,rgba(6,10,13,.95),rgba(6,10,13,.74) 42%,rgba(6,10,13,0) 76%);opacity:var(--sh,0)}
 #st2::before{background:radial-gradient(ellipse 62% 86% at 0% 100%,rgba(6,10,13,.97),rgba(6,10,13,.93) 46%,rgba(6,10,13,0) 80%)}
 .hint{max-width:820px;margin:0 auto 9px;text-align:center;font-weight:500;font-size:.95rem;color:#D5E0E5}
-.head{position:absolute;left:var(--side);right:var(--side);top:92px;opacity:var(--o,1);pointer-events:none}
-.head h2{font:850 clamp(2rem,3.5vw,3.4rem)/.96 var(--display);letter-spacing:-.042em;text-wrap:balance;max-width:12em}
-.head p{font-size:clamp(1rem,1.25vw,1.16rem);line-height:1.42;margin-top:.55em;color:#D5E0E5;font-weight:500;max-width:25em}
-#p5{min-height:4.3em}
+.head{position:absolute;left:var(--side);right:var(--side);top:88px;opacity:var(--o,1);pointer-events:none;display:flex;align-items:flex-start;gap:clamp(24px,4vw,70px)}
+.head h2{font:850 clamp(2rem,3.5vw,3.4rem)/.96 var(--display);letter-spacing:-.042em;flex:none}
+.head p{font-size:clamp(1rem,1.2vw,1.13rem);line-height:1.38;margin-top:.1em;color:#D5E0E5;font-weight:500;max-width:38em}
+#p5{min-height:2.8em}
 .head b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
 .dock{position:absolute;left:0;right:0;bottom:0;padding:0 var(--side) 20px;opacity:var(--o,1)}
-.ctl{display:flex;align-items:center;gap:10px 18px;max-width:820px;margin:0 auto;padding:10px 12px 10px 20px;border-radius:16px;background:#fff;color:var(--ink)}
-.ctl label{flex:none;min-width:9.4em;font-weight:700;font-variant-numeric:tabular-nums}.ctl label b{font-weight:800;margin-left:6px}
+.ctls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px;max-width:1240px;margin:0 auto}.ctl{display:flex;align-items:center;gap:10px 16px;padding:10px 12px 10px 20px;border-radius:16px;background:#fff;color:var(--ink)}
+.ctl label{flex:none;min-width:9em;font-weight:700;font-variant-numeric:tabular-nums}.ctl label b{font-weight:800;margin-left:6px}
 .ctl input{flex:1;min-width:0}.ctl button{flex:none}
 .free{min-height:38px;padding:4px 13px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;font-size:.92rem}.free:hover:not(:disabled){background:var(--ink);color:#fff}.free:disabled{opacity:.35;cursor:default}
 .tabs,.chips{display:none}
@@ -155,7 +166,7 @@ input[type=range]:disabled{opacity:.35;cursor:default}
 .nd::before{content:"";position:absolute;left:var(--bx,-22px);top:var(--by,50%);width:44px;height:44px;margin:-22px;border-radius:50%}
 .live .nd{pointer-events:auto}.live .nd:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .nd:not(.off):not(.you){background:linear-gradient(rgba(7,11,14,.66),rgba(7,11,14,.66)) 50%/calc(100% - 6px) calc(100% - 8px) no-repeat;border-radius:9px}
-.nd.off{color:#8FA1A9;font-weight:500}
+.nd.off{color:#8FA1A9;font-weight:500}.nd.off.moved{color:#fff;font-weight:700;background:linear-gradient(rgba(7,11,14,.66),rgba(7,11,14,.66)) 50%/calc(100% - 6px) calc(100% - 8px) no-repeat;border-radius:9px}
 .nd.sel b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .nd.you{font-size:1rem}.nd.you b{display:block;margin:0;font:850 clamp(1.5rem,2.1vw,2.1rem)/1 var(--display);letter-spacing:-.04em}
 .mid .nd{text-align:center}
@@ -170,7 +181,7 @@ input[type=range]:disabled{opacity:.35;cursor:default}
 .fin .in>p{font-size:clamp(1.05rem,1.35vw,1.24rem);line-height:1.42;margin-top:.9em;max-width:28em;color:#D5E0E5;font-weight:500}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:1.5em}
 .acts .btn{min-height:58px;font-size:1.1rem;padding:.6em 1.6em;background:#fff;color:var(--ink);border-color:#fff}.acts .btn:hover{background:transparent;color:#fff}
-.acts .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.acts .btn.line:hover{background:#fff;color:var(--ink)}
+.acts .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}@media(hover:hover){.acts .btn.line:hover{background:#fff;color:var(--ink)}}
 .fin .in>.truth{font-size:.93rem;margin-top:1.2em;max-width:36em;color:#B4C2C9}
 /* how it works */
 .lnk{border:0;background:none;padding:6px 0;margin:-6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;color:inherit}.lnk:hover{text-decoration-thickness:3px}
@@ -193,22 +204,37 @@ html:not(.js) #how{display:block;position:static;width:auto;height:auto}html:not
 .one.l{padding:0 24px 0 0;text-align:right}.one.l::before{left:auto;right:-11px}
 .one.on{opacity:1}
 
+/* the gate, two forecasts, and the thesis behind it */
+.gate{height:330vh;margin-top:-100vh;margin-top:-100svh}
+#stg::before{background:radial-gradient(ellipse 60% 92% at 0% 100%,rgba(6,10,13,.97),rgba(6,10,13,.92) 50%,rgba(6,10,13,0) 82%)}
+.gcap{max-width:min(640px,44vw)}.gcap h2{font-size:clamp(2.3rem,4vw,4.1rem)}.gcap h2 span{display:block}.gcap>p:not(.when){min-height:4.3em}.gcap .ctl,.gcap .set{pointer-events:auto}
+.gcap .ctl{margin:1.2em 0 0;max-width:none;flex-wrap:wrap;padding:10px 20px 6px}.gcap .ctl label{flex:1;display:flex;justify-content:space-between;gap:12px;min-width:0}.gcap .ctl input{flex:1 0 100%}
+.set{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.1em}.set button{min-height:48px;padding:6px 16px;border:2px solid rgba(255,255,255,.65);border-radius:12px;background:rgba(8,13,16,.6);color:#fff;font-weight:700}.set button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}@media(hover:hover){.set button:not([aria-pressed=true]):hover{border-color:#fff;background:rgba(255,255,255,.18)}}
+.gcap .you2{font-size:1rem;min-height:0;margin-top:1em;font-variant-numeric:tabular-nums}.you2 i{font-style:normal;font-weight:800}.you2 .up,.tag .up{color:#8FE3B8}.you2 .dn,.tag .dn{color:#FF9B7A}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;padding:5px 10px;border-radius:9px;background:rgba(7,11,14,.8);font-weight:600;font-size:.95rem;line-height:1.2;opacity:0;visibility:hidden;transition:opacity .35s;will-change:transform}.tag.on{opacity:1;visibility:visible}.tag b{font-weight:800;font-variant-numeric:tabular-nums}
+.swap p{max-width:27em}
+.whyb{color:inherit;font-size:.95rem;transition:color .3s}.spr .whyb{color:#fff}.tr{display:flex;align-items:center;gap:20px}
+#why{width:min(860px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;margin:0 0 0 auto;border:0;padding:0 clamp(20px,5vw,64px) 56px;background:var(--space);color:#fff;overflow-y:auto;overscroll-behavior:contain;font-size:1.12rem;line-height:1.55}
+#why::backdrop{background:rgba(5,8,10,.66)}#why .hh{margin:0 calc(clamp(20px,5vw,64px)*-1);padding:16px clamp(20px,5vw,64px) 12px;background:var(--space)}#why .hh span{font-weight:700}#why .x{background:#fff;color:var(--ink);border-color:#fff}#why .x:hover{background:transparent;color:#fff}
+#why h2{font:850 clamp(2.5rem,6.4vw,4.6rem)/.95 var(--display);letter-spacing:-.045em;margin:.5em 0 .5em;text-wrap:balance}#why h3{font:800 1.5rem/1.15 var(--body);letter-spacing:-.015em;margin:1.9em 0 .5em}#why p{max-width:36em;color:#D5E0E5}#why p+p{margin-top:.8em}#why .lead{font-size:1.32rem;line-height:1.42;color:#fff;font-weight:500}
+#why ol{list-style:none;margin:1.4em 0 0;padding:0}#why li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 18px;padding:20px 0;border-top:1px solid rgba(255,255,255,.22)}#why li>b{font:800 2.1rem/1 var(--body);letter-spacing:-.04em;color:#FFB07A}#why li h4{font:800 1.18rem/1.25 var(--body);margin:0 0 .35em;color:#fff}
+#why blockquote{margin:2em 0 0;font:850 clamp(1.7rem,3.8vw,2.7rem)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}#why .note{font-size:1rem;margin-top:1.4em}#why .acts{margin-top:1.8em}
+@media(min-width:701px){.truth [data-why]{display:none}}
+
 footer{border-top:1px solid rgba(255,255,255,.2);background:rgba(5,8,10,.72);color:#A9B8BF;padding:14px var(--side) 16px;font-size:.84rem;line-height:1.45;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4px 40px}
 footer .sebi{color:#fff}
-footer .site{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}footer .site a,.truth a{color:#fff;font-weight:600;text-underline-offset:3px}footer .site a{padding:5px 0;text-decoration:none}footer .site a:hover{text-decoration:underline}
 
-@media(max-width:1180px){.hero{grid-template-columns:420px minmax(0,1fr) 320px;gap:0 14px}}
+@media(max-width:1290px){.whyb.tp{display:none}}
+@media(max-width:1180px){.hero{grid-template-columns:430px minmax(0,1fr) 320px;gap:12px 14px}}
 @media(max-width:1100px){
   .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:78px;padding-bottom:20px;min-height:100vh;min-height:100svh}
-  .left{display:contents}.left>*{position:relative;z-index:3;opacity:var(--hf,1)}
-  h1{order:1;font-size:clamp(1.85rem,10vw,4.6rem)}.say{order:2;margin-top:.55em;min-height:5.7em;font-size:clamp(1.02rem,2.4vw,1.35rem)}
-  .globe{order:3;flex:1 1 auto;min-height:min(44vw,370px);margin:0 calc(var(--g)*-1)}
-  .card{order:4;border-radius:16px;padding:10px 16px 8px}.shr{order:5;margin-top:12px;max-width:none}.sbtns{order:6;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .cue,.cardh{display:none}
+  .left{display:contents}.left>*{position:relative;z-index:3;opacity:var(--hf,1)}.hero{gap:0}
+  h1{order:1;font-size:clamp(1.4rem,6.9vw,4.2rem)}h1 .j{display:inline}.say{order:2;margin-top:.5em;min-height:5.7em;font-size:clamp(1rem,2.3vw,1.3rem);line-height:1.38}
+  .globe{order:3;flex:1 1 auto;min-height:min(46vw,370px);margin:0 calc(var(--g)*-1)}
+  .card{order:4;border-radius:16px;padding:9px 16px 8px}.row{order:5;max-width:none;margin-top:9px}.time{order:6;margin-top:10px;border-radius:16px;padding:6px 14px 6px}.sfine{display:block;order:7;margin-top:7px}.yh{visibility:hidden}
+  .cue,.cardh,.card .fine{display:none}
   #reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;border-top:1.5px solid var(--line);margin-top:6px;padding-top:6px}
   .rd{display:block;border:0;min-height:0;font-size:.8rem;line-height:1.25}.rd:nth-child(n+5){display:none}.rd .n,.rd b{display:block;text-align:left;white-space:nowrap}.rd b{font-size:.98rem}.rd canvas{width:100%;height:16px}
-  .sb{min-height:46px;padding:5px 9px;font-size:.88rem;gap:7px;justify-content:center;text-align:center}.sb::before{display:none}
-  .sb .l{display:none}.sb .s{display:inline}
   .cap{bottom:clamp(36px,7vh,90px)}
   .rule li{padding:4px 0}.rule{margin-top:.7rem}
   #st3::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,10,13,0) calc(var(--ft,300px) - 100px),rgba(6,10,13,.86) var(--ft,300px),rgba(6,10,13,.95) calc(var(--ft,300px) + 90px));opacity:var(--fo,0)}.fin{z-index:1}
@@ -216,42 +242,62 @@ footer .site{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}footer .sit
   .tabs{display:flex;gap:18px;padding:0 var(--g);margin:0 calc(var(--g)*-1)}.tabs button{border:0;background:none;color:#A9B8BF;font-weight:700;min-height:40px;padding:0;font-size:.95rem}.tabs button[aria-selected=true]{color:#fff;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2.5px}
   .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px var(--g) 8px;margin:0 calc(var(--g)*-1);touch-action:pan-x pan-y}.chips::-webkit-scrollbar{display:none}
   .ctl{flex-wrap:wrap;padding:8px 14px 6px;border-radius:14px;gap:0 12px}.ctl label{flex:1;min-width:0}.ctl input{flex:1 0 100%;order:3}.free{min-height:36px}
-  .dock{padding-bottom:12px}.dock .feed{display:none}
+  .dock{padding-bottom:12px}.dock .feed{display:none}.ctls{grid-template-columns:minmax(0,1fr)}.ctls[data-t=s] .rc,.ctls[data-t=r] .yc,.ctls[data-t=h]{display:none}.head{display:block}.head h2{white-space:normal}.head p{margin-top:.4em}#p5{min-height:4.2em}
   .hint{display:none}.nd{font-size:.82rem;padding:3px 4px}.nd b{display:block;margin:0;font-size:.92rem}.nd.you b{font-size:1.35rem}
   .three{display:none}
+  .rd b{letter-spacing:-.02em}
+  .gcap{max-width:none;right:var(--side);bottom:clamp(20px,4vh,50px)}#stg::before{background:linear-gradient(rgba(6,10,13,0) 36%,rgba(6,10,13,.86) 52%,rgba(6,10,13,.97) 64%)}.gcap>p:not(.when){min-height:5.7em}
   footer{grid-template-columns:minmax(0,1fr)}
 }
+@media(min-width:701px) and (max-width:1100px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(218px,1fr) auto auto auto;gap:0 22px;align-items:start;padding-top:76px;padding-bottom:12px}
+  h1,.say,.time,.sfine{grid-column:1/-1}h1{font-size:4.25vw;white-space:nowrap}h1 span{display:inline}.say{max-width:none;min-height:4.2em;font-size:clamp(1.08rem,1.9vw,1.25rem)}
+  .globe{min-height:0;height:100%;margin:0 0 0 calc(var(--g)*-1)}.card{align-self:center}.row{align-self:start}.sbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px) and (max-width:1100px){.sbtns{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.sb{font-size:.84rem;padding:3px 4px}}
 @media(max-width:700px){
   .top{padding-top:12px}.top .btn{min-height:42px;font-size:.94rem}
   .card .vals{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px}#val{font-size:1.72rem;margin-top:3px}#chg{font-size:.84rem;white-space:nowrap}
-  .card .fine{display:none}.sfine{display:block;order:5;margin-top:8px}.shr{order:6}.sbtns{order:7}.hh h2{font-size:1.6rem;white-space:nowrap}.hero{padding-bottom:12px}.sbtns{margin-top:8px}
+  .hh h2{font-size:1.6rem;white-space:nowrap}.hero{padding-bottom:10px}
+  .row{display:flex;align-items:center;gap:9px;margin:8px calc(var(--g)*-1) 0 0}.sh{flex:none;width:2.6em;font-size:.95rem}.sh .l{display:none}.sh .s{display:block}
+  .sbtns{display:flex;gap:6px;margin:0;overflow-x:auto;scrollbar-width:none;padding:3px var(--g) 3px 3px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}.sbtns::-webkit-scrollbar{display:none}.sb{flex:none;min-height:44px;padding:4px 12px;white-space:nowrap}
+  .yl .l{display:none}.yl .s{display:inline}.yl{font-size:.98rem}.yl b{font-size:1.32rem;min-width:0}.yh{display:none}.tq{justify-content:space-between;gap:6px;min-height:38px}.tb{gap:6px}.tb .feed,.tb .add{padding:3px 10px;font-size:.84rem;min-height:36px}.tb .feed{width:40px;padding:0;font-size:0;justify-content:center}.motion .tb .feed::before,.tb .feed::before{content:"";width:0;height:0;border-radius:0;background:none;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor;margin:0 0 0 2px;animation:none}.motion .tb .feed.on::before,.tb .feed.on::before{width:10px;height:12px;border:solid currentColor;border-width:0 3px;margin:0}.w5{display:none}.yl{white-space:nowrap}
+  .tl{height:63px;margin-top:3px}.bars{height:34px}.bars i{width:calc(100%/24 - 3px)}.axis{top:44px}.fl{top:40px}.fl span{display:none}.fl i{width:9px;height:9px;border-width:2px}.hand{height:46px;border-width:2px;border-radius:6px}.hand::after{font-size:.84rem;padding:1px 7px 2px;transform:translate(-50%,-6px)}.tl input[type=range]{height:66px}.tl input::-webkit-slider-runnable-track,.tl input::-webkit-slider-thumb{height:66px}
   .cap h2{font-size:clamp(2.2rem,11.4vw,3rem)}.step h2{font-size:clamp(2rem,10vw,2.7rem)}.cap p{font-size:1.02rem}
-  .head{top:82px}.head h2{font-size:1.75rem}.head p{font-size:.95rem;margin-top:.35em}
+  .head{top:76px}.head h2{font-size:min(1.75rem,6.15vw);white-space:nowrap}.head p{font-size:.95rem;margin-top:.35em}
   .acts{gap:8px;margin-top:1.1em}.acts .btn{min-height:52px;font-size:.97rem;padding:.4em .6em;flex:1 1 auto}
   .fin h2{font-size:clamp(2rem,10.2vw,2.7rem)}.fin .in{padding-bottom:12px}.fin .in>p{font-size:.98rem;margin-top:.6em}.fin .in>.truth{font-size:.84rem;margin-top:.9em}.clock .num{font-size:clamp(2.8rem,15.4vw,4.4rem)}.clock .swap{min-height:4.4em}footer{font-size:.84rem;line-height:1.36;padding-top:9px;padding-bottom:11px}.one{font-size:.8rem}.one b{font-size:1.15rem}
 }
-@media(max-width:700px){footer .site{flex-wrap:nowrap;justify-content:space-between;gap:0 8px}footer .site a:last-child{display:none}}
-@media(max-height:780px) and (max-width:700px){
-  .hero{padding-top:66px;padding-bottom:7px}.sb{min-height:42px}.rd canvas{display:none}.shr{margin-top:9px}.say{margin-top:.4em}.fin h2{font-size:clamp(1.9rem,9.6vw,2.3rem)}footer{padding-top:7px;padding-bottom:8px}.fin .in>p{font-size:.93rem}.fin .in>.truth{margin-top:.7em}.acts{margin-top:.9em}.acts .btn{min-height:48px}
+@media(max-width:700px){
+  .gcap h2{font-size:clamp(1.85rem,9.2vw,2.5rem)}.gcap>p:not(.when){font-size:1rem;margin-top:.6em;min-height:5.7em}.gcap .ctl{margin-top:.6em;padding:8px 14px 2px}.set{gap:6px;margin-top:.7em}.set button{min-height:46px;flex:1 1 40%;padding:5px 10px;font-size:.94rem}.gcap .you2{font-size:.93rem;margin-top:.7em}.tag{font-size:.82rem;padding:4px 8px}
+  .rd b{font-size:.86rem}#why li{grid-template-columns:minmax(0,1fr);gap:6px}.w3{display:none}
 }
-@media(max-height:600px) and (max-width:700px){.fin h2{font-size:1.45rem}.fin .in>p:not(.truth){display:none}.acts{margin-top:.6em}.acts .btn{min-height:44px}.fin .in>.truth{margin-top:.5em}.fin .in{padding-bottom:5px}footer{line-height:1.3;padding-top:5px;padding-bottom:4px}}
-@media(max-height:760px) and (min-width:1101px){.fin h2{font-size:clamp(2.4rem,4.3vw,4rem)}.acts .btn{min-height:50px}footer{padding:9px var(--side) 10px}.rd{min-height:29px}h1{font-size:clamp(2.6rem,3.9vw,4.2rem)}.card{padding:12px 18px}.head{top:86px}}
+@media(max-height:780px) and (max-width:700px){
+  .hero{padding-top:62px;padding-bottom:6px}#reads{display:none}.globe{min-height:34vw}.row{margin-top:6px}.say{margin-top:.35em;font-size:.97rem}.time{margin-top:7px;padding:4px 12px 5px}.sfine{margin-top:5px}.fin h2{font-size:clamp(1.9rem,9.6vw,2.3rem)}footer{padding-top:7px;padding-bottom:8px}.fin .in>p{font-size:.93rem}.fin .in>.truth{margin-top:.7em}.acts{margin-top:.9em}.acts .btn{min-height:48px}
+}
+@media(max-height:850px) and (min-width:1101px){.hero{padding:70px var(--side) 12px;gap:8px 20px}.sb{min-height:36px;font-size:.86rem}.row{margin-top:8px}.sbtns{margin-top:5px;gap:5px}.say{font-size:clamp(1rem,1.2vw,1.14rem);margin-top:.7em}.sh{font-size:.94rem}.time{padding:6px 18px 6px}.tl{height:83px;margin-top:2px}.fl span{top:calc(10px + var(--r,0)*15px)}.bars{height:38px}.axis{top:48px}.fl{top:44px}.hand{height:51px}.tq{min-height:36px}.yl b{font-size:1.5rem}}
+@media(max-height:760px) and (min-width:1101px){.fin h2{font-size:clamp(2.4rem,4.3vw,4rem)}.acts .btn{min-height:50px}footer{padding:9px var(--side) 10px}.rd{min-height:28px}h1{font-size:clamp(2.4rem,3.4vw,3.6rem)}.card{padding:10px 18px}.head{top:78px}}
 @media(max-height:660px),(max-height:720px) and (max-width:700px){.head p{display:none}}
 
 .bar{position:fixed;inset:0 0 auto;z-index:7;display:none;gap:3px;height:3px;pointer-events:none}.bar i{flex:1;background:rgba(127,140,147,.45);overflow:hidden}.bar i::after{content:"";display:block;height:100%;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:0 50%}.spr .bar i::after{background:#fff}
 @media(max-width:1100px){.bar{display:flex}}
 /* the first screen fades with the scroll itself, even while the page is busy starting */
 @keyframes gone{from{opacity:1}to{opacity:0}}
-@supports (animation-timeline:scroll()){.gl .left,.gl .card,.gl .left>*{animation:gone linear both;animation-timeline:scroll(root);animation-range:calc(var(--over,0px) + 6px) calc(var(--over,0px) + 20vh)}}
+@supports (animation-timeline:scroll()){.gl .left,.gl .card,.gl .time,.gl .left>*{animation:gone linear both;animation-timeline:scroll(root);animation-range:calc(var(--over,0px) + 6px) calc(var(--over,0px) + 20vh)}}
 @supports (animation-timeline:scroll()){@media(min-width:1101px){.gl .left>*{animation:none}}@media(max-width:1100px){.gl .left{animation:none}}}
 /* when the moving picture is not available, everything still reads in order */
 html:not(.gl) .scene{height:auto;background:var(--space)}html:not(.gl) .st{position:relative;height:auto;padding:60px 0;overflow:visible}
-html:not(.gl) .cap,html:not(.gl) .head,html:not(.gl) .dock{position:relative;inset:auto;left:auto;bottom:auto;top:auto;padding:0 var(--side);margin-bottom:40px;opacity:1;transform:none;max-width:none}
+html:not(.gl) .tag{display:none}html:not(.gl) .gate{margin-top:0}html:not(.gl) .cap,html:not(.gl) .head,html:not(.gl) .dock{position:relative;inset:auto;left:auto;bottom:auto;top:auto;padding:0 var(--side);margin-bottom:40px;opacity:1;transform:none;max-width:none}
 html:not(.gl) #sky,html:not(.gl) #labs,html:not(.gl) #nodes,html:not(.gl) .globe{display:none}
-html:not(.gl) .top{position:absolute}html:not(.gl) .tabs{display:flex}html:not(.gl) .chips{display:flex;flex-wrap:wrap}
+html:not(.gl) .top{position:absolute}html:not(.gl) .tabs{display:flex}html:not(.gl) .chips{display:flex;flex-wrap:wrap;gap:8px 6px}html:not(.gl) .rule li{opacity:1}
 html:not(.gl) .tabs button{border:0;background:none;color:#fff;font-weight:700;min-height:44px;margin-right:18px;padding:0}html:not(.gl) .tabs button[aria-selected=true]{text-decoration:underline;text-underline-offset:6px}
-html:not(.gl) .pic{display:none}html:not(.gl) .fin{position:relative;display:block}html:not(.gl) .map,html:not(.gl) .now{margin-top:0}html:not(.gl) .hero{position:relative}html:not(.gl) #top::after,html:not(.gl) .one,html:not(.gl) .bar,html:not(.gl) .three{display:none}html:not(.gl) .swap p{grid-area:auto;opacity:1;transform:none}html:not(.gl) #st3{padding-bottom:0}
-html:not(.js) .map,html:not(.js) .shr,html:not(.js) .cardh{display:none!important}
+html:not(.gl) .pic,html:not(.gl) .yrun{display:none}html:not(.gl) .ctls{grid-template-columns:minmax(0,1fr)}html:not(.gl) .head{display:block}html:not(.gl) .hero{grid-template-columns:minmax(0,1fr) 340px}html:not(.gl) .fin{position:relative;display:block}html:not(.gl) .map,html:not(.gl) .now{margin-top:0}html:not(.gl) .hero{position:relative}html:not(.gl) #top::after,html:not(.gl) .one,html:not(.gl) .bar,html:not(.gl) .three{display:none}html:not(.gl) .swap p{grid-area:auto;opacity:1;transform:none}html:not(.gl) #st3{padding-bottom:0}
+html:not(.js) .map,html:not(.js) .gate,html:not(.js) .row,html:not(.js) .time,html:not(.js) .cardh{display:none!important}
+footer .site{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}footer .site a,.truth a{color:#fff;font-weight:600;text-underline-offset:3px}footer .site a{padding:5px 0;text-decoration:none}footer .site a:hover{text-decoration:underline}
+@media(max-width:700px){footer .site{flex-wrap:nowrap;justify-content:space-between;gap:0 8px}footer .site a:last-child{display:none}}
+@media(max-height:600px) and (max-width:700px){.fin h2{font-size:1.45rem}.fin .in>p:not(.truth){display:none}.acts{margin-top:.6em}.acts .btn{min-height:44px}.fin .in>.truth{margin-top:.5em}.fin .in{padding-bottom:5px}footer{line-height:1.3;padding-top:5px;padding-bottom:4px}}
+/* a phone held sideways */
+@media(max-height:500px) and (orientation:landscape) and (max-width:1100px){.fin h2{font-size:1.5rem}.fin .in>p:not(.truth){display:none}.acts{margin-top:.5em}.acts .btn{min-height:44px}.fin .in>.truth{margin-top:.5em}.fin .in{padding-bottom:6px}footer{line-height:1.3;padding-top:6px;padding-bottom:4px}.tabs,.chips,#stg .tag{display:none}.head{top:62px}.head h2{font-size:1.4rem}.head p{display:none}}
 </style>
 </head>
 <body>
@@ -262,65 +308,82 @@ html:not(.js) .map,html:not(.js) .shr,html:not(.js) .cardh{display:none!importan
 <header class="top">
   <a class="brand" href="#top"><img src="/world/logo.png" alt="" width="30" height="30">Graycommit</a>
   <nav class="three" aria-label="The three stages of this page"><a href="#top" data-go="0"><b>1</b>The world</a><a href="#map" data-go="1"><b>2</b>Your money</a><a href="#now" data-go="2"><b>3</b>All at once</a></nav>
-  <a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open the app</a>
+  <div class="tr"><button class="lnk whyb tp" type="button" data-why>Founder’s thesis</button><a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open the app</a></div>
 </header>
-<noscript><p class="nojs">The futures on this page need JavaScript. The app is at markets.graycommit.com.</p></noscript>
+<noscript><p class="nojs">The world on this page needs JavaScript. The app is at markets.graycommit.com.</p></noscript>
 
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
 <main id="main">
 <section id="top"><div class="hero">
   <div class="left">
-    <h1><span>Move the world.</span> <span>Watch your</span> <span>money move.</span></h1>
-    <p class="say" id="say">Oil, chips, ships, rates and rain can all reach your money. Pick one and watch it travel.</p>
-    <div class="shr"><h2 class="sh" id="sh">Pick an event</h2><button class="feed" type="button">Pause the demo feed</button></div>
-    <div class="sbtns" id="sbtns" role="group" aria-labelledby="sh"></div>
-    <p class="cue" id="cue">Now scroll <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 1v13M2.5 8.5 8 14l5.5-5.5"/></svg></p>
-    <p class="fine sfine">Hypothetical demo. Not a forecast, not advice. <button class="lnk" type="button" data-how>How it works</button></p>
+    <h1><span>Move the world.</span> <span>Watch your <span class="j">money move.</span></span></h1>
+    <p class="say" id="say">One world, from today to 2050. Block its oil, cut US rates, switch on fusion or bring an asteroid home. Pick one, then change its year.</p>
+    <div class="row"><h2 class="sh" id="sh0"><span class="l">Could happen today</span><span class="s" aria-hidden="true">Now</span></h2><div class="sbtns" id="sb0" role="group" aria-labelledby="sh0"></div></div>
+    <div class="row"><h2 class="sh" id="sh1"><span class="l">Could come next</span><span class="s" aria-hidden="true">Next</span></h2><div class="sbtns" id="sb1" role="group" aria-labelledby="sh1"></div></div>
+    <p class="fine sfine">Hypothetical. Not a forecast, not advice. <button class="lnk" type="button" data-how>How it works</button></p>
   </div>
   <div class="globe" id="globe"></div>
   <div class="card">
     <div class="start"><label for="amt">Sample</label><input id="amt" type="text" inputmode="numeric" autocomplete="off" maxlength="18" value="₹10,00,000"><span class="ver" role="group" aria-label="Version of this page"><button type="button" data-v="INR" aria-pressed="true">India</button><button type="button" data-v="USD" aria-pressed="false">US</button></span></div>
     <div class="vals"><b id="val">₹10,00,000</b><span id="chg">Steady</span></div>
-    <p class="cardh">The world it lives in</p>
+    <p class="cardh" id="cardh">The world in 2027</p>
     <div id="reads"></div>
-    <p class="fine">Starting values are from December 2026. Hypothetical results from <span id="whose">sample assumptions</span>. Not a forecast, not advice. <button class="lnk" type="button" data-how>How it works</button></p>
+    <p class="fine">Real values from December 2026, then <span id="whose">sample assumptions</span> and made-up years. Hypothetical results. Not a forecast, not advice. <button class="lnk" type="button" data-how>How it works</button></p>
+  </div>
+  <div class="time" id="time">
+    <div class="tq"><label class="yl" for="yr"><span class="l" id="yl0">The year is</span><span class="s" id="yl1">The year is</span> <b id="yv">2027</b></label><span class="yh" id="yh">Pick an event, then drag the year.</span>
+      <span class="tb"><button class="add" type="button" id="add" aria-pressed="false" disabled><span>+ Add<span class="w5"> another</span></span></button><button class="feed" type="button">Pause demo</button><span class="cue" id="cue">Now scroll <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 1v13M2.5 8.5 8 14l5.5-5.5"/></svg></span></span></div>
+    <div class="tl" id="tl"><div class="bars" id="bars" aria-hidden="true"></div><div class="axis"></div><div class="hand" id="hand" data-y="2027"></div><input type="range" id="yr" min="2027" max="2050" step="1" value="2027"><div class="flags" id="flags" aria-hidden="true"></div></div>
   </div>
 </div></section>
 
 <section class="scene many" id="many"><div class="st shade" id="st1">
-  <div class="cap" data-a="0.02" data-b="0.17"><h2>That was one future.</h2></div>
-  <div class="cap" data-a="0.19" data-b="0.42"><span class="num" id="cnt">25,000</span><p>made-up futures, counting out from that one. Same sample, same 90 days.</p></div>
-  <div class="cap" data-a="0.46" data-b="0.975"><h2><span id="fitn">A few</span> still fit.</h2><ol class="rule" id="rule"></ol><p id="fitp">Every change in the world rules futures out.</p></div>
+  <div class="cap" data-a="0.02" data-b="0.14"><h2>That was one history.</h2></div>
+  <div class="cap" data-a="0.16" data-b="0.335"><span class="num" id="cnt">25,000</span><p>made-up histories, counting out from that one. Each has its own events, in its own years.</p></div>
+  <div class="cap yrun" data-a="0.36" data-b="0.555"><span class="num" id="yrs">2027</span><p>All of them run at once. <i class="key"></i> does better than most that year, <i class="key r"></i> does worse.</p></div>
+  <div class="cap" data-a="0.585" data-b="0.98"><h2><span id="fitn">A few</span> look like yours.</h2><ol class="rule" id="rule"></ol><p id="fitp">Every change in the world rules histories out.</p></div>
 </div></section>
 
 <section class="scene map" id="map"><div class="st shade" id="st2">
-  <div class="cap step" data-a="0.075" data-b="0.205"><p class="when" id="w1">Day 0</p><h2 id="l1"></h2><p id="p1"></p></div>
+  <div class="cap step" data-a="0.075" data-b="0.205"><p class="when" id="w1">2027</p><h2 id="l1"></h2><p id="p1"></p></div>
   <div class="cap step" data-a="0.235" data-b="0.375"><p class="when" id="w2"></p><h2 id="l2"></h2><p id="p2"></p></div>
   <div class="cap step" data-a="0.405" data-b="0.545"><p class="when" id="w3"></p><h2 id="l3"></h2><p id="p3"></p></div>
-  <div class="cap step" data-a="0.575" data-b="0.705"><p class="when" id="w4">Day 90</p><h2 id="l4"></h2><p id="p4"></p></div>
-  <div class="head" id="h5" data-a="0.75" data-b="0.985"><h2>Touch anything. All of it answers.</h2><p id="p5"></p></div>
+  <div class="cap step" data-a="0.575" data-b="0.705"><p class="when" id="w4"></p><h2 id="l4"></h2><p id="p4"></p></div>
+  <div class="head" id="h5" data-a="0.75" data-b="0.985"><h2>Same event. Another year.</h2><p id="p5"></p></div>
   <div class="dock" id="dock" data-a="0.77" data-b="0.985">
     <div class="tabs" role="tablist" aria-label="What to change"><button type="button" role="tab" data-t="s" aria-selected="true">Events</button><button type="button" role="tab" data-t="r" aria-selected="false">Readings</button><button type="button" role="tab" data-t="h" aria-selected="false">My sample</button></div>
     <div class="chips" id="chips"></div>
-    <p class="hint">Click an event to start it, a reading to move it, a business to add or remove it.</p>
-    <div class="ctl"><label for="rv"><span id="rn">Oil</span><b id="rx"></b></label><input type="range" id="rv"><button class="free" type="button" id="free" disabled>Let it move</button><button class="feed" type="button">Pause the demo feed</button></div>
+    <p class="hint">Drag the year and the links change with it. Click an event to add it, a reading to hold it, a business to add or remove it.</p>
+    <div class="ctls" id="ctls" data-t="s"><div class="ctl yc"><label for="yr2"><span id="yn2">The year is</span><b id="yv2">2027</b></label><input type="range" id="yr2" min="2027" max="2050" step="1" value="2027"><button class="feed" type="button">Pause demo</button></div>
+    <div class="ctl rc"><label for="rv"><span id="rn">Oil</span><b id="rx"></b></label><input type="range" id="rv"><button class="free" type="button" id="free" disabled>Let it move</button></div></div>
+  </div>
+</div></section>
+
+<section class="scene gate" id="gate"><div class="st shade" id="stg">
+  <div class="tag" id="g-wait"></div><div class="tag" id="g-own"></div><div class="tag" id="g-done"></div><div class="tag" id="g-mk"></div><div class="tag" id="g-left"></div><div class="tag" id="g-right"></div>
+  <div class="cap gcap" id="g1" data-a="0.07" data-b="0.585"><p class="when" id="gw"></p><h2 id="gh"></h2><p id="gp"></p>
+    <div class="ctl"><label for="gs"><span id="gn">The trip home</span><b id="gv"></b></label><input type="range" id="gs" min="600" max="1200" step="10" value="600"></div>
+  </div>
+  <div class="cap gcap" id="g2" data-a="0.635" data-b="0.985"><h2 id="gc"></h2><p id="gq" aria-live="polite"></p>
+    <div class="set" id="claims" role="group" aria-label="What the contract says"><button type="button" data-k="0" aria-pressed="false">The factory keeps it</button><button type="button" data-k="0.5" aria-pressed="false">They split it</button><button type="button" data-k="1" aria-pressed="false">The customer keeps it</button></div>
+    <div class="set"><button type="button" data-why>Why we want to catch this</button></div>
   </div>
 </div></section>
 
 <section class="scene now" id="now"><div class="st shade" id="st3">
-  <div class="cap clock" data-a="0.03" data-b="0.60"><span class="num" id="left">90 days</span><div class="swap" id="swap">
-    <p class="on">is how long this demo gives an event to reach you.</p>
-    <p>Now imagine the same 90 days in a world 100 times faster.</p>
-    <p>Then 100 times faster again. Everything lands on the same morning.</p>
-    <p>Nothing arrives alone any more.</p>
+  <div class="cap clock" data-a="0.03" data-b="0.60"><span class="num" id="left">23 years</span><div class="swap" id="swap">
+    <p class="on">is how long this demo takes to get from today to 2050.</p>
+    <p>Make discovery 100 times faster. Everyone spots the same chance at the same moment.</p>
+    <p>Make building 100 times faster too. Rivals arrive, and yesterday’s price is gone.</p>
+    <p>Now let machines decide. All sixteen events land on the same morning.</p>
   </div></div>
-  <div class="one" id="one" aria-hidden="true"><b></b><span>one made-up future</span></div>
+  <div class="one" id="one" aria-hidden="true"><b></b><span id="oney">one made-up history</span></div>
   <div class="fin" id="fin" data-a="0.86" data-b="9">
     <div class="in">
       <h2><span>Nobody can tell you the future.</span> <span>Here are 25,000.</span></h2>
-      <p>No tips and no forecasts. Every link in this demo is open for you to change.<span class="pic"> Touch a light to see one future.</span></p>
-      <div class="acts"><a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open Graycommit</a><a class="btn line" href="#top" id="again">Start again</a></div>
-      <p class="truth">The app today has stock screens, company reports and calculators. This demo is not in the app yet. <a href="/product">See the app</a></p>
+      <p>No tips and no forecasts. Every link and every year in this demo is open for you to change.<span class="pic"> Touch a light to see one history.</span></p>
+      <div class="acts"><a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open Graycommit</a><button class="btn line w3" type="button" data-why>Founder’s thesis</button><a class="btn line" href="#top" id="again">Start again</a></div>
+      <p class="truth">The app today has stock screens, company reports and calculators. This demo is not in the app yet. <a href="/product">See the app</a> <button class="lnk" type="button" data-why>Read the founder’s thesis</button></p>
     </div>
     <footer>
     <p>These results are hypothetical and come from assumptions. They do not reflect actual investment results, are not guarantees of future results and say nothing about how likely any future is. You can lose money when you invest. <button class="lnk" type="button" data-how>How this works</button></p>
@@ -331,6 +394,32 @@ html:not(.js) .map,html:not(.js) .shr,html:not(.js) .cardh{display:none!importan
 </div></section>
 </main>
 <div id="nodes"></div>
+
+<dialog id="why" aria-labelledby="whyh">
+  <div class="hh"><span>Founder’s thesis</span><button class="x" type="button" data-shut2>Close</button></div>
+  <h2 id="whyh">What if intelligence were free?</h2>
+  <p class="lead">Imagine a million analysts spot the same opportunity at the same instant. Every factory they want can be built by morning. The money still has to come from someone.</p>
+  <p>We think investors will need a way to settle competing claims on the same future money. One customer cannot hand the same dollar to two suppliers. Today, two separate forecasts can quietly assume that it will.</p>
+  <h3>Take away every advantage</h3>
+  <ol>
+    <li><b>100×</b><div><h4>First, make discovery 100 times faster</h4><p>Everyone sees the orbital factory. Few would pay twice to learn that launch costs fell. Look downstream, at who has the right to charge for the trip home.</p></div></li>
+    <li><b>100×</b><div><h4>Then make building 100 times faster</h4><p>Rivals build more ways home. Volume rises and the fee collapses. A forecast based on yesterday’s price now says too much.</p></div></li>
+    <li><b>Now</b><div><h4>Then give the machines authority</h4><p>One agent credits the whole saving to the factory. Another passes it to the customer. A third wants to reuse both. The contract, the open question and the investor’s own rules have to meet before either number can be trusted.</p></div></li>
+  </ol>
+  <h3>The product we want to build</h3>
+  <p>A common record of claims on future money. Each claim would name who pays, how much, for which period, by what right, in what order, and who benefits in the end. When two models assign the same money twice, the record would flag it, say what would settle it, and send the correction to both.</p>
+  <p>A stronger AI model could propose more links between filings, contracts and industries. The investor would decide which evidence to admit, who may change the record, and when that permission runs out. Changing the model should leave the history intact.</p>
+  <h3>Why the big AI labs do not make this pointless</h3>
+  <p>Give a general model the same evidence, rules and time, and it may repeat every sum on this page. Our bet is that keeping the identities, exceptions, disputes and approvals straight, across many systems, is worth paying for. An investor keeps their own reasoning, can take their records with them, and chooses their own models.</p>
+  <h3>Where it would start</h3>
+  <p>With a fund whose stock and credit teams cover the same AI infrastructure contracts. Take one past price change, rebuild both forecasts as they stood, find what was counted twice, and hand back a corrected brief with its sources.</p>
+  <h3>What would prove us wrong</h3>
+  <p>We would test it on past cases that two people have labelled separately, against the fund’s own desk and a general AI model, and change the model halfway through. We would count missed conflicts, false alarms and hours spent.</p>
+  <p>We should stop if the work does not get lighter, if important misses get worse, or if nobody sets aside a budget for it. We have no results to report yet.</p>
+  <blockquote>Every machine can write the next forecast. We want Graycommit to catch the dollar that appears in two of them.</blockquote>
+  <p class="note">This is what we want to build. It is not in the app today. Graycommit is not registered with SEBI as an investment adviser or research analyst. We provide data and tools for your own research, not investment advice.</p>
+  <div class="acts"><a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open Graycommit</a><button class="btn line" type="button" data-shut2>Back to the demo</button></div>
+</dialog>
 
 <dialog id="how" aria-labelledby="howh">
   <div class="hh"><h2 id="howh">How this works</h2><button class="x" type="button" data-shut>Close</button></div>
@@ -351,20 +440,26 @@ html:not(.js) .map,html:not(.js) .shr,html:not(.js) .cardh{display:none!importan
     <p>Graycommit is not registered with any other financial regulator. Rules differ, so check your own regulator’s register before you take advice from anyone.</p>
   </div>
   <h3>What it does</h3>
-  <p>You make something happen. The demo moves nine readings, such as oil, shipping and US rates, by set amounts. Each reading then moves the kinds of holding in your sample, by set amounts. Your sample amount is split equally between them.</p>
-  <p>The 25,000 futures are random mixes of six events and ordinary ups and downs, put through the same links. They are made up. They say nothing about how likely anything is.</p>
+  <p>You make something happen and choose its year. The demo moves seventeen readings, from oil and US rates to launch costs, by set amounts. Each reading then moves the kinds of holding in your sample, by set amounts. Your sample amount is split equally between them.</p>
+  <p>The change you see is the difference your event makes: the same world with it, compared with the same world without it. We measure it six months after an event that could happen today, and about a year after one that comes later.</p>
+  <h3>One world, today and later</h3>
+  <p>Eight of the events could happen today. The other eight are imagined. All of them run in the same world, and they change each other in two ways. An event can bring a later one closer or push it back. And once a later one has arrived, it changes how strongly the older links work. After fusion power, for example, this demo lets blocked oil do much less.</p>
+  <p>We made up every year. We are not saying that any of this will happen, or when.</p>
+  <p>The 25,000 histories are random mixes of the same sixteen events, with random years, random strengths and ordinary ups and downs, put through the same links. They are made up. They say nothing about how likely anything is.</p>
+  <h3>The gate</h3>
+  <p>When something gets cheap, something beside it gets scarce. At the gate, the fee is highest while the scarce part is short and falls in a straight line until there is room for all. We leave out fixed costs, taxes and rivals who never make it. Whether the maker or the customer keeps the saving is a choice you make in the demo. In real life a contract decides.</p>
   <h3>What it leaves out</h3>
-  <ul><li>Real companies, shares and funds. It only knows twelve broad kinds of holding.</li><li>Fees, tax, dividends and the cost of dealing.</li><li>Everything else that moves a market, from elections to plain luck.</li></ul>
+  <ul><li>Real companies, shares and funds. It only knows fourteen broad kinds of holding.</li><li>Fees, tax, dividends and the cost of dealing.</li><li>Everything else that moves a market, from elections to plain luck.</li></ul>
   <p>So a real loss could be bigger, faster, or come from somewhere this demo never looks.</p>
   <h3>What the results are</h3>
   <p><b>Important: the results this demo generates are hypothetical in nature, do not reflect actual investment results and are not guarantees of future results.</b> They come from assumptions, and they change with each use and over time.</p>
-  <p>We chose the links for this demo. They have not been tested against past markets. The twelve kinds are examples, not recommendations. They were picked because they react differently, not to show that one is better than another. None is preferred, and others could do as well or better.</p>
+  <p>We chose the links for this demo. They have not been tested against past markets. The fourteen kinds are examples, not recommendations. They were picked because they react differently, not to show that one is better than another. None is preferred, and others could do as well or better.</p>
   <p>Investments can fall as well as rise, and you can lose money. Please do not use this demo to choose, buy, keep or sell one. Speak to someone registered to give advice where you live.</p>
   <h3>Change the links</h3>
-  <p>Think we have one wrong? Change it, and all 25,000 futures are worked out again.</p>
+  <p>Think we have a strength or a year wrong? Change it, and all 25,000 histories are worked out again.</p>
   <details id="open"><summary>Open every link</summary><button class="free" type="button" id="ours" disabled>Put ours back</button><div id="rules"></div></details>
-  <h3>Where today’s values come from</h3>
-  <p>Oil (Brent), the US 10-year rate, the rupee and market fear (VIX) start from their closes on 24 December 2026. Shipping starts from Drewry’s World Container Index of 17 December 2026. The other readings start at “normal”. Every change after that is made up.</p>
+  <h3>Where the starting values come from</h3>
+  <p>Oil (Brent), the US 10-year rate, the rupee and market fear (VIX) start from their closes on 24 December 2026. Shipping starts from Drewry’s World Container Index of 17 December 2026. The other readings are measured against today. Every change after that is made up.</p>
   <h3>Who we are</h3>
   <p>Graycommit is run by Ritlo Technologies Private Limited. What you type on this page stays in your browser. Write to <a href="mailto:info@graycommit.com">info@graycommit.com</a>, or read our <a href="https://graycommit.com/termsofservice" target="_blank" rel="noopener">terms</a> and <a href="https://graycommit.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
 </dialog>
