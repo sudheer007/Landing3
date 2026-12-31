@@ -89,13 +89,13 @@
     /* ---- dots of land on the world being looked at, and the lines across it ---- */
     const D = NEAR.toFixed(1), FRAG = `in float vA;in float vC;uniform vec3 uCol;out vec4 o;void main(){float a=vA*(1.-smoothstep(.36,.5,length(gl_PointCoord-.5)));vec3 c=mix(uCol,vec3(1.),vC);o=vec4(c*a,a);}`;
     const HEAD = `in vec4 a;uniform mat3 uTurn;uniform vec2 uHalf,uC,uFade;uniform float uR,uP,uOut,uAlpha;out float vA;out float vC;vec3 place(vec3 a){vec3 p=uTurn*a;return vec3(p.xy*(${D}/(${D}-p.z)),p.z);}
-      float side(float x){return mix(smoothstep(uFade.x,uFade.y,x),1.,uOut);}`;
+      float side(float x){return mix(smoothstep(uFade.x,uFade.y,x),1.,uOut);}float menu(float y){return 1.-smoothstep(uHalf.y-92.,uHalf.y-60.,y);}`;
     const pDot = prog(HEAD + `uniform vec3 uE[3];uniform vec2 uW[3];void main(){float d=0.;for(int i=0;i<3;i++){float q=(acos(clamp(dot(a.xyz,uE[i]),-1.,1.))-uW[i].x)/.1;d+=uW[i].y*exp(-q*q);}
       vec3 p=place(a.xyz*(1.+d));vec2 s=uC+p.xy*uR;gl_Position=vec4(s/uHalf,0.,1.);vA=mix(.07,.88,smoothstep(.26,.46,p.z))*side(s.x)*uAlpha;vC=clamp(d*7.,0.,1.);gl_PointSize=uP*(.8+.4*a.w)*(1.+d*9.)*(.72+.4*max(p.z,0.));}`, FRAG);
     const pArc = prog(HEAD + `uniform float uT,uM,uHead,uSize;void main(){vec3 p=place(a.xyz);vec2 s=uC+p.xy*uR;gl_Position=vec4(s/uHalf,0.,1.);float hid=step(length(p.xy),${EDGE})*(1.-smoothstep(.2,.4,p.z));float v;float z=1.;
       if(uM<.5){float q=fract(a.w*2.-uT);v=.16+.8*smoothstep(.8,1.,q);z=.62+.8*smoothstep(.8,1.,q);vC=0.;}
       else{float on=step(a.w,uHead);float nr=1.-smoothstep(0.,.05,uHead-a.w);v=on;z=1.+1.5*nr*on*step(uHead,.999);vC=nr*on*step(uHead,.999);float q=fract(a.w-uT*.9);float glint=smoothstep(.94,1.,q)*step(.999,uHead);z+=glint*.9;vC=max(vC,glint);}
-      vA=v*(1.-hid*.96)*side(s.x)*uAlpha;gl_PointSize=uP*uSize*z;}`, FRAG);
+      vA=v*(1.-hid*.96)*side(s.x)*menu(s.y)*uAlpha;gl_PointSize=uP*uSize*z;}`, FRAG);
     const dotSet = n => { const p = landPoints(n).v, m = p.length / 3, a = new Float32Array(m * 4); for (let i = 0; i < m; i++) { a[i * 4] = p[i * 3]; a[i * 4 + 1] = p[i * 3 + 1]; a[i * 4 + 2] = p[i * 3 + 2]; a[i * 4 + 3] = seeds[i % N]; } return { v: vao([[pDot, 'a', buf(a), 4]]), n: m }; };
     let dots = null, dotN = 0;
     function arc(a, b, lift, n) {
@@ -110,7 +110,7 @@
     const CAPE = [[5.6, 80], [-12, 62], [-29, 38], [-35.8, 22], [-33, 15], [-8, -4], [9, -19], [28, -16], [43.6, -10.5], [49, -5], [51.2, 1.8]], GULF = [[29, 49.5], [26.6, 52.5], [26.5, 56.4], [24.5, 59]];
     const flip = a => a.slice().reverse(), LANES = [
       { p: ASIA.concat(RED, MED), n: 80, at: [30, 32.5], by: 'suez' }, { p: flip(ASIA.concat(RED, MED)), n: 60, at: [30, 32.5], by: 'suez' }, { p: ASIA.concat(CAPE), n: 90, on: 'suez' }, { p: flip(ASIA.concat(CAPE)), n: 60, on: 'suez' },
-      { p: GULF.concat([[12, 68], [5.6, 80]], flip(ASIA).slice(1)), n: 74, at: [26.5, 56.4], by: 'hormuz' }, { p: GULF.concat([[19, 71.5]]), n: 26, at: [26.5, 56.4], by: 'hormuz' }, { p: GULF.concat(RED.slice(0), MED), n: 30, at: [26.5, 56.4], by: 'hormuz', off: 'suez' },
+      { p: GULF.concat([[12, 68], [5.6, 80]], flip(ASIA).slice(1)), n: 74, at: [26.5, 56.4], by: 'hormuz', off: 'fusion' }, { p: GULF.concat([[19, 71.5]]), n: 26, at: [26.5, 56.4], by: 'hormuz', off: 'fusion' }, { p: GULF.concat(RED.slice(0), MED), n: 30, at: [26.5, 56.4], by: 'hormuz', off: 'suez' },
       { p: [[31, 122.5], [36, 142], [46, 170], [46, -160], [40, -135], [33.6, -118.5]], n: 60 }, { p: [[24.3, 122], [34, 141], [44, 170], [44, -160], [38, -130], [37.7, -123]], n: 34, off: 'taiwan' },
       { p: [[40.4, -73.5], [44, -50], [49.5, -12], [50.2, -1], [51.8, 3]], n: 36 }, { p: [[29, -94], [24.5, -82.5], [30, -76], [44, -35], [49.5, -8], [51.2, 1.8]], n: 30 }, { p: [[-24.2, -45.8], [-8, -33], [15, -24], [43.6, -11], [49, -5], [51.2, 1.8]], n: 26 },
       { p: [[-24.2, -45.8], [-36, 10], [-36.5, 24], [-20, 65], [-7, 104.8], [2, 107], [21.5, 115], [31, 122.5]], n: 34 }, { p: [[-20, 117], [-9, 116], [3, 121], [20, 121.8], [31, 122.5]], n: 30 }, { p: [[35, 140.5], [15, 146], [-10, 156], [-33.8, 152]], n: 20 }
@@ -129,6 +129,88 @@
           for (let k = 0; k < TAIL; k++) { const q = clamp(u - (still ? 0 : k * 0.0085 / l.len), 0, 1) * 260, j = Math.min(259, Math.floor(q)), f = q - j, t = l.t; for (let c = 0; c < 3; c++) shipA[o++] = t[j * 3 + c] * (1 - f) + t[j * 3 + 3 + c] * f; shipA[o++] = l.a[i] * edge * (1 - k * 0.27); } } });
       gl.bindBuffer(gl.ARRAY_BUFFER, bShip); gl.bufferSubData(gl.ARRAY_BUFFER, 0, shipA);
     }
+
+    /* ---- what each event draws on and around the planet, all in the same dots. a.w runs along the shape, and a glint follows it.
+       A shape can turn about its own axis, and the asteroid flies in along its trail ---- */
+    const pFut = prog(HEAD + `uniform float uT,uOn,uB;uniform vec3 uO;void main(){vec3 p=place(a.xyz+uO);vec2 s=uC+p.xy*uR;gl_Position=vec4(s/uHalf,0.,1.);float ins=step(length(p.xy),${EDGE}),hid=ins*(1.-smoothstep(.12,.36,p.z));
+      float q=fract(a.w-uT),g=smoothstep(.86,1.,q);vA=(uB+(1.-uB)*g)*(1.-hid)*mix(1.,.45,(1.-ins)*step(p.z,0.))*side(s.x)*menu(s.y)*uAlpha;vC=max(uOn*(1.-ins),0.);gl_PointSize=uP*(.55+.75*uB+(1.7-1.45*uB)*g)*(.9+.35*p.z);}`, FRAG);
+    const SOLID = { orbit: 0.86, fusion: 0.8, hearts: 0.8, taiwan: 0.86, farms: 0.74, asteroid: 0.3, rock: 0.95, monsoon: 0.66, metals: 0.66, hormuz: 0.9, suez: 0.5, robots: 0.66, rates: 0.42 }, futs = {}, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+    const spot = id => { const e = G.event(id); return G.dir(e.lat, e.lon); }, D0 = (la, lo) => G.dir(la, lo);
+    /* a flat place floating over a spot: x and y along the ground, h from the middle of the planet */
+    const over = c => { const u = unit(cross([0, 1, 0], c)), v = cross(c, u); return (x, y, h) => [u[0] * x + v[0] * y + c[0] * h, u[1] * x + v[1] * y + c[1] * h, u[2] * x + v[2] * y + c[2] * h]; };
+    const hoop = n => { const u = unit(cross(n, [0, 0, 1])), v = cross(n, u); return (t, r, h) => [0, 1, 2].map(i => (u[i] * Math.cos(t) + v[i] * Math.sin(t)) * r + n[i] * h); };
+    const CITY = [[25.2, 55.3], [28.6, 77.2], [1.3, 103.8], [35.7, 139.7], [51.5, -0.1], [40.7, -74], [34, -118], [-23.5, -46.6], [-33.9, 151.2], [6.5, 3.4], [30, 31.2], [19, 72.8], [22.3, 114.2], [48.9, 2.3], [55.7, 37.6], [-26.2, 28], [19.4, -99.1], [41, 29]];
+    const TRIP = q => { const o = spot('asteroid'), n = unit(cross(o, [0.35, 1, 0.1])), w = cross(n, o), a = -2.5 * q, r = 1.36 + 1.5 * q * q; return [0, 1, 2].map(i => (o[i] * Math.cos(a) + w[i] * Math.sin(a)) * r + n[i] * 0.5 * q); };
+    const FUT = {
+      /* now */
+      hormuz(put) {                                                                /* oil that cannot leave piles up round the Gulf */
+        [[29.3, 47.9], [26.6, 50.1], [25.2, 51.5], [24.2, 54.2], [29, 50.8], [27, 53.6], [30.3, 48.4]].forEach((q, k) => { const p = over(D0(q[0], q[1])), n = 9 + (k * 5 % 7); for (let h = 0; h < n; h++) for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28318; put(p(0.0105 * Math.cos(a), 0.0105 * Math.sin(a), 1.008 + h * 0.013), h / n * 0.8 + k * 0.11); } });
+      },
+      rates(put) {                                                                 /* cheap money runs out of New York */
+        const c = spot('rates'), p = over(c); [0.045, 0.08, 0.115].forEach((r, k) => { const n = 60 + k * 50; for (let i = 0; i < n; i++) put(p(r * Math.cos(i / n * 6.28318), r * Math.sin(i / n * 6.28318), 1.07 - k * 0.018), k * 0.12); });
+        CITY.concat([[37.8, -122.4], [43.7, -79.4], [-34.6, -58.4], [-1.3, 36.8], [31.2, 121.5], [37.5, 127], [59.3, 18], [13, 77.6]]).forEach((q, k) => { const d = D0(q[0], q[1]); if (dot(d, c) < 0.98) along(put, c, d, 0.03, 96, k * 0.13); });
+      },
+      taiwan(put) {                                                                /* one big chip over the island */
+        const p = over(spot('taiwan')), s = 0.0106, h = 1.17; for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) { const m = Math.max(Math.abs(i), Math.abs(j)); if (m >= 11 || m <= 4 || ((i % 4 === 0 || j % 4 === 0) && m < 11 && m > 5)) put(p(i * s, j * s, h), m / 12 * 0.8); }
+        for (let e = 0; e < 4; e++) for (let i = -4; i <= 4; i++) for (let k = 0; k < 5; k++) { const a = i * 0.028, b = 0.139 + k * 0.009, q = e & 1 ? b : -b; put(e < 2 ? p(q, a, h) : p(a, q, h), 0.82 + k * 0.03); } for (let k = 0; k < 15; k++) put(p(0, 0, 1.01 + k * 0.0107), k * 0.05);
+      },
+      suez(put) {                                                                  /* the long way round Africa */
+        const v = [[5.6, 80], [-12, 62], [-29, 38], [-35.8, 22], [-33, 15], [-8, -4], [9, -19], [28, -16], [43.6, -10.5], [49, -5]].map(q => D0(q[0], q[1])); for (let k = 0; k < v.length - 1; k++) { const w = Math.acos(clamp(dot(v[k], v[k + 1]), -1, 1)), n = Math.round(w / 0.0125); for (let i = 0; i < n; i++) { const f = i / n, a = Math.sin((1 - f) * w) / Math.sin(w), b = Math.sin(f * w) / Math.sin(w); put([0, 1, 2].map(c => (v[k][c] * a + v[k + 1][c] * b) * 1.012), (k + f) * 0.32); } }
+      },
+      monsoon(put) {                                                               /* one great turning cloud, and the rain under it */
+        const c = spot('monsoon'), p = over(c); let s = 1; const R = () => (s = s * 16807 % 2147483647) / 2147483647 - 0.5; for (let k = 0; k < 4; k++) for (let i = 0; i < 300; i++) { const q = i / 300, r = 0.018 + 0.25 * q, t = k * 1.5708 - q * 4.6, w = 0.006 + 0.026 * q; put(p(r * Math.cos(t) + R() * w * 1.6, r * Math.sin(t) + R() * w * 1.6, 1.105 - 0.03 * q + R() * 0.012), q * 1.6 + k * 0.25); }
+        for (let i = 0; i < 130; i++) { const r = 0.225 * Math.sqrt((i + 0.5) / 130), t = i * 2.39996; for (let k = 0; k < 6; k++) put(p(r * Math.cos(t), r * Math.sin(t), 1.07 - k * 0.0112), i * 0.618 + k * 0.045); } return { n: c, w: 0.32 };
+      },
+      agents(put) { const c = spot('agents'); CITY.concat([[47.6, -122.3], [41.9, -87.6], [30.3, -97.7], [43.7, -79.4], [53.3, -6.3], [52.5, 13.4], [59.3, 18], [13, 77.6], [17.4, 78.5], [14.6, 121], [31.2, 121.5], [37.5, 127], [-37.8, 145], [-34.6, -58.4], [4.7, -74], [-1.3, 36.8]]).forEach((q, k) => along(put, c, D0(q[0], q[1]), 0.02, 74, k * 0.21)); CITY.forEach((q, k) => { const p = over(D0(q[0], q[1])); for (let i = 0; i < 16; i++) put(p(((i & 3) - 1.5) * 0.013, ((i >> 2) - 1.5) * 0.013, 1.012), k * 0.17 + i * 0.03); }); },
+      metals(put) {                                                                /* the mine is full, and every line out of it is cut */
+        const c = spot('metals'), p = over(c); for (let h = 0; h < 11; h++) { const r = 0.1 * (1 - h / 11) + 0.004, n = Math.round(r * 380) + 3; for (let i = 0; i < n; i++) put(p(r * Math.cos(i / n * 6.28318 + h), r * Math.sin(i / n * 6.28318 + h), 1.01 + h * 0.0095), h * 0.07); }
+        [[35.7, 139.7], [37.5, 127], [24.8, 121], [52.5, 13.4], [48.1, 11.6], [42.3, -83], [47.6, -122.3], [28.6, 77.2], [51.5, -0.1], [55.7, 37.6], [-33.9, 151.2], [21, 105.8]].forEach((q, k) => { const a = arc(c, D0(q[0], q[1]), 0.05, 90); for (let i = 5; i <= 90; i++) if (i < 34 || (i > 40 && i % 9 === 0)) put([a[i * 4], a[i * 4 + 1], a[i * 4 + 2]], i < 34 ? i / 90 + k * 0.1 : 0); });
+      },
+      peace(put) {                                                                 /* one unbroken line through every capital */
+        const v = [[46.2, 6.1], [52.5, 13.4], [55.7, 37.6], [41.7, 44.8], [35.7, 51.4], [28.6, 77.2], [39.9, 116.4], [37.5, 127], [35.7, 139.7], [-6.2, 106.8], [-35.3, 149.1], [-0.2, -78.5], [38.9, -77], [-15.8, -47.9], [9, 7.5], [-1.3, 36.8], [31.8, 35.2], [38.7, -9.1]].map(q => D0(q[0], q[1])); v.forEach((a, i) => { for (let k = 0; k < 2; k++) along(put, a, v[(i + 1) % v.length], 0.018 + k * 0.022, 84, i * 0.4 + k * 0.5); });
+      },
+      /* next */
+      orbit(put) {                                                                 /* a ring of factories */
+        const n = unit([0.18, 0.95, 0.245]), at = hoop(n);
+        [1.33, 1.37, 1.41].forEach((r, k) => { for (let i = 0; i < 620; i++) { const t = i / 620 * 6.28318; put(at(t, r, 0), i / 620 * 3 + k * 0.33); } });
+        for (let k = 0; k < 14; k++) { const t0 = k / 14 * 6.28318; for (let i = 0; i < 9; i++) for (let j = -2; j <= 2; j++) put(at(t0 + (i - 4) * 0.011, 1.37 + j * 0.012, 0), k / 14 * 3); for (let i = -9; i <= 9; i++) if (Math.abs(i) > 2) for (let j = -1; j <= 1; j++) put(at(t0 + j * 0.016, 1.37, i * 0.013), k / 14 * 3 + Math.abs(i) * 0.02); } return { n, w: 0.045 };
+      },
+      fusion(put) {                                                                /* a small sun over France, and power running out of it */
+        const c = spot('fusion'), u = unit(cross(c, [0, 1, 0])), v = cross(c, u); for (let i = 0; i < 2600; i++) { const t = i * 2.39996, f = i * 0.7548777 % 1 * 6.28318, r = 0.19 + 0.066 * Math.cos(f), h = 1.2 + 0.066 * Math.sin(f); put([0, 1, 2].map(k => (u[k] * Math.cos(t) + v[k] * Math.sin(t)) * r + c[k] * h), (t / 6.28318) % 1 * 2 + f * 0.1); }
+        [[25, 55], [30, 31], [19, 72.8], [-34, 18.4], [34, -118], [-12, -77], [-32, 115.8], [24.7, 46.7], [33.6, -7.6], [40.7, -74], [31.2, 121.5], [59, 18]].forEach((q, k) => along(put, c, D0(q[0], q[1]), 0.03, 90, k * 0.13));
+      },
+      flight(put) {                                                                /* flights between every big city */
+        const C = CITY.map(q => D0(q[0], q[1])); let k = 0;
+        C.forEach((a, i) => C.forEach((b, j) => { if (j > i && dot(a, b) > -0.35 && (i * 7 + j * 5) % 3) along(put, i % 2 ? a : b, i % 2 ? b : a, 0.035, 56, (k++ * 0.618) % 1); }));
+      },
+      robots(put) {                                                                /* a column of robots on every stretch of land, waking outwards from Tokyo */
+        const o = spot('robots'), p = landPoints(2600).v; for (let i = 0; i < p.length; i += 3) { const v = [p[i], p[i + 1], p[i + 2]], d = Math.acos(clamp(dot(v, o), -1, 1)) / Math.PI, h = 3 + (i * 7919 % 7); for (let k = 0; k < h; k++) put(v.map(q => q * (1.012 + k * 0.014)), 3 - d * 3); }
+      },
+      hearts(put) {                                                                /* a double helix once round the planet */
+        const n = unit([0.116, 0.92, -0.41]), at = hoop(n);
+        for (let s = 0; s < 2; s++) for (let i = 0; i < 1300; i++) { const t = i / 1300 * 6.28318, f = t * 13 + s * Math.PI; put(at(t, 1.34 + 0.075 * Math.cos(f), 0.075 * Math.sin(f)), i / 1300 * 4); }
+        for (let i = 0; i < 104; i++) { const t = i / 104 * 6.28318, f = t * 13; for (let k = -4; k <= 4; k++) put(at(t, 1.34 + 0.075 * Math.cos(f) * k / 5, 0.075 * Math.sin(f) * k / 5), i / 104 * 4); } return { n, w: -0.05 };
+      },
+      think(put) {                                                                 /* one thought reaching everywhere */
+        const o = spot('think'), p = landPoints(330).v; for (let i = 0, k = 0; i < p.length; i += 3, k++) along(put, o, [p[i], p[i + 1], p[i + 2]], 0.03 + (k % 5) * 0.02, 64, (k * 0.618) % 1);
+      },
+      farms(put) {                                                                 /* food towers: floors of seeds, one above the other */
+        const floor = (c, h, R, n, w) => { const p = over(c); for (let i = 0; i < n; i++) { const r = R * Math.sqrt((i + 0.5) / n), t = i * 2.39996; put(p(r * Math.cos(t), r * Math.sin(t), h), r / R * 0.6 + w); } };
+        for (let k = 0; k < 6; k++) floor(spot('farms'), 1.05 + k * 0.05, 0.19 - k * 0.021, 300 - k * 34, k * 0.14);
+        CITY.concat([[-12, -77], [15, 30], [40, 116], [50, 20], [-3, -60]]).forEach((q, k) => { for (let f = 0; f < 3; f++) floor(D0(q[0], q[1]), 1.03 + f * 0.028, 0.05 - f * 0.009, 58 - f * 14, k * 0.17 + f * 0.1); });
+      },
+      asteroid(put) { for (let i = 0; i < 760; i++) { const q = 0.06 + i / 760 * 0.94, p = TRIP(q); put(p.map((v, k) => v + 0.012 * Math.sin(i * (2.1 + k))), i / 760 * 2.5); } },
+      rock(put) { const c = TRIP(0); for (let i = 0; i < 1500; i++) { const z = 1 - (i + 0.5) / 750, r = Math.sqrt(1 - z * z), t = i * 2.39996, d = [r * Math.cos(t), z, r * Math.sin(t)], b = 0.165 * (1 + 0.16 * Math.sin(d[0] * 3.1 + 1) * Math.cos(d[1] * 3.7) + 0.11 * Math.sin(d[2] * 6.3 + d[0] * 4) - 0.2 * Math.exp(-14 * (1 - dot(d, [0.55, 0.45, 0.7]))) - 0.17 * Math.exp(-20 * (1 - dot(d, [-0.4, -0.2, 0.89])))); put([0, 1, 2].map(k => c[k] + d[k] * b * (k === 0 ? 1.25 : 0.92)), t * 0.02); } }
+    };
+    function along(put, a, b, lift, n, w0) { const q = arc(a, b, lift, n); for (let i = 0; i <= n; i++) put([q[i * 4], q[i * 4 + 1], q[i * 4 + 2]], w0 + i / n); }
+    /* built when first needed, and again when the event has moved to another country */
+    function fut(id) {
+      const e = id === 'rock' ? 0 : G.event(id), key = e ? e.lat + ',' + e.lon : ''; if (futs[id] && futs[id].key === key) return futs[id]; const o = [], turnBy = FUT[id]((p, w) => o.push(p[0], p[1], p[2], ((w % 1) + 1) % 1)) || null;
+      return futs[id] = { v: vao([[pFut, 'a', buf(new Float32Array(o)), 4]]), n: o.length / 4, key, by: turnBy };
+    }
+    /* column by column: turn about an axis, then as the planet turns */
+    const about = (n, a) => { const c = Math.cos(a), s = Math.sin(a), k = 1 - c, x = n[0], y = n[1], z = n[2]; return [c + x * x * k, y * x * k + z * s, z * x * k - y * s, x * y * k - z * s, c + y * y * k, z * y * k + x * s, x * z * k + y * s, y * z * k - x * s, c + z * z * k]; };
+    const both = (m, r) => [0, 3, 6].flatMap(j => turn(m, [r[j], r[j + 1], r[j + 2]]));
 
     /* ---- the thin branches under the streams ---- */
     const bLine = gl.createBuffer(); let lineN = 0; const pLine = prog(`in vec3 a;uniform vec2 uHalf,uAt;uniform float uZ,uGrow;out float vA;void main(){gl_Position=vec4((uAt+vec2(a.x,-a.y)*uZ)/uHalf,0.,1.);vA=smoothstep(a.z-.25,a.z,uGrow);}`, `in float vA;uniform vec4 uCol;out vec4 o;void main(){float a=vA*uCol.a;o=vec4(uCol.rgb*a,a);}`), vLine = vao([[pLine, 'a', bLine, 3]]);
@@ -185,8 +267,13 @@
         gl.uniform3fv(P.u.uE, v.waves.flatMap(q => [q[0], q[1], q[2]])); gl.uniform2fv(P.u.uW, v.waves.flatMap(q => [q[3], q[4]])); gl.bindVertexArray(dots.v); gl.drawArrays(gl.POINTS, 0, dots.n);
       }
       if (w.life > 0.01 && w.R > 40) { base(pShip); P = pShip; gl.uniform1f(P.u.uP, clamp(w.R / 92, 1.5, 5) * dpr); gl.uniform1f(P.u.uAlpha, w.life * w.a); gl.uniform3f(P.u.uCol, 0.02, 0.22, 0.92); gl.bindVertexArray(vShip); gl.drawArrays(gl.POINTS, 0, shipN * TAIL); }
+      if (v.fut && w.R > 26) v.fut.forEach(q => { if (q[1] * w.life < 0.01) return; shape(q[0], q[1], q[2]); if (q[0] === 'asteroid') shape('rock', q[1], q[2]); });
+      function shape(id, a, come) {
+        const f = fut(id); base(pFut); P = pFut; if (f.by) gl.uniformMatrix3fv(P.u.uTurn, false, both(turnM, about(f.by.n, v.t * f.by.w))); let o = [0, 0, 0]; if (id === 'rock') { const p = TRIP(1 - smooth(0, 1, come === undefined ? 1 : come)), z = TRIP(0); o = [p[0] - z[0], p[1] - z[1], p[2] - z[2]]; }
+        gl.uniform3f(P.u.uO, o[0], o[1], o[2]); gl.uniform1f(P.u.uP, clamp(w.R / 118, 1.1, 3.4) * dpr); gl.uniform1f(P.u.uAlpha, a * w.life * w.a); gl.uniform1f(P.u.uT, (v.t * 0.16) % 1); gl.uniform1f(P.u.uOn, v.m > 0.5 ? 1 : 0); gl.uniform1f(P.u.uB, SOLID[id] || 0.36); gl.uniform3f(P.u.uCol, 0.02, 0.05, 0.065); gl.bindVertexArray(f.v); gl.drawArrays(gl.POINTS, 0, f.n);
+      }
       if (w.arcs && w.life > 0.01) {
-        base(pArc); P = pArc; gl.uniform1f(P.u.uP, dpr); gl.uniform1f(P.u.uAlpha, w.life); gl.uniform1f(P.u.uM, 1); gl.uniform3f(P.u.uCol, 0.05, 0.078, 0.09);
+        base(pArc); P = pArc; gl.uniform1f(P.u.uP, dpr * clamp(w.R / 200, 0.5, 1)); gl.uniform1f(P.u.uAlpha, w.life); gl.uniform1f(P.u.uM, 1); gl.uniform3f(P.u.uCol, 0.05, 0.078, 0.09);
         hits.forEach((h, i) => { gl.uniform1f(P.u.uT, (v.t / 3.4 + i * 0.17) % 1000); gl.uniform1f(P.u.uHead, clamp(v.day / h.r, 0, 1)); gl.uniform1f(P.u.uSize, 2.2 + 3.2 * h.big); gl.bindVertexArray(h.v); gl.drawArrays(gl.POINTS, 0, h.n); });
       }
     }
@@ -231,7 +318,7 @@
     const vDisc = vao([[pDisc, 'q', buf(new Float32Array([-1, -1, 3, -1, -1, 3])), 2]]);
 
     return {
-      gl, resize, draw, look, sail,
+      gl, resize, draw, look, sail, prep: id => { fut(id); if (id === 'asteroid') fut('rock'); },
       setLines(a) { gl.bindBuffer(gl.ARRAY_BUFFER, bLine); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); lineN = a.length / 3; },
       setRings(a, n) { gl.bindBuffer(gl.ARRAY_BUFFER, bRing); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW); ringN = n; },
       setBeams(a, n) { gl.bindBuffer(gl.ARRAY_BUFFER, bBeam); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW); beamN = n; },

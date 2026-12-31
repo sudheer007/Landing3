@@ -9,7 +9,7 @@ import { APP_SIGNUP_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const NAV = [
-  { label: 'Features', href: '/#features' },
+  { label: 'Features', href: '/product#features' },
   { label: 'Pricing',  href: '/pricing' },
   { label: 'FAQ',      href: '/pricing#faq' },
 ]

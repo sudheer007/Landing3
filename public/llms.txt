@@ -17,7 +17,8 @@ Graycommit is not registered with SEBI as an investment adviser or research anal
 
 ## Links
 
-- Home: https://graycommit.com/
+- Home (an interactive demo with hypothetical results, not in the app): https://graycommit.com/
+- The app, Graycommit Go: https://graycommit.com/product
 - Pricing and FAQ: https://graycommit.com/pricing
 - Android app: https://play.google.com/store/apps/details?id=com.graycommit.markets
 - Contact: info@graycommit.com

@@ -18,12 +18,13 @@ const RETIRED_PAGES = [
 ];
 
 const nextConfig: NextConfig = {
-  // The living world demo is a plain static page in public/world, shown at /world.
+  // The homepage is the living world demo, a plain static page in public/world.
+  // There is no src/app/page.tsx: the page about the app itself is /product.
   async rewrites() {
-    return [{ source: "/world", destination: "/world/index.html" }];
+    return [{ source: "/", destination: "/world/index.html" }];
   },
   async redirects() {
-    return RETIRED_PAGES.map((source) => ({ source, destination: "/", permanent: false }));
+    return [...RETIRED_PAGES, "/world"].map((source) => ({ source, destination: "/", permanent: false }));
   },
 };
 
