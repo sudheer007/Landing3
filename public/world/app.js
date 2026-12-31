@@ -73,7 +73,7 @@
   const set = (id, t) => { const e = $(id); if (e.innerHTML !== t) e.innerHTML = t; }, later = d => d < 1 ? 'Hours later' : d === 1 ? 'A day later' : d + ' days later';
   function words() {
     const m = plan.main, l = lead(), c = st.cur, mine = held(), f = plan.first, on = !!(m && (l || pinned())), D = v => plan.dx[IX[v]], P = (v, may) => G.phrase(v, plan.x[IX[v]], may);
-    set('#say', on || l ? sentence(true) : 'One world, from today to 2050. Block its oil, cut US rates, switch on fusion or bring an asteroid home. Pick one, then change its year.');
+    set('#say', on || l ? sentence(true) : 'One world, from today to 2050. Block its oil, cut US rates, switch on fusion or bring an asteroid home.');
     set('#p5', on || l ? sentence(true) : 'Pick an event, a reading or a business and watch it travel.'); gateWords(); set('#cardh', 'The world in ' + st.year); $('#cue').classList.toggle('on', on);
     set('#w1', String(st.year)); if (!on) { set('#l1', 'If nothing happens,'); set('#l2', 'the readings hold,'); set('#l3', 'your businesses hold,'); set('#l4', 'and the demo stays flat.'); ['#p1', '#p2', '#p3'].forEach(i => set(i, '')); set('#p4', 'Real markets move on quiet days too.'); set('#w2', 'A month later'); set('#w3', 'Two months later'); set('#w4', 'Six months later'); return; }
     const pin = !m.ev, v = pin ? m.via.slice(1) : m.via, hx = plan.own[HX[m.h]], nHit = mine.filter(h => Math.abs(plan.own[HX[h.id]]) >= 1).length, last = m.days[m.days.length - 1], early = f && !m.clear;
@@ -281,7 +281,7 @@
     const g = globeEl.getBoundingClientRect(), left = $('.left').getBoundingClientRect(), R = narrow ? Math.min(g.width * 0.42, g.height * 0.42) : Math.min(g.width * 0.86, g.height * 0.5, 440), side = parseFloat(getComputedStyle($('.dock')).paddingLeft);
     geo = { hx: g.left + g.width / 2 - W / 2, hyP: g.top - hero.getBoundingClientRect().top + g.height * (narrow ? 0.55 : 0.5), R, fade: narrow ? [-1e5, -9e4] : [left.right - 8, left.right + 84], bx: $('.brand').getBoundingClientRect().right - 40, tx: $('.top .btn').getBoundingClientRect().left + 40, side };
     { const t = hero.getBoundingClientRect().top + H / 2; geo.lx = [g.left - W / 2 + 6, g.right - W / 2 - 6]; geo.yb = narrow ? [g.top - t - 4, g.bottom - t + 14] : [g.top - t - 6, $('#time').getBoundingClientRect().top - t - 6]; }
-    geo.hy = H / 2 - geo.hyP; geo.Rf = Math.min(H * (narrow ? 0.29 : 0.37), W * (narrow ? 0.41 : 0.27)); geo.far = 3.2 * R * SC.RG / geo.Rf - SC.RG;
+    geo.hy = H / 2 - geo.hyP; geo.Rf = Math.min(H * (narrow ? 0.29 : 0.37), W * (narrow ? 0.41 : 0.27)); geo.far = Math.max(3.2 * R * SC.RG / geo.Rf - SC.RG, SC.RG * (Math.hypot(1, 3.2 * R / (geo.Rf * 1.35)) - 1));   /* a small globe on a short phone: never closer than the whole planet needs */
     const F0 = 3.2 * R, camD = SC.RG + geo.far; geo.Rg = F0 * SC.RG / Math.sqrt(camD * camD - SC.RG * SC.RG) / SC.EDGE;
     /* the whole map, in its own pixels, with the planet at 0,0 */
     const st2 = $('#st2').getBoundingClientRect(), hd = $('#h5').offsetTop + $('#h5').offsetHeight, dk = $('#dock').offsetTop;
