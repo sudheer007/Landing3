@@ -18,13 +18,14 @@ const RETIRED_PAGES = [
 ];
 
 const nextConfig: NextConfig = {
-  // The homepage is the living world demo, a plain static page in public/world.
+  // The homepage is "Your own quant firm", a plain static page in public/firm.
+  // The homepage before it, the living world demo, is kept in public/world and is not shown.
   // There is no src/app/page.tsx: the page about the app itself is /product.
   async rewrites() {
-    return [{ source: "/", destination: "/world/index.html" }];
+    return [{ source: "/", destination: "/firm/index.html" }];
   },
   async redirects() {
-    return [...RETIRED_PAGES, "/world"].map((source) => ({ source, destination: "/", permanent: false }));
+    return [...RETIRED_PAGES, "/world", "/world/index.html", "/firm"].map((source) => ({ source, destination: "/", permanent: false }));
   },
 };
 
