@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graycommit: stock screener and research for NSE and US stocks</title>
+<meta name="description" content="Ask what a world event could do to a sample portfolio and watch a drawn floor of AI agents work it out, in a hypothetical demo. Then research real NSE and US stocks with Graycommit’s screener and company reports. No tips.">
+<link rel="canonical" href="https://graycommit.com">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Graycommit">
+<meta property="og:url" content="https://graycommit.com">
+<meta property="og:title" content="Your own quant firm.">
+<meta property="og:description" content="Five desks of AI agents that work for one client: you. A hypothetical demo of what Graycommit is building. Not a forecast, not advice.">
+<meta property="og:image" content="https://graycommit.com/logo.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://graycommit.com/#organization","name":"Graycommit","url":"https://graycommit.com","logo":{"@type":"ImageObject","url":"https://graycommit.com/logo.png","width":512,"height":512},"description":"Graycommit builds data and research tools for investors. Its product is Graycommit Go, a stock research app for Indian and US stocks.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@graycommit.com"},"sameAs":["https://www.instagram.com/graycommit_scanner/","https://www.youtube.com/@Graycommit"]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://graycommit.com/#website","url":"https://graycommit.com","name":"Graycommit","publisher":{"@id":"https://graycommit.com/#organization"}}]</script>
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="/firm/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..900&family=Figtree:wght@400;500;600;700;800&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className += ' js' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? ' still' : ' motion');</script>
+<style>
+:root{
+  /* Plan: a private trading floor at night. The page is black and the type is white.
+     Colour is spent only where it means something: green is the floor at work and money gained, red is money lost, pink is the red team.
+     A faint floor-plan grid sits under the lights. Headlines are set wide. Hairlines, not boxes.
+     Three stages and then the page stops: your floor, every what-if, the deal. */
+  --bg:#050706;--bg2:#090C0B;--panel:#0D1210;--raise:#131916;--ink:#F1F5F2;--soft:#CBD5D0;--ink2:#94A19B;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);--gain:#2BE38B;--loss:#FF5757;--redteam:#FF6FAE;
+  --display:"Anybody","Arial Black",Arial,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Martian Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --g:clamp(16px,4vw,60px);--side:max(var(--g),calc((100vw - 1560px)/2 + var(--g)));
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--bg)}
+html.motion{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:rgba(43,227,139,.32);color:#fff}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}p{text-wrap:pretty}ul,ol{list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--gain);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:-999px;top:0;z-index:50}.skip:focus{left:12px;top:12px;background:#fff;color:#050706;padding:8px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.55em 1.5em;border-radius:999px;background:var(--gain);color:#03140B;font-weight:700;text-decoration:none;border:1px solid var(--gain);white-space:nowrap;transition:background .18s,border-color .18s,box-shadow .18s}
+.btn:hover{background:#6CF3B0;border-color:#6CF3B0;box-shadow:0 0 0 4px rgba(43,227,139,.16),0 14px 34px -14px rgba(43,227,139,.8)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.line:hover{background:rgba(255,255,255,.07);border-color:var(--ink);box-shadow:none}
+.fine{font-size:.84rem;line-height:1.45;color:var(--ink2)}
+.nk{font:600 .68rem/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+section{scroll-margin-top:64px}
+html:not(.js) .jsonly{display:none!important}
+
+/* header: solid, so nothing is ever read through it */
+.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--side);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.1rem/1 var(--display);font-stretch:108%;letter-spacing:-.02em;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:50%;display:block}
+.top .btn{min-height:42px;padding:.3em 1.2em;font-size:.95rem}
+.three{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:2px}
+.three a{display:block;padding:9px 13px;text-decoration:none;font-weight:500;font-size:.92rem;line-height:1.2;white-space:nowrap;border-radius:999px;color:var(--ink2);transition:color .15s,background .15s}
+.three a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.three b{font:600 .7rem/1 var(--mono);color:var(--gain);margin-right:.6em}
+@media(max-width:900px){.three{display:none}}
+
+/* stage 1: your floor */
+.hero{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:16px 30px;align-items:stretch;padding:22px var(--side) 48px;background:radial-gradient(900px 480px at 88% -6%,rgba(43,227,139,.1),transparent 62%),radial-gradient(760px 420px at -6% 64%,rgba(255,87,87,.055),transparent 62%)}
+.left{display:flex;flex-direction:column;gap:16px;min-width:0;padding:10px 0 4px}
+h1{font:800 clamp(2.6rem,4.5vw,4.7rem)/.95 var(--display);font-stretch:116%;letter-spacing:-.04em}
+h1 span{display:block}h1 i{font-style:normal;color:var(--gain)}
+.say{font-size:clamp(1.06rem,1.34vw,1.26rem);line-height:1.45;max-width:31em;color:var(--soft)}
+.say b{font-weight:700;color:var(--ink)}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.me label{font-weight:700}
+.me input{width:9.2em;min-height:46px;padding:.2em .8em;border:1px solid var(--line2);border-radius:12px;background:var(--raise);font:800 1.12rem/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:border-color .15s}
+.me input:hover,.me input:focus{border-color:var(--gain)}
+.me input[aria-invalid=true]{border-color:var(--loss)}
+.seg{display:flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:12px;background:var(--raise)}
+.seg button{min-height:38px;padding:0 .8em;border:0;border-radius:9px;background:transparent;color:var(--ink2);font-weight:600;font-size:.9rem}
+.seg button[aria-pressed=true]{background:var(--ink);color:#050706}
+.sh{font:700 1rem/1.2 var(--body)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+.sb{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:3px 7px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);font-weight:600;font-size:.9rem;line-height:1.12;transition:background .15s,border-color .15s}
+@media(hover:hover){.sb:not([aria-pressed=true]):hover{background:rgba(255,255,255,.09);border-color:var(--line2)}}
+.sb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#050706;font-weight:700}
+.yr{display:flex;align-items:center;gap:14px;margin-top:12px}
+.yr label{flex:none;font-weight:600;color:var(--soft)}
+.yr b{display:inline-block;min-width:2.6em;margin-left:.15em;font:800 1.5rem/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.yr input{flex:1;min-width:0;height:34px;margin:0;accent-color:var(--gain)}
+
+.floor{position:relative;min-height:480px;border-radius:22px;background:#070A09;border:1px solid var(--line);color:#fff;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 60px 120px -70px rgba(43,227,139,.5)}
+.floor::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 52% at 50% 60%,rgba(43,227,139,.09),transparent 72%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/36px 36px;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 30%,transparent 88%);mask-image:radial-gradient(ellipse at 50% 55%,#000 30%,transparent 88%)}
+.floor canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fstrip{position:absolute;inset:0 0 auto 0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px 0;font:600 .66rem/1.35 var(--mono);letter-spacing:.03em}
+.fstrip span:first-child{white-space:nowrap;text-transform:uppercase;letter-spacing:.08em}
+.fstrip span:last-child{text-align:right;color:var(--ink2);font-weight:400}
+.dl{position:absolute;z-index:2;transform:translateX(-50%);text-align:center;white-space:nowrap;font:600 .66rem/1.3 var(--mono);letter-spacing:.02em;color:#E6EDE9;pointer-events:none}
+.dl small{display:block;font-size:.6rem;font-weight:400;color:var(--ink2)}
+.dl[data-desk=red]{color:#FF9CC6}
+.you{position:absolute;z-index:2;transform:translate(-50%,-50%);pointer-events:none;text-align:center}
+.you b{display:block;font:600 .62rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A6F7D0}
+.you span{position:absolute;left:50%;top:calc(100% + 27px);transform:translateX(-50%);white-space:nowrap;font:800 1rem/1.2 var(--display);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+
+/* the note: one raised card, and the only big colour on the page */
+.note{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:16px 32px;align-items:start;background:linear-gradient(180deg,#111714,#0B0F0D);border:1px solid var(--line);border-radius:20px;padding:22px 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.nlead{margin-top:.6em;font-weight:500;font-size:1.04rem;line-height:1.35;color:var(--soft)}
+.nbig{margin-top:.12em;font:800 clamp(1.75rem,2.7vw,2.7rem)/1.04 var(--display);letter-spacing:-.03em;text-wrap:balance;font-variant-numeric:tabular-nums}
+.nbig.loss{color:var(--loss);text-shadow:0 0 36px rgba(255,87,87,.4)}.nbig.gain{color:var(--gain);text-shadow:0 0 36px rgba(43,227,139,.4)}.nbig.wait{color:var(--ink2)}
+.ntail{margin-top:.55em;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.nlines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;padding-left:32px;border-left:1px solid var(--line)}
+.nlines li{border-radius:8px}
+.nlines b{display:flex;align-items:center;gap:8px;font:600 .68rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.nlines b::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ink2)}
+.nlines li[data-d=red] b{color:#FF9CC6}
+.nlines li[data-d=red] b::before{background:var(--redteam)}
+.nlines span{display:block;margin-top:.35em;font-size:.93rem;line-height:1.45;color:var(--soft)}
+.nlines li.wait span{color:var(--ink2)}
+.motion .nlines li.hit{animation:hit 1s ease-out}
+@keyframes hit{from{background:rgba(43,227,139,.2);box-shadow:0 0 0 6px rgba(43,227,139,.2)}to{background:rgba(43,227,139,0);box-shadow:0 0 0 6px rgba(43,227,139,0)}}
+.hero .fine a{color:var(--ink)}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .floor{min-height:0;height:410px}
+  .note{grid-template-columns:minmax(0,1fr)}
+  .nlines{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid var(--line)}
+}
+@media(max-width:560px){
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nlines{grid-template-columns:minmax(0,1fr)}
+  .me input{width:8.4em}
+  .top .btn{padding:.3em .95em}
+  .note{padding:18px}
+}
+
+/* stage 2: every what-if */
+.wall{background:var(--bg2);border-top:1px solid var(--line);padding:80px var(--side) 88px}
+h2{font:800 clamp(2.1rem,4.3vw,4.2rem)/.98 var(--display);font-stretch:114%;letter-spacing:-.04em;text-wrap:balance}
+.wtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 44px;align-items:end}
+.wbody{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:30px 44px;align-items:start;margin-top:38px}
+.wgrid{display:grid;gap:3px;border-radius:6px}
+.wr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.wl{font-weight:600;font-size:.9rem;line-height:1.15;color:var(--soft)}
+.ws{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;touch-action:pan-y}
+.wc{height:24px;border-radius:3px;background:#151B18;cursor:pointer}
+@media(hover:hover){.wc:hover{outline:1px solid rgba(255,255,255,.65)}}
+.wc.on{outline:2px solid #fff;outline-offset:1px;position:relative;z-index:1;box-shadow:0 0 16px 2px rgba(255,255,255,.45)}
+.wg{margin:18px 0 4px}
+.wax .ws span{min-width:0;justify-self:center;white-space:nowrap;font:400 .64rem/1 var(--mono);color:var(--ink2)}
+.wax .ws span:first-child{justify-self:start}.wax .ws span:last-child{justify-self:end}
+.wkey{margin-top:14px}
+.wside{display:grid;gap:22px}
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.plead{margin-top:.55em;font-weight:500;line-height:1.35;color:var(--soft)}
+.pbig{margin-top:.12em;font:800 1.55rem/1.08 var(--display);letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-wrap:balance}
+.pbig.loss{color:var(--loss)}.pbig.gain{color:var(--gain)}
+.pick .btn{margin-top:16px;min-height:46px;width:100%;white-space:normal;text-align:center;border-radius:14px}
+.ext h3{font:700 1rem/1.2 var(--body)}
+.ext ol{margin-top:8px;border-top:1px solid var(--line)}
+.ext button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;padding:10px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:.95rem;line-height:1.3;color:var(--soft)}
+.ext button:hover span{color:var(--ink);text-decoration:underline}
+.ext button b{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.ext .loss{color:var(--loss)}.ext .gain{color:var(--gain)}
+@media(max-width:1020px){.wtop,.wbody{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.wr{grid-template-columns:minmax(0,1fr);gap:3px}.wl{margin-top:7px;font-size:.88rem}.wc{height:21px}.wax .wl{display:none}}
+
+/* stage 3: the deal, and the end of the page */
+.deal{background:radial-gradient(900px 460px at 8% 0%,rgba(43,227,139,.09),transparent 62%),var(--bg);border-top:1px solid var(--line);padding:92px var(--side) 48px}
+.deal .nk{margin-top:16px}
+.terms{margin-top:36px;border-top:1px solid var(--line)}
+.terms li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 44px;align-items:baseline;padding:24px 0 26px;border-bottom:1px solid var(--line)}
+.terms b{font:800 clamp(2.1rem,4.8vw,4.3rem)/.95 var(--display);font-stretch:114%;letter-spacing:-.04em}
+.terms li:first-child b{color:var(--gain)}
+.terms span{font-size:1.12rem;line-height:1.5;color:var(--soft);max-width:29em}
+.truth{margin-top:30px;max-width:44em;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:760px){.terms li{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--bg);color:var(--ink2);padding:6px var(--side) 60px;font-size:.84rem;line-height:1.55}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;padding-top:26px;border-top:1px solid var(--line)}
+footer .cols+.cols{margin-top:26px}
+footer h3{font:700 .95rem/1.3 var(--body);color:var(--ink);margin-bottom:.35em}
+footer p+p{margin-top:.6em}
+footer .sebi,footer strong{color:var(--ink);font-weight:600}
+footer a{color:var(--ink)}
+.us footer .n-us{order:-1}
+.wide{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);max-width:78em}
+@media(max-width:860px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+/* the site’s own links */
+footer .site{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+footer .site a{padding:6px 0;font-weight:600;text-decoration:none}
+footer .site a:hover{text-decoration:underline}
+.truth a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="/firm/logo.png" alt="" width="30" height="30">Graycommit</a>
+  <nav class="three" aria-label="The three stages of this page"><a href="#top"><b>1</b>Your floor</a><a href="#wall"><b>2</b>Every what-if</a><a href="#deal"><b>3</b>The deal</a></nav>
+  <a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open the app</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="left">
+    <h1 id="h1"><span>Your own</span> <span>quant firm<i>.</i></span></h1>
+    <p class="say">Five desks of AI agents, and all of them work for <b>one client. You.</b> Ask about your money and watch the whole floor go to work.</p>
+    <div class="me">
+      <label for="amt">You, in this demo</label>
+      <input id="amt" type="text" inputmode="numeric" autocomplete="off" value="₹10,00,000">
+      <div class="seg jsonly" role="group" aria-label="Which version of the demo"><button type="button" data-v="INR" aria-pressed="true">India ₹</button><button type="button" data-v="USD" aria-pressed="false">US $</button></div>
+    </div>
+    <div class="jsonly">
+      <p class="sh" id="askh">Ask your floor. What if…</p>
+      <div class="chips" id="chips" role="group" aria-labelledby="askh"></div>
+      <div class="yr"><label for="yr">in the year <b id="yv">2027</b></label><input type="range" id="yr" min="2027" max="2050" step="1" value="2027"></div>
+    </div>
+    <noscript><p class="fine">Turn on JavaScript to ask your own questions. The note below shows one example.</p></noscript>
+    <p class="fine">A drawing of the floor we are building, with real sums under it. Hypothetical. Not a forecast, not advice. <a href="#how">How it works</a></p>
+  </div>
+
+  <div class="floor" id="floor">
+    <canvas id="fc" aria-hidden="true"></canvas>
+    <p class="fstrip"><span>Your floor</span><span id="fstat">3,000 agents, 5 desks, 1 client</span></p>
+    <p class="dl" data-desk="world" style="left:18%;top:calc(33% + 66px)">World desk<small>900 agents</small></p>
+    <p class="dl" data-desk="holdings" style="left:50%;top:calc(24% + 66px)">Holdings desk<small>600 agents</small></p>
+    <p class="dl" data-desk="futures" style="left:82%;top:calc(33% + 66px)">Futures desk<small>1,000 agents</small></p>
+    <p class="dl" data-desk="red" style="left:80%;top:calc(75% + 66px)">Red team<small>300 agents</small></p>
+    <p class="dl" data-desk="chief" style="left:20%;top:calc(75% + 66px)">Chief of staff<small>200 agents</small></p>
+    <p class="you" data-you style="left:50%;top:61%"><b>You</b><span id="youamt">₹10,00,000</span></p>
+  </div>
+
+  <article class="note" id="note" aria-labelledby="nk">
+    <div id="nmain" aria-live="polite">
+      <p class="nk" id="nk">Note to you, from your chief of staff</p>
+      <p class="nlead" id="nlead">In this demo, if Hormuz closes in 2027,</p>
+      <p class="nbig loss" id="nbig">you could be down about ₹47,800</p>
+      <p class="ntail" id="ntail">−4.8% of a ₹10,00,000 sample</p>
+    </div>
+    <ol class="nlines" id="nlines" aria-label="What each desk found">
+      <li data-d="world"><b>World desk</b><span>First, oil could go to $145 a barrel.</span></li>
+      <li data-d="holdings"><b>Holdings desk</b><span>Hit hardest: Airline, −26.5%. Helped most: Oil producer, +17.3%. The link: fuel is one of its biggest bills. Hedges run out first, then every flight costs more.</span></li>
+      <li data-d="futures"><b>Futures desk</b><span>Asked for every year to 2050: strongest in 2032 at −5.0%, weakest from 2036 at −0.6%. Knock-on: Fusion power, 2 years sooner. Dear oil sends money to fusion.</span></li>
+      <li data-d="red"><b>Red team, paid to disagree</b><span>Ask again in 2036 and it is −0.6%. Fusion power got there first, so hardly anyone needs that oil. Real life could go further.</span></li>
+    </ol>
+  </article>
+</section>
+
+<section class="wall" id="wall" aria-labelledby="h2w">
+  <div class="wtop">
+    <h2 id="h2w">They did not wait to be asked.</h2>
+    <p class="say">Before you touched anything, your futures desk asked every what-if it knows: <b>16 events in each of 24 years.</b> That is <b>384 answers</b> for your sample, worked out on this device in <b><span id="ms">a few</span> milliseconds.</b> Touch any square.</p>
+  </div>
+  <div class="wbody">
+    <div>
+      <div class="wgrid" id="wgrid" tabindex="0" role="group" aria-label="Every event in every year. Arrow keys move between squares, Enter sends the question to your floor."></div>
+      <p class="fine wkey" id="wkey">Red takes from your sample. Green adds to it. Brighter colour means more.</p>
+    </div>
+    <aside class="wside" aria-label="What the wall shows">
+      <div class="pick">
+        <p class="nk">You picked</p>
+        <div aria-live="polite"><p class="plead" id="plead">In this demo, if Hormuz closes in 2027,</p><p class="pbig loss" id="pbig">you could be down about ₹47,800</p></div>
+        <a class="btn" href="#top" id="send">Watch your floor work on it</a>
+      </div>
+      <div class="ext"><h3>Could take the most</h3><ol id="hurt"></ol></div>
+      <div class="ext"><h3>Could add the most</h3><ol id="help"></ol></div>
+    </aside>
+  </div>
+</section>
+
+<section class="deal" id="deal" aria-labelledby="h2d">
+  <h2 id="h2d">The deal.</h2>
+  <p class="nk">What we are building it to be</p>
+  <ol class="terms">
+    <li><b>One client.</b><span>Your floor answers to you. It has nobody else to please.</span></li>
+    <li><b>No commission.</b><span>It is paid a flat fee by you. It earns nothing from your trades and has nothing of its own to push.</span></li>
+    <li><b>Your call.</b><span>Thousands of agents read, count and argue through the night. Then you decide.</span></li>
+  </ol>
+  <p class="truth">This floor is what we are building. It is not in the app yet. The app today has stock screens, company reports and calculators. <a href="/product">See the app</a></p>
+  <div class="acts"><a class="btn" href="https://markets.graycommit.com" target="_blank" rel="noopener">Open Graycommit</a><a class="btn line" href="#top" id="again">Ask another question</a></div>
+</section>
+</main>
+
+<footer id="how">
+  <div class="cols">
+    <div class="n-in"><h3>In India</h3>
+      <p class="sebi">Graycommit is not registered with SEBI as an investment adviser or research analyst. We provide data and tools for your own research, not investment advice.</p>
+      <p><a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes" target="_blank" rel="noopener">See who is registered with SEBI</a></p></div>
+    <div class="n-us"><h3>In the United States</h3>
+      <p class="sebi">Graycommit is not registered with the SEC or any US state as an investment adviser or broker-dealer, and is not a member of FINRA.</p>
+      <p><a href="https://adviserinfo.sec.gov/" target="_blank" rel="noopener">See who is registered in the US</a></p></div>
+    <div><h3>Everywhere else</h3>
+      <p>Graycommit is not registered with any other financial regulator. Rules differ, so check your own regulator’s register before you take advice from anyone.</p></div>
+  </div>
+  <div class="cols">
+    <div><h3>The floor</h3>
+      <p>The floor and its agents are a drawing of what we are building. No AI agents run on this page. The sums are worked out for real, in your browser, from sample assumptions we chose.</p></div>
+    <div><h3>The sums</h3>
+      <p>You choose an event and a year. The demo moves seventeen readings, from oil and US rates to launch costs, by set amounts. Each reading then moves the kinds of holding in the sample, by set amounts. The sample is split equally between eleven kinds of holding, such as an airline, a bank, gold and a chip designer.</p>
+      <p>Eight of the events could happen today. The other eight are imagined. We made up every year. We are not saying that any of this will happen, or when.</p></div>
+    <div><h3>What is real</h3>
+      <p>Oil (Brent), the US 10-year rate, the rupee and market fear (VIX) start from their closes on 24 December 2026. Shipping starts from Drewry’s World Container Index of 17 December 2026. Every change after that is made up.</p></div>
+  </div>
+  <div class="wide">
+    <p><strong>Important: the results this demo generates are hypothetical in nature, do not reflect actual investment results and are not guarantees of future results.</strong> They come from assumptions, and they change with each use and over time. We chose the links for this demo. They have not been tested against past markets. The kinds of holding are examples, not recommendations. None is preferred, and others could do as well or better.</p>
+    <p>Investments can fall as well as rise, and you can lose money. Please do not use this demo to choose, buy, keep or sell one. Speak to someone registered to give advice where you live. This demo names no security and uses no share prices. It is not virtual trading, and nothing can be won. It starts the same for every visitor, does not know your finances, and nothing here is a recommendation to buy, sell or hold a security.</p>
+    <p>Graycommit is run by Ritlo Technologies Private Limited. What you type on this page stays in your browser. Write to <a href="mailto:info@graycommit.com">info@graycommit.com</a>, or read our <a href="https://graycommit.com/termsofservice" target="_blank" rel="noopener">terms</a> and <a href="https://graycommit.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+  </div>
+  <nav class="site" aria-label="Site"><a href="/product">The app</a><a href="/pricing">Pricing</a><a href="/learn">Learn</a><a href="/refunds">Refunds</a><a href="/termsofservice">Terms</a><a href="/privacy">Privacy</a><a href="mailto:info@graycommit.com">Contact</a></nav>
+</footer>
+
+<script src="/firm/utm.js"></script>
+<script src="/firm/model.js"></script>
+<script src="/firm/desk.js"></script>
+<script src="/firm/floor.js"></script>
+<script src="/firm/app.js"></script>
+</body>
+</html>

@@ -30,7 +30,8 @@ Graycommit is **not registered with SEBI** as an investment adviser or research 
 | Sign-up URL, Play link, contact email, disclaimer, prices | `src/lib/site.ts` |
 | Pricing FAQ (the first five also feed the FAQPage JSON-LD, word for word) | `src/lib/faq.ts` |
 | Title, meta tags, JSON-LD | `src/app/layout.tsx` |
-| Homepage: one simulated world, 2027 to 2050, with eight events of today and eight imagined later ones (static page; every year and link is made up and the page says so; not in the app; carries its own copy of the disclaimer and the site links) | `public/world/`, shown at `/` by a rewrite in `next.config.ts`; sums tested in `tests/world.test.js` |
+| Homepage: "Your own quant firm", a drawn floor of AI agents that works one question about a sample of money (static page; the floor is a drawing and the page says so; the sums use the world model; not in the app; carries its own copy of the disclaimer and the site links) | `public/firm/`, shown at `/` by a rewrite in `next.config.ts`; sums and words tested in `tests/firm.test.js` |
+| The homepage before it (31 Dec 2026 to 1 Jan 2027): one simulated world, 2027 to 2050. Kept, not shown | `public/world/`; sums tested in `tests/world.test.js` |
 | The app page (the homepage until 31 Dec 2026) / pricing | `src/app/product/page.tsx`, `src/app/pricing/page.tsx` |
 | AI-crawler summary, sitemap, robots | `public/llms.txt`, `public/sitemap.xml`, `public/robots.txt` |
 | Retired pages (old products and the old sales business) | redirected home in `next.config.ts`; their source is kept until the Chairman decides to delete it |

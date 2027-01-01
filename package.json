@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "npx --yes tsx --test src/lib/__tests__/utm.test.ts",
-    "test:world": "node tests/world.test.js"
+    "test:world": "node tests/world.test.js",
+    "test:firm": "node tests/firm.test.js"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

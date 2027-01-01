@@ -1,0 +1,40 @@
+/* The homepage (public/firm), "Your own quant firm": its sums, its words, its promises and its place on the site. Run: npm run test:firm [-- -v] */
+const fs = require('fs'), path = require('path'), at = f => path.join(__dirname, '..', f), read = f => fs.readFileSync(at(f), 'utf8');
+const G = require('../public/firm/model.js'), D = require('../public/firm/desk.js'), V = process.argv.includes('-v'); let ok = 0, bad = 0;
+global.self = global; require('../public/firm/floor.js'); const F = global.FLOOR;
+const t = (n, f) => { try { const r = f(); if (r === false) throw new Error('false'); ok++; if (V) console.log('ok  ', n, r === true || r === undefined ? '' : r); } catch (e) { bad++; console.log('FAIL', n, e.message); } };
+const must = (c, m) => { if (!c) throw new Error(m || 'no'); return true; }, near = (a, b, e) => { if (!(Math.abs(a - b) <= e)) throw new Error(a + ' vs ' + b); return true; };
+const U = G.units0(), IDS = G.EVENTS.map(e => e.id), lf = s => s.replace(/\r/g, '');
+const page = lf(read('public/firm/index.html')), seen = page.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const code = ['app.js', 'desk.js', 'floor.js'].map(f => read('public/firm/' + f)).join('\n');
+
+t('the world model is the same file as the world demo’s', () => must(lf(read('public/firm/model.js')) === lf(read('public/world/model.js'))));
+[false, true].forEach(us => {
+  const tag = us ? ' (US)' : ' (India)', cur = us ? 'USD' : 'INR', amount = us ? 100000 : 1000000;
+  t('the wall has 384 answers and each is the model’s own' + tag, () => { G.region(us); const w = D.wall(U); must(w.n === 384 && w.rows.length === 16 && w.rows.every(r => r.pct.length === 24)); w.rows.forEach(r => [0, 5, 13, 23].forEach(k => near(r.pct[k], D.tell(U, r.id, G.Y0 + k).pct, 1e-9))); must(w.lo < -1 && w.hi > 1 && near(w.max, Math.max(-w.lo, w.hi), 1e-12)); G.region(false); return w.lo.toFixed(1) + ' to ' + w.hi.toFixed(1); });
+  t('every one of the 384 notes is whole' + tag, () => { G.region(us); const w = D.wall(U); let n = 0;
+    IDS.forEach(id => { for (let y = G.Y0; y <= G.Y1; y++) { const o = D.note(U, id, y, amount, cur, w); n++;
+      ['lead', 'big', 'tail', 'world', 'holdings', 'futures', 'red'].forEach(k => must(typeof o[k] === 'string' && o[k].length > 8 && !/undefined|NaN|null|  /.test(o[k]), id + ' ' + y + ' ' + k + ': ' + o[k]));
+      near(o.pct, D.tell(U, id, y).pct, 1e-9); near(o.cash, amount * o.pct / 100, 1e-6);
+      must(o.lead === 'In this demo, if ' + G.event(id).then + ' in ' + y + ',');
+      must(o.flat ? /hardly move/.test(o.big) : o.big === 'you could be ' + (o.pct < 0 ? 'down' : 'up') + ' about ' + G.about(Math.abs(o.cash), cur), o.big);
+      must(/ could /.test(' ' + o.big) && /Real life could/.test(o.red));
+      must((o.lo === null || U[o.lo]) && (o.hi === null || U[o.hi]) && (o.lo === null || o.lo !== o.hi));
+    } }); G.region(false); return n; });
+  t('three that take most and three that add most' + tag, () => { G.region(us); const x = D.extremes(D.wall(U)); must(x.hurt.length === 3 && x.help.length === 3 && x.hurt.every(o => o.pct < 0) && x.help.every(o => o.pct > 0)); must(x.hurt[0].pct <= x.hurt[1].pct && x.help[0].pct >= x.help[1].pct); G.region(false); return x.hurt.map(o => o.id + ' ' + o.y).join(', ') + ' / ' + x.help.map(o => o.id + ' ' + o.y).join(', '); });
+});
+t('the example already on the page is the real answer', () => { const o = D.note(U, 'hormuz', G.Y0, 1000000, 'INR', D.wall(U)); [o.lead, o.big, o.tail, o.world, o.holdings, o.futures, o.red].forEach(s => must(seen.includes(s), s)); return o.big; });
+t('the first question of each event is asked in a sensible year', () => IDS.every(id => { const y = D.due(id); return y >= G.Y0 && y <= G.Y1 && (G.event(id).kind !== 'now' || y === G.Y0); }));
+t('the eight questions offered first exist, four of today and four for later', () => { const m = /CHIPS = \[([^\]]+)\]/.exec(code), ids = m[1].replace(/['\s]/g, '').split(','); must(ids.length === 8 && ids.every(i => IDS.includes(i))); return must(ids.filter(i => G.event(i).kind === 'now').length === 4); });
+t('the floor: 3,000 lights, five desks, and the page says the same', () => { must(F.N === 3000 && F.DESKS.length === 5 && F.DESKS.reduce((a, d) => a + d.n, 0) === 3000); F.DESKS.forEach(d => must(page.includes('data-desk="' + d.id + '"') && seen.includes(d.n.toLocaleString('en-US') + ' agents'), d.id)); return must(seen.includes('3,000 agents, 5 desks, 1 client')); });
+t('a question goes round the floor in under five seconds, desk after desk', () => { const T = F.T; return must(T.world < T.holdings && T.holdings < T.futures && T.futures < T.red && T.red < T.chief && T.chief < T.done && T.done < 5000); });
+t('one holding per place on the holdings desk', () => must(D.held(U).length === 11 && /eleven kinds of holding/.test(seen)));
+t('the page counts what the model counts', () => must(G.READS.length === 17 && /seventeen readings/.test(seen) && G.NOW.length === 8 && G.NEXT.length === 8 && /16 events in each of 24 years/.test(seen) && G.Y1 - G.Y0 + 1 === 24));
+t('no advice words, long dashes or real companies', () => { const legal = ['nothing here is a recommendation to buy, sell or hold a security', 'Please do not use this demo to choose, buy, keep or sell one']; must(legal.every(s => seen.includes(s))); [legal.reduce((s, l) => s.split(l).join(' '), seen), code].forEach(s => { const m = s.match(/.{0,40}(—|–|\byou should\b|\bbuy\b|\bsell\b|\brecommend(?!ations)|guarantee[^s]|\bpredict|\bTata\b|Reliance|Infosys|Nvidia|TSMC|Apple|Google|Tesla|SpaceX|OpenAI|Jane Street|Citadel|Renaissance|book a|20 min).{0,40}/i); must(!m, m && m[0]); }); return must(!/\bpilot\b|early access|waitlist|best returns|beat the market|risk.free/i.test(seen)); });
+t('the notice for India is the site’s own line, word for word, and the US notice is there', () => { const line = /SEBI_DISCLAIMER =\s*'([^']+)'/.exec(read('src/lib/site.ts'))[1]; return must(line.length > 100 && page.includes(line) && page.includes('Graycommit is not registered with the SEC or any US state as an investment adviser or broker-dealer, and is not a member of FINRA.') && page.includes('Important: the results this demo generates are hypothetical in nature, do not reflect actual investment results and are not guarantees of future results.')); });
+t('the page says what is a drawing and what is not in the app', () => must(/No AI agents run on this page/.test(seen) && /It is not in the app yet/.test(seen) && /A drawing of the floor we are building/.test(seen) && /You, in this demo/.test(seen)));
+t('every app link opens the live app', () => { const a = page.match(/<a class="btn"[^>]*>/g) || [], out = a.filter(x => /https:/.test(x)); must(out.length === 2); return out.every(x => /href="https:\/\/markets\.graycommit\.com"/.test(x) && /target="_blank"/.test(x) && /rel="noopener"/.test(x)); });
+t('every id the script looks for is on the page', () => { const ids = new Set(); read('public/firm/app.js').replace(/\$\('#([\w-]+)'\)/g, (m, i) => ids.add(i)); must(ids.size > 15); ids.forEach(i => must(page.includes('id="' + i + '"'), i)); return ids.size + ' ids'; });
+t('the site’s own links are in the footer, and the page belongs to graycommit.com', () => must(['/product', '/pricing', '/learn', '/refunds', '/termsofservice', '/privacy'].every(h => page.includes(`<a href="${h}">`)) && page.includes('<link rel="canonical" href="https://graycommit.com">') && !/claude:search/.test(page)));
+t('every file the page asks for is in public/firm, and the site shows this page at /', () => { const want = []; page.replace(/(?:src|href)="(\/firm\/[^"]+)"/g, (m, p) => want.push(p)); must(want.length === 7 && want.includes('/firm/utm.js'), want.join(' ')); want.forEach(p => must(fs.existsSync(at('public' + p)), p)); must(!/(?:src|href)="(?!https?:|mailto:|#|\/)[^"]+"/.test(page), 'a path that only works beside the file'); return must(/source: "\/", destination: "\/firm\/index\.html"/.test(read('next.config.ts'))); });
+console.log(ok + ' passed, ' + bad + ' failed'); process.exitCode = bad ? 1 : 0;
